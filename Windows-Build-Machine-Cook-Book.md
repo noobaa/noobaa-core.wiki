@@ -1,4 +1,14 @@
-# Requirements 
+# Introduction 
+
+Currently we have two machines. Linux machine (http://146.148.16.59:8080/) and Windows machine (http://104.155.69.86:8080/).
+
+The Linux machine is the Master, and the windows machine is the slave.
+
+The starting point is the job http://146.148.16.59:8080/view/Master%20Builds/job/full_build/ which triggers all other jobs.
+
+# Setting windows build machine 
+
+# Requirements
 
 1. Windows machine
 2. Visual studio 2015 (C++ community version) - https://go.microsoft.com/fwlink/?LinkId=532606&clcid=0x409
@@ -41,13 +51,8 @@ copy the part under **Function Code** and add the following line as the first li
 
 4. Jenkins setup:
 
- install github auth plugin. provide all credentials.
-
- Navigate to http://XXXX:8080/configureSecurity/
-
-  select **Github Authentication Plugin** under **Security Realm**
-
-  select **Matrix-based security** under **Authorization**
-
-  Add new group of authenticated and check the checkboxes in entire row 
- 
+Add slave on the master machine. 
+use web start as the launch method.
+Save
+copy the shortcut from the launch button and run it on the slave machine (from IE)
+once it's connected, use file->install as a service (requires .net 3.5).
