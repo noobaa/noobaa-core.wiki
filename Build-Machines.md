@@ -51,8 +51,12 @@ copy the part under **Function Code** and add the following line as the first li
 
 4. Jenkins setup:
 
-Add slave on the master machine. 
+Add slave on the master machine.
+ 
 use web start as the launch method.
+
 Save
+
 copy the shortcut from the launch button and run it on the slave machine (from IE)
+
 once it's connected, use file->install as a service (requires .net 3.5).
