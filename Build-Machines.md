@@ -49,7 +49,7 @@ copy the part under **Function Code** and add the following line as the first li
 
 > !include LogicLib.nsh
 
-4. Jenkins setup:
+#Jenkins Slave Setup:
 
 Add slave on the master machine.
  
