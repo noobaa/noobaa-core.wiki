@@ -1,7 +1,7 @@
 Follows a suggestion for an initial free space policy. 
 **At this stage, we deliberately chose not to implement coalescing/managing our own space on the agent as it would add complexity (freespace, fragmentation...) and dev time**
 
-1. Admin would be able to define a policy for each bucket. That policy would define how much (Percentage ? Absolute Size?) he wishes to leave free.
+1. Admin would be able to define a policy for each pool. That policy would define how much (Percentage ? Absolute Size?) he wishes to leave free.
 
 2. Each agent, on startup would receive form the MD server the relevant policy. In case of policy change, it would be propagated to the agents as well. 
 
