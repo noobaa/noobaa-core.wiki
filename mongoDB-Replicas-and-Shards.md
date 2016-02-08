@@ -22,7 +22,7 @@ This page will be broken into 2 sections:
 4. On the primary node, run _rs.add(IP:PORT)_ for each additional node in the replica set
 5. You can verify the replica set configuration and status by using _rs.status()_ and _rs.conf()_
 
-These steps can also be performed via the mongo config file.
+Instead of running the services with command line args,  this configuration can be done in the mongo conf file.
 
 #### Creating a Shard Cluster in MongoDB
 
@@ -44,7 +44,21 @@ Prepare the config servers replica set (these hold the MD for the sharded cluste
    where IP1 - IP3 are the IPs of the three nodes in the set.
    (in our case, update /etc/noobaa_supervisor.conf and add a mongos service containing the command above)
 
-Setting up the Shards
+Enable Sharding for the DB
 
 6. Connect to the primary mongod by using _mongo --host IP --port PORT_
    and run _sh.enableSharding('DB_NAME')_ in the shell
+
+Setting Shards
+
+7. [Choose a Sharding Key] (https://docs.mongodb.org/manual/tutorial/choose-a-shard-key/#sharding-shard-key-selection)
+   See manual for setting shard key for already populated db.
+8. Shard the specific collections in the db you want to by using the _sh.shardCollection("<database>.<collection>", shard-key-pattern)_ command.
+   For example, sharding our objects and their related collections (parts, blocks etc.)
+   ```
+   sh.shardCollection("nbcore.objectmds", { "_id": 1 } )
+
+   ```
+9. 
+
+Instead of running the services with command line args,  this configuration can be done in the mongo conf file.
