@@ -32,6 +32,8 @@ These steps can also be performed via the mongo config file.
 
 **Cut to the Chase**
 
+Prepare the config servers replica set (these hold the MD for the sharded cluster)
+
 1.  Have three machines installed with the same version of MongoDB.
 2.  On each of these instances run 
     _mongod --configsvr --replSet SETNAME --dbpath /data/db_
@@ -41,3 +43,7 @@ These steps can also be performed via the mongo config file.
 5. On each node run _mongos --configdb configReplSet/IP1:27019,IP2:27019,IP3:27019_
    where IP1 - IP3 are the IPs of the three nodes in the set.
    (in our case, update /etc/noobaa_supervisor.conf and add a mongos service containing the command above)
+Setting up the Shards
+
+6. Connect to the primary mongod by using _mongo --host IP --port PORT_
+   and run _sh.enableSharding('DB_NAME')_ in the shell
