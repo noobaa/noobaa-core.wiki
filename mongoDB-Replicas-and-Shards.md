@@ -16,10 +16,10 @@ This page will be broken into 3 sections:
 **Cut to the Chase**
 
 1. Have three machines installed with the same version of MongoDB.
-2. On each of the machine start the mongod service with the --replSet "_NAME_OF_REPLICA_"
+2. On each of the machine start the mongod service with the _--replSet "_NAME_OF_REPLICA_"_
    (in our case, update the /etc/noobaa_supervisor.conf command for the mongodb service)
-3. 
-4.
+3. On one of the nodes (the one you wish to be the primary) run_ rs.initiate()_
+4. On the primary node, run _rs.add(<IP>:<PORT>)_ for each 
 
 #### Creating a Shard Cluster in MongoDB
 
