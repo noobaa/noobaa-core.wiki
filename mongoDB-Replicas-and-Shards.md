@@ -43,6 +43,7 @@ Prepare the config servers replica set (these hold the MD for the sharded cluste
 5. On each node run _mongos --configdb configReplSet/IP1:27019,IP2:27019,IP3:27019_
    where IP1 - IP3 are the IPs of the three nodes in the set.
    (in our case, update /etc/noobaa_supervisor.conf and add a mongos service containing the command above)
+
 Setting up the Shards
 
 6. Connect to the primary mongod by using _mongo --host IP --port PORT_
