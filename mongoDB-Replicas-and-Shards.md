@@ -19,7 +19,10 @@ This page will be broken into 3 sections:
 2. On each of the machine start the mongod service with the _--replSet "_NAME_OF_REPLICA_"_
    (in our case, update the /etc/noobaa_supervisor.conf command for the mongodb service)
 3. On one of the nodes (the one you wish to be the primary) run_ rs.initiate()_
-4. On the primary node, run _rs.add(<IP>:<PORT>)_ for each 
+4. On the primary node, run _rs.add(IP:PORT)_ for each additional node in the replica set
+5. You can verify the replica set configuration and status by using _rs.status()_ and _rs.conf()_
+
+These steps can also be performed via the mongo config file.
 
 #### Creating a Shard Cluster in MongoDB
 
