@@ -11,3 +11,18 @@ Bugs severity was used based on: https://github.com/maqetta/maqetta/wiki/Severit
 *  [cpp Code for Windows](https://github.com/noobaa/noobaa-core/wiki/Manage-cpp-code-for-windows-(agent-active-users-code))
 *  [Signing Tool](https://github.com/noobaa/noobaa-core/wiki/Signing-Tool)
 *  [SSL Certificate on Heroku](https://github.com/noobaa/noobaa-core/wiki/SSL-certificate-on-Heroku)
+*  [Build Machines](https://github.com/noobaa/noobaa-core/wiki/Build-Machines)
+*  [Heroku Commands](https://github.com/noobaa/noobaa-core/wiki/Heroku-commands)
+*  [MongoDB Commands](https://github.com/noobaa/noobaa-core/wiki/MongoDB-Commands)
+*  [mongoDB Replicas and Shards]
+
+# Knowledge & Overview
+*  [Welcome to NooBaa](https://github.com/noobaa/noobaa-core/wiki/Welcome!)
+*  [Background & Terminology](https://github.com/noobaa/noobaa-core/wiki/Background-and-Terminology)
+*  [Environment, Modules and Tools Overview](https://github.com/noobaa/noobaa-core/wiki/Overview)
+*  [Storage Overview](https://github.com/noobaa/noobaa-core/wiki/Storage-Overview)
+
+# NooBaa Specific Technicals
+*  [First HA Discussion](https://github.com/noobaa/noobaa-core/wiki/First-High-Availability-Discussion)
+*  [Free Space Policy Discussion](https://github.com/noobaa/noobaa-core/wiki/Free-Space-Policy)
+*  [RPC](https://github.com/noobaa/noobaa-core/wiki/RPC)
