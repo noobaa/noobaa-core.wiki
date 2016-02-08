@@ -3,7 +3,7 @@ General ReplicaSet and Sharding deployment. Assumes MongoDB version 3.2 and up.
 This page will be broken into 2 sections:
 
 1. [Creating a Replica Set in MongoDB](#my-Creating a Replica Set in MongoDB)
-2. [Creating a Shard Cluster in MongoDB](#Creating a Shard Cluster (With Replica Set) in MongoDB)
+2. [Creating a Shard Cluster in MongoDB](#Creating a Shard Cluster in MongoDB)
 
 #### Creating a Replica Set in MongoDB
 
@@ -23,7 +23,7 @@ This page will be broken into 2 sections:
 
 These steps can also be performed via the mongo config file.
 
-#### Creating a Shard Cluster (With Replica Set) in MongoDB
+#### Creating a Shard Cluster in MongoDB
 
 **MongoDB Documentation**
 * [Deploy Sharded Cluster](https://docs.mongodb.org/manual/tutorial/deploy-shard-cluster/)
