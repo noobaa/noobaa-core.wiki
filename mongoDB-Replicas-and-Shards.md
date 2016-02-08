@@ -26,7 +26,7 @@ These steps can also be performed via the mongo config file.
 #### Creating a Shard Cluster (With Replica Set) in MongoDB
 
 **MongoDB Documentation**
-* https://docs.mongodb.org/manual/tutorial/deploy-shard-cluster/
+* [Deploy Sharded Cluster](https://docs.mongodb.org/manual/tutorial/deploy-shard-cluster/)
 
 **Cut to the Chase**
 
