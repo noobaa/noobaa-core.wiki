@@ -1,7 +1,5 @@
 Welcome to the noobaa-core wiki!
 
-Bugs severity was used based on: https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues
-
 # Development & Testing Environment
 *  [CI](https://github.com/noobaa/noobaa-core/wiki/CI-(Continuous-Integration))
 *  [Clearing db & env](https://github.com/noobaa/noobaa-core/wiki/Clear-db-and-Env)
@@ -12,15 +10,16 @@ Bugs severity was used based on: https://github.com/maqetta/maqetta/wiki/Severit
 *  [Signing Tool](https://github.com/noobaa/noobaa-core/wiki/Signing-Tool)
 *  [SSL Certificate on Heroku](https://github.com/noobaa/noobaa-core/wiki/SSL-certificate-on-Heroku)
 *  [Build Machines](https://github.com/noobaa/noobaa-core/wiki/Build-Machines)
-*  [Heroku Commands](https://github.com/noobaa/noobaa-core/wiki/Heroku-commands)
-*  [MongoDB Commands](https://github.com/noobaa/noobaa-core/wiki/MongoDB-Commands)
-*  [mongoDB Replicas and Shards]
+*  [Bug Severity Definitions](https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues)
 
 # Knowledge & Overview
 *  [Welcome to NooBaa](https://github.com/noobaa/noobaa-core/wiki/Welcome!)
 *  [Background & Terminology](https://github.com/noobaa/noobaa-core/wiki/Background-and-Terminology)
 *  [Environment, Modules and Tools Overview](https://github.com/noobaa/noobaa-core/wiki/Overview)
 *  [Storage Overview](https://github.com/noobaa/noobaa-core/wiki/Storage-Overview)
+*  [Heroku Commands](https://github.com/noobaa/noobaa-core/wiki/Heroku-commands)
+*  [MongoDB Commands](https://github.com/noobaa/noobaa-core/wiki/MongoDB-Commands)
+*  [mongoDB Replicas and Shards](https://github.com/noobaa/noobaa-core/wiki/mongoDB-Replicas-and-Shards)
 
 # NooBaa Specific Technicals
 *  [First HA Discussion](https://github.com/noobaa/noobaa-core/wiki/First-High-Availability-Discussion)
