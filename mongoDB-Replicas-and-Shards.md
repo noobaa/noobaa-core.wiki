@@ -11,6 +11,7 @@ This page will be broken into 2 sections:
 * [Deploying a new replica set](https://docs.mongodb.org/manual/tutorial/deploy-replica-set/)
 * [Converting an existing stand-alone mongo to a replica set](https://docs.mongodb.org/manual/tutorial/convert-standalone-to-replica-set/)
 * [Considerations for a Geo distributed replica set](https://docs.mongodb.org/manual/tutorial/deploy-geographically-distributed-replica-set/)
+* [Replica Set Mongo Shell Command Reference](https://docs.mongodb.org/manual/reference/method/js-replication/)
 
 **Cut to the Chase**
 
@@ -27,6 +28,7 @@ These steps can also be performed via the mongo config file.
 
 **MongoDB Documentation**
 * [Deploy Sharded Cluster](https://docs.mongodb.org/manual/tutorial/deploy-shard-cluster/)
+* [Sharding Mongo Shell Command Reference](https://docs.mongodb.org/v3.0/reference/sharding/)
 
 **Cut to the Chase**
 
