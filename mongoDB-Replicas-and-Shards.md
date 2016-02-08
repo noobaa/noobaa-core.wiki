@@ -1,10 +1,9 @@
 General ReplicaSet and Sharding deployment. Assumes MongoDB version 3.2 and up.
 
-This page will be broken into 3 sections:
+This page will be broken into 2 sections:
 
 1. [Creating a Replica Set in MongoDB](#my-Creating a Replica Set in MongoDB)
-2. [Creating a Shard Cluster in MongoDB](#Creating a Shard Cluster in MongoDB)
-3. [Creating a Shard Cluster with Replica Set for Each Shard in Mongodb](#Creating a Shard Cluster with Replica Set for Each Shard in Mongodb)
+2. [Creating a Shard Cluster in MongoDB](#Creating a Shard Cluster (With Replica Set) in MongoDB)
 
 #### Creating a Replica Set in MongoDB
 
@@ -24,6 +23,19 @@ This page will be broken into 3 sections:
 
 These steps can also be performed via the mongo config file.
 
-#### Creating a Shard Cluster in MongoDB
+#### Creating a Shard Cluster (With Replica Set) in MongoDB
 
-#### Creating a Shard Cluster with Replica Set for Each Shard in Mongodb
+**MongoDB Documentation**
+* https://docs.mongodb.org/manual/tutorial/deploy-shard-cluster/
+
+**Cut to the Chase**
+
+1.  Have three machines installed with the same version of MongoDB.
+2.  On each of these instances run 
+    _mongod --configsvr --replSet SETNAME --dbpath /data/db_
+    (in our case, update the /etc/noobaa_supervisor.conf command for the mongodb service)
+3.  Choose one node to be the primary and run _rs.initiate()_ on it
+4. On the primary node, run _rs.add(IP:PORT)_ for each additional node in the replica set
+5. On each node run _mongos --configdb configReplSet/IP1:27019,IP2:27019,IP3:27019_
+   where IP1 - IP3 are the IPs of the three nodes in the set.
+   (in our case, update /etc/noobaa_supervisor.conf and add a mongos service containing the command above)
