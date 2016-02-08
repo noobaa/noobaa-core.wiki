@@ -8,4 +8,4 @@ This page will be broken into 3 sections:
 
 #### Creating a Shard Cluster in MongoDB
 
-### Creating a Shard Cluster with Replica Set for Each Shard in Mongodb
+#### Creating a Shard Cluster with Replica Set for Each Shard in Mongodb
