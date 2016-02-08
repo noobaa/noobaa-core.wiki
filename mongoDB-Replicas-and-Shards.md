@@ -14,6 +14,7 @@ This page will be broken into 3 sections:
 * [Considerations for a Geo distributed replica set](https://docs.mongodb.org/manual/tutorial/deploy-geographically-distributed-replica-set/)
 
 **Cut to the Chase**
+
 1. Have three machines installed with the same version of MongoDB.
 2. On each of the machine start the mongod service with the --replSet "_NAME_OF_REPLICA_"
    (in our case, update the /etc/noobaa_supervisor.conf command for the mongodb service)
