@@ -32,7 +32,7 @@
     $ npm install growl
 for details see https://www.npmjs.com/package/growl
 
-## Install redis
+## Install redis [no need for now]
 1. User Version v2.8, see instructions here: http://jasdeep.ca/2012/05/installing-redis-on-mac-os-x/
 or: http://redis.io/topics/quickstart
 Basically, download the package and compile.
