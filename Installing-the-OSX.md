@@ -57,7 +57,8 @@ From github, enter the desired repositories (at least do this for noobaa-core, 
 ## Before start
 before building with npm install a compiler is required. there are 2 options:
 * install Xcode from the app store or https://developer.apple.com/downloads/
-* install only llvm using home-brew (http://brew.sh): *brew install llvm*
+* install only llvm using home-brew (http://brew.sh): 
+  *brew install llvm*
 
     cd noobaa-core
     npm install
