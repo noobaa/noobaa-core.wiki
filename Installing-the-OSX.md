@@ -60,8 +60,8 @@ before building with npm install a compiler is required. there are 2 options:
 * install only llvm using home-brew (http://brew.sh): 
   *brew install llvm*
 
-     cd noobaa-core
-     npm install
+    cd noobaa-core
+    npm install
 
 ## Create an admin user in db
     Make sure mongod is running, if not, run it now.
