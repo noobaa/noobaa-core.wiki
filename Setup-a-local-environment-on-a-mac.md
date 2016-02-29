@@ -8,7 +8,7 @@
   * run bg_worker:
   *node src/bg_workers/bg_workers_starter.js*
   * run s3 server:
-  *node src/s3/s3rver_starter.js*
+  *sudo node src/s3/s3rver_starter.js*
 * create system in http://127.0.0.1:5001/
 * add nodes:
   * first agent: *node src/agent/agent_cli.js [--repl]*
