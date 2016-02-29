@@ -61,6 +61,7 @@ before building with npm install a compiler is required. there are 2 options:
   *brew install llvm*
 
     cd noobaa-core
+
     npm install
 
 ## Create an admin user in db
