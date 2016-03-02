@@ -31,4 +31,8 @@ In order to sign executable the following is required:
 
 **[Eran has the password] **
 
+## NooBaa Version signing (manually for now) toturial
+
+https://github.com/noobaa/noobaa-core/wiki/Signing-new-version
+
 More information can be found [here](https://www.digicert.com/code-signing/ev-authenticode-certificates.htm)
