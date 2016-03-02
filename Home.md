@@ -15,6 +15,7 @@ Welcome to the noobaa-core wiki!
 *  [Bug Severity Definitions](https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues)
 
 # Knowledge & Overview
+*  [Google Drive Training Materials](https://github.com/noobaa/noobaa-core/wiki/Google-Drive-Training-Materials)
 *  [Welcome to NooBaa](https://github.com/noobaa/noobaa-core/wiki/Welcome!)
 *  [Background & Terminology](https://github.com/noobaa/noobaa-core/wiki/Background-and-Terminology)
 *  [Environment, Modules and Tools Overview](https://github.com/noobaa/noobaa-core/wiki/Overview)
