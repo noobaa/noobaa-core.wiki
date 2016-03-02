@@ -4,8 +4,9 @@
 
 In order to sign executable the following is required:
 
-1. Digicert token3
-2. Windows virtual machine. 
+1. Digicert token
+2. Install VBox tools on the guest machine 
+3. Windows virtual machine. 
    
    **USB setting (VM side):**
 
