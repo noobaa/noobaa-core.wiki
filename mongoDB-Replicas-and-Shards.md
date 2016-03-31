@@ -59,6 +59,6 @@ Setting Shards
    sh.shardCollection("nbcore.objectmds", { "_id": 1 } )
 
    ```
-9. 
+[A good reference can be found at](https://docs.mongodb.org/manual/tutorial/deploy-shard-cluster/)
 
 Instead of running the services with command line args,  this configuration can be done in the mongo conf file.
