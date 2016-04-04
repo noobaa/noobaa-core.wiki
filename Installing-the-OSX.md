@@ -11,9 +11,9 @@
 3. First time install with NVM
    ```
    source ~/.nvm/nvm.sh
-   nvm install 0.10.33
-   nvm alias default 0.10.33
-   nvm use 0.10.33
+   nvm install 4.2.2
+   nvm alias default 4.2.2
+   nvm use 4.2.2
    ```  
 
    Alternatively install node v0.10.33 from http://nodejs.org/dist/
