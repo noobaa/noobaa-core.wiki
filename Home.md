@@ -13,6 +13,7 @@ Welcome to the noobaa-core wiki!
 *  [SSL Certificate on Heroku](https://github.com/noobaa/noobaa-core/wiki/SSL-certificate-on-Heroku)
 *  [Build Machines](https://github.com/noobaa/noobaa-core/wiki/Build-Machines)
 *  [Bug Severity Definitions](https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues)
+*  [Testing Framework](https://github.com/noobaa/noobaa-core/blob/master/src/test/framework/README.md)
 
 # Knowledge & Overview
 *  [Google Drive Training Materials](https://github.com/noobaa/noobaa-core/wiki/Google-Drive-Training-Materials)
