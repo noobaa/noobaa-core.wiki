@@ -27,7 +27,7 @@
 
 ~~2. To start automatically on MAC startup see here: https://alicoding.com/how-to-start-mongodb-automatically-when-starting-your-mac-os-x/~~
 
-A better way than described above, which doesn't requires running mongo as root is using brew.
+A better way than the one described above, which doesn't requires running mongo as root is using brew.
 
 After installing with ```brew install mongodb``` you can follow the instructions in the installation output. When I installed it was using the following command, but it might change between brew versions:
 ```
