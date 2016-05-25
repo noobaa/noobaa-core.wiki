@@ -23,9 +23,18 @@
 5. Install Heroku from https://toolbelt.heroku.com/
 
 ## Mongo DB
-1. Download from https://www.mongodb.org/downloads v2.4
+~~1. Download from https://www.mongodb.org/downloads v2.4~~
 
-2. To start automatically on MAC startup see here: https://alicoding.com/how-to-start-mongodb-automatically-when-starting-your-mac-os-x/
+~~2. To start automatically on MAC startup see here: https://alicoding.com/how-to-start-mongodb-automatically-when-starting-your-mac-os-x/~~
+
+A better way than described above, which doesn't requires running mongo as root is using brew.
+
+After installing with ```brew install mongodb``` you can follow the instructions in the installation output. When I installed it was using the following command, but it might change between brew versions:
+```
+brew services start mongodb
+```
+this will make mongo run automatically on login.
+
 
 ## Install growl 
     $ sudo gem install terminal-notifier
