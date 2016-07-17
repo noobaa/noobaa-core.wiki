@@ -27,7 +27,7 @@ Day-to-day achievers programs
 ##Prepare your local environment
 Please update if you have something important to add.
 
-1. [https://github.com/noobaa/noobaa/wiki/Install-on-Mac-OS](https://github.com/noobaa/noobaa/wiki/Install-on-Mac-OS) 
+1. [https://github.com/noobaa/noobaa-core/wiki/Installing-the-OSX](https://github.com/noobaa/noobaa-core/wiki/Installing-the-OSX) 
 2. [https://github.com/noobaa/noobaa-core](https://github.com/noobaa/noobaa-core)
 
 ##Training materials
