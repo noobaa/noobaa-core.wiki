@@ -9,7 +9,7 @@ Welcome to the noobaa-core wiki!
 *  [Setup a local environment on a mac](https://github.com/noobaa/noobaa-core/wiki/Setup-a-local-environment-on-a-mac)
 *  [cpp Code for Windows](https://github.com/noobaa/noobaa-core/wiki/Manage-cpp-code-for-windows-(agent-active-users-code))
 *  [Signing Tool Setup](https://github.com/noobaa/noobaa-core/wiki/Signing-Tool)
-*  [NooBaa Signing toturial](https://github.com/noobaa/noobaa-core/wiki/Signing-new-version)
+*  [NooBaa Signing tutorial](https://github.com/noobaa/noobaa-core/wiki/Signing-new-version)
 *  [SSL Certificate on Heroku](https://github.com/noobaa/noobaa-core/wiki/SSL-certificate-on-Heroku)
 *  [Build Machines](https://github.com/noobaa/noobaa-core/wiki/Build-Machines)
 *  [Bug Severity Definitions](https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues)
