@@ -32,4 +32,4 @@ Welcome to the noobaa-core wiki!
 *  [RPC](https://github.com/noobaa/noobaa-core/wiki/RPC)
 
 # Methodologies
-*  [Issues Label Definitions](https://github.com/noobaa/noobaa-core/wiki/Issues-Label-Definitions)
+*  [Issues Labels](https://github.com/noobaa/noobaa-core/wiki/Issues-Labels)
