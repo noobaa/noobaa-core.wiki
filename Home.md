@@ -31,5 +31,5 @@ Welcome to the noobaa-core wiki!
 *  [RPC](https://github.com/noobaa/noobaa-core/wiki/RPC)
 
 # Methodologies
-*  [Issues Severity and Priority](https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues)
+*  [Issues Severity and Priority](https://github.com/noobaa/noobaa-core/wiki/Issues-Severity-and-Priority)
 *  [UX Issues](https://github.com/noobaa/noobaa-core/wiki/UX-Issues)
