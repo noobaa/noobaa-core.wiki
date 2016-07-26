@@ -1,4 +1,4 @@
-# Labels
+# Definition of labels
 
 Based on https://uxmag.com/articles/quantifying-usability
 
