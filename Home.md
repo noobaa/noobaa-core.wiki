@@ -12,7 +12,6 @@ Welcome to the noobaa-core wiki!
 *  [NooBaa Signing tutorial](https://github.com/noobaa/noobaa-core/wiki/Signing-new-version)
 *  [SSL Certificate on Heroku](https://github.com/noobaa/noobaa-core/wiki/SSL-certificate-on-Heroku)
 *  [Build Machines](https://github.com/noobaa/noobaa-core/wiki/Build-Machines)
-*  [Bug Severity Definitions](https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues)
 *  [Testing Framework](https://github.com/noobaa/noobaa-core/blob/master/src/test/framework/README.md)
 *  [Visual Studio Code](https://github.com/noobaa/noobaa-core/wiki/Visual-Studio-Code)
 
@@ -32,4 +31,5 @@ Welcome to the noobaa-core wiki!
 *  [RPC](https://github.com/noobaa/noobaa-core/wiki/RPC)
 
 # Methodologies
-*  [Issues Labels](https://github.com/noobaa/noobaa-core/wiki/Issues-Labels)
+*  [Issues Severity and Priority](https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues)
+*  [UX Issues](https://github.com/noobaa/noobaa-core/wiki/Issues-Labels)
