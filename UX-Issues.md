@@ -1,4 +1,4 @@
-# UX labels
+# Labels
 
 Based on https://uxmag.com/articles/quantifying-usability
 
