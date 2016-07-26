@@ -32,4 +32,4 @@ Welcome to the noobaa-core wiki!
 
 # Methodologies
 *  [Issues Severity and Priority](https://github.com/maqetta/maqetta/wiki/Severity-and-Priority-of-Issues)
-*  [UX Issues](https://github.com/noobaa/noobaa-core/wiki/Issues-Labels)
+*  [UX Issues](https://github.com/noobaa/noobaa-core/wiki/UX-Issues)
