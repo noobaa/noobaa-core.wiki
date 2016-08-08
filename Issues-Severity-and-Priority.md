@@ -46,13 +46,17 @@ The available tags for priority are as follows:
 * **Priority Critical**
  * Cannot ship the release/milestone until completed.
  * Should be addressed immediately before any lower priority items.
+
 *UX perspective: High user value + Quick fix (bring the most visible benefit to your users in the shortest amount of time).
 * **Priority High**
  * Part of the "must-include" plan for the given milestone
+
 ***UX perspective: High user value + Long fix 
 * **Priority Medium**
  * Highly desirable but not essential for given milestone.
+
 ***UX perspective: Low user value + Quick fix 
 * **Priority Low**
  * Desirable for given milestone but not essential, should be pursued if opportunity arises to address in a safe and timely manner
+
 ***UX perspective: Low user value + Long fix 
