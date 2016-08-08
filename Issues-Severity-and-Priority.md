@@ -12,6 +12,7 @@ The available tags for severity are as follows:
 * **Severity 1**
  * Critical customer/product impact. This indicates you are unable to use the overall product resulting in a critical impact on operations. This condition requires an immediate solution.
  * The product is unable to operate or the product caused other critical software to fail and there is no acceptable way to work around the problem.
+
 **UX perspective: If the user cannot complete the task he is trying to complete
 
 * **Severity 2**
@@ -19,6 +20,7 @@ The available tags for severity are as follows:
  * Severely limited can mean that a task is unable to operate, the task caused other critical software to fail, or the task is usable but not without severe difficulty.
  * A serious performance degradation might fall into this category unless it was so bad as to render the system completely inoperative.
  * This can mean that function which you were attempting to use failed to function, but a temporary work-around is available.
+
 **UX perspective: If the user gets frustrated during the task/ experience and may give up  
 
 * **Severity 3**
@@ -29,6 +31,7 @@ The task that you were attempting to use behaved in a manner which is incorrect 
  * This can include situations where some side effect is observed which does not significantly harm operations.
  * Documentation that causes the customer to perform some operation which damaged data (unintentional deletion, corruption, etc.) would more likely be listed as a severity 2 problem.
  * This can not include cases where customer data is inaccurately stored, or retrieved. Data integrity problems require a severity of 2 or higher.
+
 **UX perspective: If the user is annoyed by the experience- but is able to complete the task in a reasonable time. 
 
 * **Severity 4**
@@ -43,7 +46,7 @@ The available tags for priority are as follows:
 * **Priority Critical**
  * Cannot ship the release/milestone until completed.
  * Should be addressed immediately before any lower priority items.
-***UX perspective: High user value + Quick fix (bring the most visible benefit to your users in the shortest amount of time).
+*UX perspective: High user value + Quick fix (bring the most visible benefit to your users in the shortest amount of time).
 * **Priority High**
  * Part of the "must-include" plan for the given milestone
 ***UX perspective: High user value + Long fix 
