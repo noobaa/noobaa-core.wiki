@@ -12,7 +12,7 @@ The available tags for severity are as follows:
 * **Severity 1**
  * Critical customer/product impact. This indicates you are unable to use the overall product resulting in a critical impact on operations. This condition requires an immediate solution.
  * The product is unable to operate or the product caused other critical software to fail and there is no acceptable way to work around the problem.
- * _UX perspective:_ If the user cannot complete the task at all 
+ * _UX perspective:_ If the user cannot complete the task at all (or the task is taking a very long time to complete)
 
 * **Severity 2**
  * Significant customer/product impact. This indicates the product is usable but is severely limited.
