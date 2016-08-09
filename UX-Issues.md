@@ -4,8 +4,6 @@ These are the UX principles currently being used by developers working on Firefo
 
 * **ux-feedback**
  * Interfaces should provide feedback about their current status. Users should never wonder what state the system is in. [Source: Nielsen]
-* **ux-implementation-level**
- * Interfaces should not be organized around the underlying implementation and technology in ways that are illogical, or require the user to have access to additional information that is not found in the interface itself. [Source: Nielsen, Cooper]
 * **ux-jargon/ tone**
  * Users should not be required to understand any form of implementation level terminology. (This principle is a special case of ux-implementation-level). [Source: Nielsen]
  * Interfaces should not blame the user, or communicate in a way that is overly negative or dramatic.
