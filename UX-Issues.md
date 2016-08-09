@@ -26,3 +26,5 @@ These are the UX principles currently being used by developers working on Firefo
 * **ux-discovery**
  * Users should be able to discover functionality and information by visually exploring the interface, they should not be forced to recall information from memory. (This is often the nemesis of ux-minimalism since additional visible items diminish the relative visibility of other items being displayed). [Source: Nielsen]
  * Controls that are more important or more commonly used should leverage visual variables such as size and contrast so that they have more dominance and weight relative to other controls. 
+* **UI implementation**
+ * When User interface doesn't match UX requirements or creates a visual problem 
