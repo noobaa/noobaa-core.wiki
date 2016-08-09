@@ -15,19 +15,16 @@ These are the UX principles currently being used by developers working on Firefo
  * In general software should be internally consistent with itself, and externally consistent with similar interfaces to leverage the user's existing knowledge. [Source: Nielsen]
 * **ux-error-prevention**
  * Interfaces should proactively try to prevent errors from happening. [Source: Nielsen]
-* **ux-mode-error**
- * Users should not encounter errors because the interface is in a different state than they expected it to be. (This principle is a special case of ux-error-prevention).
+ * Users should not encounter errors because the interface is in a different state than they expected it to be. 
 * **ux-error-recovery**
  * Interfaces should proactively help users recover from both user errors and technology errors. (A preferable case is to address through ux-error-prevention so that the error does not occur). [Source: Nielsen]
-* **ux-discovery**
- * Users should be able to discover functionality and information by visually exploring the interface, they should not be forced to recall information from memory. (This is often the nemesis of ux-minimalism since additional visible items diminish the relative visibility of other items being displayed). [Source: Nielsen]
 * **ux-minimalism/ efficiency**
  * Interfaces should be as simple as possible, both visually and interactively. Interfaces should avoid redundancy. (This principle is often the nemesis of ux-discovery since removing or hiding items deep into the interface forces the user to rely more on memory than recognition). [Source: Nielsen]
 * **ux-interruption**
  * Interfaces should not interrupt the user. Interfaces should never ask the user a question that they are not prepared to answer simply for a false sense of ux-control. In general software should only speak when spoken to.
-* **ux-natural-mapping**
- * Controls should be placed in the correct location relative to the effect that they will have. [Source: Norman]
 * **ux-affordance**
  * Controls should visually express how the user should interact with them. [Source: Norm]
-* **ux-visual-hierarchy**
- * Controls that are more important or more commonly used should leverage visual variables such as size and contrast so that they have more dominance and weight relative to other controls. (This principle is an adaption of ux-discovery).
+ * Controls should be placed in the correct location relative to the effect that they will have. [Source: Norman]
+* **ux-discovery**
+ * Users should be able to discover functionality and information by visually exploring the interface, they should not be forced to recall information from memory. (This is often the nemesis of ux-minimalism since additional visible items diminish the relative visibility of other items being displayed). [Source: Nielsen]
+ * Controls that are more important or more commonly used should leverage visual variables such as size and contrast so that they have more dominance and weight relative to other controls. 
