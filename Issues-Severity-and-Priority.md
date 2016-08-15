@@ -54,3 +54,5 @@ The available tags for priority are as follows:
 * **Priority Low**
  * Desirable for given milestone but not essential, should be pursued if opportunity arises to address in a safe and timely manner
  * _UX perspective:_ Low user value + Long fix 
+
+*** Value is determined by weighing the number of users it impacts, how often the issue is faced, whether it is part of a core workflow, and how it impacts conversions.
