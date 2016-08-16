@@ -17,7 +17,7 @@ These are the UX principles currently being used by developers working on Firefo
 * **ux-error-recovery**
  * Interfaces should proactively help users recover from both user errors and technology errors. (A preferable case is to address through ux-error-prevention so that the error does not occur). [Source: Nielsen]
 * **ux-minimalism**
- * Interfaces should be as simple as possible, both visually and interactively. Interfaces should avoid redundancy. (This principle is often the nemesis of ux-discovery since removing or hiding items deep into the interface forces the user to rely more on memory than recognition). [Source: Nielsen]
+ * Interfaces should be as simple as possible, both visually and interactively and should avoid redundancy. make sure not to oversimplify for the sake of minimalism. [Source: Nielsen]
 * **ux-flexibility/ efficiency**
  * Interfaces should be as efficient as possible, minimizing the complexity of actions and the overall time to complete a task. Allow users to tailor frequent actions.
 * **ux-interruption**
