@@ -1,4 +1,4 @@
-# Introduction
+# Introduction for the short way (trust me, I tried all)
 
 The basic idea is exporting OVA from ESX, convert it to VHD and upload it to Azure as image. 
 
