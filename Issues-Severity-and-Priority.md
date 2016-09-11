@@ -56,3 +56,5 @@ The available tags for priority are as follows:
  * _UX perspective:_ Low user value + Long fix 
 
 *** Value is determined by weighing the number of users it impacts, how often the issue is faced, whether it is part of a core workflow, and how it impacts conversions.
+
+UX Presentaion: https://drive.google.com/open?id=0B6y-fVpfuCXeelVsMTZkckVvOGM
