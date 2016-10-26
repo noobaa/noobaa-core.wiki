@@ -6,7 +6,7 @@ The offering is a NooBaa core VM ready for deployment.
 
 In order to upgrade this offering with a newer version, the following steps are required:
 
-1. boot the machine (virtual machines (classic) noobaa05clean26oct16v2)
+1. boot the machine (virtual machines (classic) [noobaa05clean26oct16v2](https://portal.azure.com/#resource/subscriptions/38d88974-5f0b-4ece-84e3-5fb6628393ec/resourceGroups/images/providers/Microsoft.ClassicCompute/virtualMachines/noobaa05clean26oct16v2/overview))
 2. Activate, upgrade to the right version
 3. login via ssh (noobaaroot and the master secret)
 4. run /root/node_modules/noobaa-core/src/deploy/NVA_build/deploy_base/clean_ova.sh azure
