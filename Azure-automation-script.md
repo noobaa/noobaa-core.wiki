@@ -1,0 +1,33 @@
+### Usage
+
+```
+node src/deploy/azure.js \
+  --app <server> \
+  --resource <resource-group> \
+  --storage <storage-account> \
+  --vnet <vnet> \
+  --scale <agents-number> \
+  --agent_conf <agent-conf> \
+  --os <os-name>
+```
+
+- **scale** - works as intended scale 0 will remove all your agents (added by the script of course)
+and scale X will add/remove the number of agent to get to X agents in your azure env.
+
+- **os** - decide what operating system you want your agent to be from the following options: ubuntu16 / ubuntu14 / centos6 / win2012R2 / win2008R2 / win2016.
+
+### Requirements
+
+1. Make sure you have this in your .env:
+
+```
+AZURE_SUBSCRIPTION_ID=XXXXX
+CLIENT_ID=XXXXX
+APPLICATION_SECRET=XXXXX
+DOMAIN=XXXXX
+```
+
+2. Install azure sdk
+```
+npm install azure
+```
