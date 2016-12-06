@@ -8,7 +8,8 @@ node src/deploy/azure.js \
   --vnet <vnet> \
   --scale <agents-number> \
   --agent_conf <agent-conf> \
-  --os <os-name>
+  --os <os-name> \
+  --location <location-name> (optional)
 ```
 
 - **app** - The ip address of the target server
@@ -24,6 +25,7 @@ and scale X will add/remove the number of agent to get to X agents in your azure
 
 - **os** - decide what operating system you want your agent to be from the following options: ubuntu16 / ubuntu14 / centos6 / win2012R2 / win2008R2 / win2016.
 
+- **location** - Optional. Target location. Defaults to 'eastus'
 ### Requirements
 
 1. Make sure you have this in your .env:
