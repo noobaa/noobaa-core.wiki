@@ -37,5 +37,5 @@ DOMAIN=XXXXX
 
 2. Install azure sdk
 ```
-npm install -g azure
+npm install azure
 ```
