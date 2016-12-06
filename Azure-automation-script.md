@@ -47,4 +47,5 @@ npm install azure
 These credentials may be used for ssh into any of the created agents
 
 username: notadmin
+
 pass: Passw0rd123!
