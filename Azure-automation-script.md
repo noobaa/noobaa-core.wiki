@@ -11,6 +11,8 @@ node src/deploy/azure.js \
   --os <os-name>
 ```
 
+- **vnet** - The name of the target Azure virtual network
+
 - **scale** - works as intended scale 0 will remove all your agents (added by the script of course)
 and scale X will add/remove the number of agent to get to X agents in your azure env.
 
