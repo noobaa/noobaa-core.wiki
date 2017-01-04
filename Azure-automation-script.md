@@ -35,7 +35,9 @@ AZURE_SUBSCRIPTION_ID=XXXXX
 CLIENT_ID=XXXXX
 APPLICATION_SECRET=XXXXX
 DOMAIN=XXXXX
+AZURE_STORAGE_CONNECTION_STRING='DefaultEndpointsProtocol=https;AccountName=XXXXX;AccountKey=XXXXX'
 ```
+For the AZURE_STORAGE_CONNECTION_STRING.AccountKey, go to your storage resource => Access Keys, and copy key1. 
 
 2. Install azure sdk
 ```
