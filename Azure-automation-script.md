@@ -37,7 +37,8 @@ APPLICATION_SECRET=XXXXX
 DOMAIN=XXXXX
 AZURE_STORAGE_CONNECTION_STRING='DefaultEndpointsProtocol=https;AccountName=XXXXX;AccountKey=XXXXX'
 ```
-For the AZURE_STORAGE_CONNECTION_STRING.AccountKey, go to your storage resource => Access Keys, and copy key1. 
+AZURE_STORAGE_CONNECTION_STRING.AccountName is the storage account name being used in the request. 
+AZURE_STORAGE_CONNECTION_STRING.AccountKey can be found in the storage resource => Access Keys => key1. 
 
 2. Install azure sdk
 ```
