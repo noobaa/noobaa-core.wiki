@@ -26,29 +26,33 @@ and scale X will add/remove the number of agent to get to X agents in your azure
 - **os** - decide what operating system you want your agent to be from the following options: ubuntu16 / ubuntu14 / centos6 / win2012R2 / win2008R2 / win2016.
 
 - **location** - Optional. Target location. Defaults to 'eastus'
+
 ### Requirements
 
 1. Make sure you have this in your .env:
 
-```
-AZURE_SUBSCRIPTION_ID=XXXXX
-CLIENT_ID=XXXXX
-APPLICATION_SECRET=XXXXX
-DOMAIN=XXXXX
-AZURE_STORAGE_CONNECTION_STRING='DefaultEndpointsProtocol=https;AccountName=XXXXX;AccountKey=XXXXX'
-```
-**AZURE_STORAGE_CONNECTION_STRING.AccountName** is the storage account name being used in the request.
-**AZURE_STORAGE_CONNECTION_STRING.AccountKey** can be found in the storage resource => Access Keys => key1. 
+ ```
+ AZURE_SUBSCRIPTION_ID=XXXXX
+ CLIENT_ID=XXXXX
+ APPLICATION_SECRET=XXXXX
+ DOMAIN=XXXXX
+ AZURE_STORAGE_CONNECTION_STRING='DefaultEndpointsProtocol=https;AccountName=XXXXX;AccountKey=XXXXX'
+ ```
+
+ - **AZURE_STORAGE_CONNECTION_STRING.AccountName** is the storage account name being used in the request.
+
+ - **AZURE_STORAGE_CONNECTION_STRING.AccountKey** can be found in the storage resource => Access Keys => key1. 
 
 2. Install azure sdk
-```
-npm install azure
-```
+
+ ```
+ npm install azure
+ ```
 
 ### Connection to the agents
 
-These credentials may be used for ssh into any of the created agents
+ These credentials may be used for ssh into any of the created agents
 
-username: ```notadmin```
+ username: ```notadmin```
 
-pass: ```Passw0rd123!```
+ pass: ```Passw0rd123!```
