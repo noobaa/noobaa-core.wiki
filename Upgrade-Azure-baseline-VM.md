@@ -12,10 +12,9 @@ In order to upgrade this offering with a newer version, the following steps are 
 4. run /root/node_modules/noobaa-core/src/deploy/NVA_build/clean_ova.sh azure
 5. exit ssh
 6. stop the machine
-7. click on capture (export the machine)
-8. capture result can be found under https://noobaaimages.blob.core.windows.net/images
+7. Look for the storage account with similar name to the machine name (for example noobaa08 will have storage account noobaa08disks181). Find the VHD and get the container's access keys.
 9. Login to GBIO win machine and open Azure Storage explorer.
-10. Navigate to Images container and select the capture (it has the name of the captured machine + suffix)
+10. Navigate to Images container and duplicate the VHD
 11. Select the entry and click on the Security icon.
 12. Click on the Share Access Signatures, adjust the date to start a week ago and end in three months and click on Generate Signature. For example 
 http://noobaaimages.blob.core.windows.net/images/noobaa052clean19oct16v1-os-2016-10-19-4E66CE34.vhd?sv=2014-02-14&sr=c&sig=dJpq0Sra%2FgTvdXVzcQVFMW753Qyjl2yc6Sh23Evse0A%3D&st=2016-10-16T21%3A00%3A00Z&se=2017-03-01T22%3A00%3A00Z&sp=rl
