@@ -49,6 +49,10 @@ copy the part under **Function Code** and add the following line as the first li
 
 > !include LogicLib.nsh
 
+* copy https://drive.google.com/a/noobaa.com/file/d/0B7RUVkW8scLBVlpxbC1VWWdnd2M/view?usp=sharing to the windows machine and double click (it will install the certificate)
+* download https://drive.google.com/a/noobaa.com/file/d/0B7RUVkW8scLBbm1MRlRGMzY2WU0/view?usp=sharing and copy to c:\sign
+* test with c:\sign\signtool.exe sign /t http://timestamp.digicert.com /a c:\jenkins\workspace\win_agent_remote\build\windows\noobaa-*.exe 
+
 #Jenkins Slave Setup
 
 Add slave on the master machine.
