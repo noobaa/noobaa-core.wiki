@@ -24,7 +24,8 @@ in case of using servers option
 - **scale** - works as intended scale 0 will remove all your agents (added by the script of course)
 and scale X will add/remove the number of agent to get to X agents in your azure env.
 
-- **servers** - will add one or more noobaa server in azure - if servers are more than 1 - will cluster the servers - the servers name are taken from app
+- **servers** - will add one or more noobaa server in azure - if servers are more than 1 - will cluster the servers - the servers name are taken from app. 
+**please be advised** - if you are using a storage account which doesn't hold the default servers image - copying the image to this acount may be lengthy (around 10 minutes)
 
 - **addallimages** - will add all of the possible agents listed below under os
 
