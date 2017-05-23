@@ -7,6 +7,9 @@ This page will detail how to produce KVM image out of our current ova
 1. GBIO connectivity
 2. NooBaa ova
 
+OR
+
+Your mac with qemu - read here
 # Steps
 
 Connect to GBIO desktop 185.93.0.131 
