@@ -9,7 +9,7 @@ This page will detail how to produce KVM image out of our current ova
 
 OR
 
-Your mac with qemu - read here
+Your mac with qemu - read [here](https://github.com/noobaa/noobaa-core/wiki/Convert-OVA-to-KVM--on-Mac-OS)
 # Steps
 
 Connect to GBIO desktop 185.93.0.131 
