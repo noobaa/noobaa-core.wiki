@@ -4,7 +4,9 @@
 * (jenkins_url)/restart     - Forces a restart without waiting for builds to complete.
 
 ## saving job configuration:
-* go to (jenkins_url)/job/<job name>/config.xml and save the xml
+* go to (jenkins_url)/job/<job name\>/config.xml and save the xml
+
+
 
 
 
