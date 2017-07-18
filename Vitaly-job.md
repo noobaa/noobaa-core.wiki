@@ -14,7 +14,7 @@ currently vitaly ip is: 52.191.139.95
 
 * we are changing the root password to roonoobaa using "passwd"
 
-## now we need to make vitaly as a jenkins slave
+## Make vitaly as a jenkins slave
 * Login to the jenkins (http://13.66.231.72:8080/)
 * Go to "Jenkins -> Nodes"
 * Press on "new node"
