@@ -15,7 +15,7 @@ Welcome to the noobaa-core wiki!
 *  [Testing Framework](https://github.com/noobaa/noobaa-core/blob/master/src/test/framework/README.md)
 *  [Visual Studio Code](https://github.com/noobaa/noobaa-core/wiki/Visual-Studio-Code)
 *  [Azure automation script](https://github.com/noobaa/noobaa-core/wiki/Azure-automation-script)
-*  [Jenkins](https://github.com/noobaa/noobaa-core/wiki/jenkins-operations)
+*  [Jenkins](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
 
 # Knowledge & Overview
 *  [Google Drive Training Materials](https://github.com/noobaa/noobaa-core/wiki/Google-Drive-Training-Materials)
