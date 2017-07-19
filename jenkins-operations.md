@@ -12,6 +12,17 @@
 ## getting plugin list as xml:
 * go to (jenkins_url)/pluginManager/api/xml?depth=1&xpath=/*/*/shortName|/*/*/version&wrapper=plugins
 
+## resetting job history and it's number
+* go to "Manage Jenkins" -> "Script Console"
+* copy the lines below and replace the "copy_folder" with the job name
+* after that press run.
+```
+def jobName = "copy_folder"
+def job = Jenkins.instance.getItem(jobName)
+job.getBuilds().each { it.delete() }
+job.nextBuildNumber = 1
+job.save()
+```
 
 
 
