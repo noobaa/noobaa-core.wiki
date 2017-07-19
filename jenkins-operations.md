@@ -9,6 +9,9 @@
 ## saving job configuration:
 * go to (jenkins_url)/job/<job name\>/config.xml and save the xml
 
+## getting plugin list as xml:
+* go to (jenkins_url)/pluginManager/api/xml?depth=1&xpath=/*/*/shortName|/*/*/version&wrapper=plugins
+
 
 
 
