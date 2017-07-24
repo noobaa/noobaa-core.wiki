@@ -9,6 +9,8 @@
 * * apt-get update
 * * apt-get install oracle-java8-installer
 * * java -version
+* install git: "apt-get install git"
+* install unzip: "apt-get install unzip"
 * Now we need to open root for ssh login:
 * * vim /etc/ssh/sshd_config
 * * change the "PermitRootLogin" to yes
