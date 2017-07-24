@@ -11,6 +11,25 @@
 * * java -version
 * install git: "apt-get install git"
 * install unzip: "apt-get install unzip"
+* install build-essential: "apt-get install build-essential"
+* install nvm:
+* * git clone https://github.com/creationix/nvm.git /opt/nvm
+* * mkdir /usr/local/nvm
+* * mkdir /usr/local/node
+* * chown -R root:dev /usr/local/nvm
+* * chmod -R 775 /usr/local/nvm
+* * groupadd dev
+* * chown -R root:dev /usr/local/nvm
+* * chmod -R 775 /usr/local/nvm
+* * chown -R root:dev /usr/local/node
+* * chmod -R 775 /usr/local/node
+* Run "vi /etc/profile.d/nvm.sh" and insert the following lines:
+* * export NVM_DIR=/usr/local/nvm
+* * source /opt/nvm/nvm.sh
+* * 
+* * export NPM_CONFIG_PREFIX=/usr/local/node -> not sure we need this!
+* * export PATH="/usr/local/node/bin:$PATH"  -> not sure we need this!
+
 * Now we need to open root for ssh login:
 * * vim /etc/ssh/sshd_config
 * * change the "PermitRootLogin" to yes
