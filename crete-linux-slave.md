@@ -26,6 +26,7 @@
 * Press OK
 * On the "Remote root directory" type "/var/jenkins"
 * On "Launch method" choose "Lunch slave agent via SSH"
+* Insert the `internal` ip
 * On "Credentials" choose root
 * Change the authentication method to "Non verify verification strategy" 
 * Save
