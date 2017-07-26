@@ -26,9 +26,6 @@
 * Run "vi /etc/profile.d/nvm.sh" and insert the following lines:
 * * export NVM_DIR=/usr/local/nvm
 * * source /opt/nvm/nvm.sh
-* * 
-* * export NPM_CONFIG_PREFIX=/usr/local/node -> not sure we need this!
-* * export PATH="/usr/local/node/bin:$PATH"  -> not sure we need this!
 
 * Now we need to open root for ssh login:
 * * vim /etc/ssh/sshd_config
