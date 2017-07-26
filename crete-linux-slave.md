@@ -41,6 +41,15 @@
 * * nvm install <version>
 * * nvm use <version>
 
+* mkdir /usr/local/noobaa/
+* vim /usr/local/noobaa/.env and add the following:
+* * #AZURE
+* * AZURE_SUBSCRIPTION_ID=a3556050-2d88-42a4-a4e3-f0a2087edc60
+* * CLIENT_ID=199522b3-407d-45eb-b7fb-023d21ab6406
+* * APPLICATION_SECRET=1qaz2wsx
+* * DOMAIN=noobaa.com
+* * AZURE_STORAGE_CONNECTION_STRING='<storage key>'
+
 ## Make the linux as a jenkins slave
 * Login to the jenkins (http://13.66.231.72:8080/)
 * Go to "Jenkins -> Nodes"
