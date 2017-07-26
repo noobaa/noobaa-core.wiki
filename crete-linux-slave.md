@@ -36,6 +36,13 @@
 * * restart the ssh service: "/etc/init.d/ssh restart"
 
 * we are changing the root password to roonoobaa using "passwd"
+* create a workspece: 
+* * mkdir -p /var/jenkins/workspace/<job name>/logs
+* * chmod 777 /var/jenkins/workspace/<job name>
+
+* install nvm:
+* * nvm install <version>
+* * nvm use <version>
 
 ## Make the linux as a jenkins slave
 * Login to the jenkins (http://13.66.231.72:8080/)
