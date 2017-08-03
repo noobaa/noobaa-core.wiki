@@ -13,7 +13,7 @@ In order to upgrade this offering with a newer version, the following steps are 
 5. exit ssh
 6. stop the machine
 7. Look for the storage account with similar name to the machine name (for example noobaa08 will have storage account noobaa08disks181). Find the VHD and get the container's access keys.
-9. Login to GBIO win machine and open Azure Storage explorer.
+9. Login to win machine and open Azure Storage explorer.
 10. Navigate to Images container and duplicate the VHD
 11. Select the entry and click on the Security icon.
 12. Click on the Share Access Signatures, adjust the date to start a week ago and end in three months and click on Generate Signature. For example 
