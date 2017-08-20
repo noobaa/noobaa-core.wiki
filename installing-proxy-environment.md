@@ -4,7 +4,7 @@
 - Installing Squid "yum install squid"
 - create backup "cp /etc/squid/squid.conf /etc/squid/squid.conf.default"
 - configure Squid: "vi /etc/squid/squid.conf"
--- add the line: "acl <Name> src <internal ip> # Home IP http\_access allow client"
+-- add the line: "acl \<Name\> src \<internal ip\> # Home IP http\\_access allow client"
 - open a port in the FW: "iptables -A INPUT -m state --state NEW -m tcp -p tcp --dport 3128 -j ACCEPT"
 - restart the service: "service squid restart"
 - check that the squid is on: "chkconfig squid on"
