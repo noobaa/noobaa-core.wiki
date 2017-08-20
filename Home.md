@@ -17,6 +17,7 @@ Welcome to the noobaa-core wiki!
 *  [Azure automation script](https://github.com/noobaa/noobaa-core/wiki/Azure-automation-script)
 *  [Jenkins](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
 *  [Releasing build](https://github.com/noobaa/noobaa-core/wiki/Releasing-build)
+*  [installing-proxy-environment](https://github.com/noobaa/noobaa-core/wiki/installing-proxy-environment)
 
 # Knowledge & Overview
 *  [Google Drive Training Materials](https://github.com/noobaa/noobaa-core/wiki/Google-Drive-Training-Materials)
