@@ -8,6 +8,7 @@
 - open a port in the FW: "iptables -A INPUT -m state --state NEW -m tcp -p tcp --dport 3128 -j ACCEPT"
 - restart the service: "service squid restart"
 - check that the squid is on: "chkconfig squid on"
+* connection log is under "/var/log/squid/access.log"
 
 ## installing Noobaa
 - install noobaa
@@ -15,7 +16,7 @@
 - add security rule for inbound and outbound "105 <name> Any Internet Custom (Any/Any) Deny"
 
 ## installing windows for connecting to the noobaa UI 
-- log into the internal nooba ip "//<ip>:8080"
+- log into the internal nooba ip "//\<ip\>:8080"
 - try to add an activation code
 - add the centos (the proxy) internal ip as a proxy
 - add the 3128 as a port
