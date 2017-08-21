@@ -6,3 +6,5 @@ before we release build we should verify the following:
 * config DNS
 * config syslog
 * create cluster (cluster_test.js)
+* write object
+* read object 
