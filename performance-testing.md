@@ -1,7 +1,7 @@
 # performance testing
 
 # • Network:
-  * [linux: iperf/iperf3]()
+  * [linux: iperf](https://github.com/noobaa/noobaa-core/wiki/Iperf)
   * node: src/rpc/rpc_benchmark.js
   * node: src/tools/tcp_speed.js
   * node: src/tools/http_speed.js
