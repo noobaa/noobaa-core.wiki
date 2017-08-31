@@ -1,0 +1,17 @@
+# performance testing
+
+# • Network:
+  * [linux: iperf/iperf3]()
+  * node: src/rpc/rpc_benchmark.js
+  * node: src/tools/tcp_speed.js
+  * node: src/tools/http_speed.js
+
+# • Drive:
+  * linux: iozone
+  * node: src/agent/block_store_speed.js
+  * node: missing another tool to test direct FS write/read performance
+
+# • CPU:
+  * node: src/rpc/coding_speed.js
+  * node: src/rpc/cpu_speed.js
+  * node: src/rpc/rand_speed.js
