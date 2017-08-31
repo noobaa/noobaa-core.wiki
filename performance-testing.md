@@ -7,7 +7,7 @@
   * node: src/tools/http_speed.js
 
 # • Drive:
-  * linux: iozone
+  * [linux: iozone](https://github.com/noobaa/noobaa-core/wiki/iozone)
   * node: src/agent/block_store_speed.js
   * node: missing another tool to test direct FS write/read performance
 
