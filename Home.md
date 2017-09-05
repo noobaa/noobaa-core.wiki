@@ -29,6 +29,7 @@ Welcome to the noobaa-core wiki!
 *  [Heroku Commands](https://github.com/noobaa/noobaa-core/wiki/Heroku-commands)
 *  [MongoDB Commands](https://github.com/noobaa/noobaa-core/wiki/MongoDB-Commands)
 *  [mongoDB Replicas and Shards](https://github.com/noobaa/noobaa-core/wiki/mongoDB-Replicas-and-Shards)
+*  [Removing a member from a cluster (manual process)](https://github.com/noobaa/noobaa-core/wiki/Removing-a-member-from-a-cluster-(manual-process))
 
 # NooBaa Specific Technicals
 *  [First HA Discussion](https://github.com/noobaa/noobaa-core/wiki/First-High-Availability-Discussion)
