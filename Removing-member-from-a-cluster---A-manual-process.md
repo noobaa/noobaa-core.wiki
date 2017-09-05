@@ -1,5 +1,3 @@
-# Removing member from a cluster - A manual process 
-
 to remove a member there are 2 steps that we need to perform:
 1. remove the member from mongodb replica-set configuration
 2. remove the member from our own database and system files. these includes:
@@ -14,7 +12,7 @@ This step will remove a member from the replica set, and should restore the PRIM
    - you still need to specify the port, so the command to run the shell is `mongors --port 27000`
 - in the mongo shell you need to get the current replica set configuration using `rs.config()` command. e.g: 
 ```
-test:PRIMARY> rs.config
+test:PRIMARY> var rs_config = rs.config()
 
 test:PRIMARY> rs_config
 {
@@ -66,5 +64,14 @@ test:PRIMARY> rs_config
 	}
 }
 
+```
+- Identify the member you want to remove in the `members` array, and remove it from the configuration. e.g:
+```
+test:PRIMARY> rs_config.members = [ rs_config.members[0] ] // use only member 0 as a member
+```
+- Now configure the replica set with the new configuration, using `rs.reconfig` command:
+```
+test:PRIMARY> rs.reconfig(rs_config)
+{ "ok" : 1 }
 ```
 
