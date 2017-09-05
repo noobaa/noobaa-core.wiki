@@ -74,4 +74,42 @@ test:PRIMARY> rs_config.members = [ rs_config.members[0] ] // use only member 0 
 test:PRIMARY> rs.reconfig(rs_config)
 { "ok" : 1 }
 ```
+- Now if you run `rs.config()` you should see the new configuration:
+```
+test:PRIMARY> rs.config()
+{
+	"_id" : "test",
+	"version" : 45697,
+	"protocolVersion" : NumberLong(1),
+	"members" : [
+		{
+			"_id" : 0,
+			"host" : "52.183.37.198:27000",
+			"arbiterOnly" : false,
+			"buildIndexes" : true,
+			"hidden" : false,
+			"priority" : 1,
+			"tags" : {
 
+			},
+			"slaveDelay" : NumberLong(0),
+			"votes" : 1
+		}
+	],
+	"settings" : {
+		"chainingAllowed" : true,
+		"heartbeatIntervalMillis" : 2000,
+		"heartbeatTimeoutSecs" : 10,
+		"electionTimeoutMillis" : 10000,
+		"catchUpTimeoutMillis" : 2000,
+		"getLastErrorModes" : {
+
+		},
+		"getLastErrorDefaults" : {
+			"w" : 1,
+			"wtimeout" : 0
+		},
+		"replicaSetId" : ObjectId("59ae5450bdb5d37058a24f60")
+	}
+}
+```
