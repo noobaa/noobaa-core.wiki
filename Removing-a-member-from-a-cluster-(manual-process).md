@@ -129,7 +129,7 @@ test:PRIMARY> rs.config()
    - identify the document of the removed node, and remove it from the collection. You can identify the document according to the `owner_address` or the `owner_secret` fields.
    - in the rest of the documents, update the `shards.servers` field with an updated array without the removed server.
 2. Now, **In all members of the cluster**, remove the ip of the removed server from `MONGO_RS_URL` in .env
-3. restart all services but mongo `supervisorctl restart bg_workers hosted_agents s3rver webserver`
+3. **In all members of the cluster** restart all services but mongo `supervisorctl restart bg_workers hosted_agents s3rver webserver`
 
 
 
