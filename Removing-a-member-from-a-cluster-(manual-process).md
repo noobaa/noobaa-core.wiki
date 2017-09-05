@@ -1,6 +1,6 @@
 # TL;DR
 1. **In the removed member (if alive)** - `supervisorctl stop all`
-2. **In the master** - reconfigure the replica set without the removed member:
+2. **In the master** - reconfigure the replica set to exclude the removed member:
    - `mongors --port 27000`
    - `var rs_config = rs.config()`
    - edit `rs_config.members` to exclude the removed node
