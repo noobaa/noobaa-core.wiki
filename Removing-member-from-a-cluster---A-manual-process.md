@@ -1,16 +1,26 @@
-to remove a member there are 2 steps that we need to perform:
-1. remove the member from mongodb replica-set configuration
-2. remove the member from our own database and system files. these includes:
-   - clsuters collection in mongo 
-   - `.env` file
+# TL;DR
+1. **In the removed member (if alive)** - `supervisorctl stop all`
+2. **In the master** - reconfigure the replica set without the removed member:
+   - `mongors --port 27000`
+   - `var rs_config = rs.config()`
+   - edit `rs_config.members` to exclude the removed node
+   - `rs.reconfig(rs_config, {force: true})`
+3. **In the master** - update `clusters` collection with the correct topology:
+   - `db.clusters.remove({ owner_address: removed_server_ip })`
+   - `db.clusters.updateMany({},{$set:{"shards.0.servers": new_servers_array}})`
+4. **In all members** - update `MONGO_RS_URL` in .env to exclude the removed ip
+5. **In all members** - `supervisorctl restart bg_workers hosted_agents s3rver webserver`
 
-## First step - remove member from mongodb configuration
+
+# Long explanation 
+
+## remove member from mongodb configuration
 This step will remove a member from the replica set, and should restore the PRIMARY in case there isn't a majority to elect one (e.g. a cluster of 2 members, and one is down). [The instructions are based on this document](https://docs.mongodb.com/manual/tutorial/remove-replica-set-member/)
-- If it's not already down - shut down or stop mongod in the member you want to remove.
-- if there is a PRIMARY (master) node, go into the mongo shell in that machine
+1. If it's not already down - shut down or stop mongod in the member you want to remove.
+2. if there is a PRIMARY (master) node, go into the mongo shell in that machine
    - When clusterized, use `mongors` instead of `mongo`. It is a wrapper to the mongo shell which authenticates the mongo shell using the ssl certificates.
    - you still need to specify the port, so the command to run the shell is `mongors --port 27000`
-- in the mongo shell you need to get the current replica set configuration using `rs.config()` command. e.g: 
+3. in the mongo shell you need to get the current replica set configuration using `rs.config()` command. e.g: 
 ```
 test:PRIMARY> var rs_config = rs.config()
 
@@ -65,16 +75,16 @@ test:PRIMARY> rs_config
 }
 
 ```
-- Identify the member you want to remove in the `members` array, and remove it from the configuration. e.g:
+4. Identify the member you want to remove in the `members` array, and remove it from the configuration. e.g:
 ```
 test:PRIMARY> rs_config.members = [ rs_config.members[0] ] // use only member 0 as a member
 ```
-- Now configure the replica set with the new configuration, using `rs.reconfig` command:
+5. Now configure the replica set with the new configuration, using `rs.reconfig` command. If there is no PRIMARY in the cluster you will need to run from a SECONDARY node using the `force` option:
 ```
-test:PRIMARY> rs.reconfig(rs_config)
+test:PRIMARY> rs.reconfig(rs_config, {force: true})
 { "ok" : 1 }
 ```
-- Now if you run `rs.config()` you should see the new configuration:
+6. Now if you run `rs.config()` you should see the new configuration:
 ```
 test:PRIMARY> rs.config()
 {
@@ -113,3 +123,21 @@ test:PRIMARY> rs.config()
 	}
 }
 ```
+
+## Update database and system files
+1. First update the changes in the `clusters` collection. **From the primary node**, go to the mongo shell (`mongors nbcore --port 27000`).
+   - identify the document of the removed node, and remove it from the collection. You can identify the document according to the `owner_address` or the `owner_secret` fields.
+   - in the rest of the documents, update the `shards.servers` field with an updated array without the removed server.
+2. Now, **In all members of the cluster**, remove the ip of the removed server from `MONGO_RS_URL` in .env
+3. restart all services but mongo `supervisorctl restart bg_workers hosted_agents s3rver webserver`
+
+
+
+
+
+
+
+
+
+
+
