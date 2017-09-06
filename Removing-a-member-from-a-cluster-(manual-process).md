@@ -12,7 +12,7 @@ In any step of the process, if for some reason you don't see `mongod` running or
    - run mongo shell: `mongors --port 27000`
    - store the configuration in a local variable: `var rs_config = rs.config()`
    - edit `rs_config.members` variable to exclude the removed node
-      - for example if you exclude members[1]:  
+      - for example if you remove the server in members[1]:  
 `rs_config.members = [ rs_config.members[0], rs_config.members[2], ...]`
    - set the edited configuration: `rs.reconfig(rs_config, {force: true})`
 3. **Only in the master** - update `clusters` collection with the correct topology:
@@ -26,8 +26,10 @@ In any step of the process, if for some reason you don't see `mongod` running or
 
 6. If only one server remains in the cluster, it should be put back into stand alone mode instead of replica set of one server:
    - restore original supervisor.conf file (first backup the existing one)
-      - `cp /etc/noobaa_supervisor.conf /etc/noobaa_supervisor_replset_backup.conf`
-      - `cp /root/node_modules/noobaa-core/src/deploy/NVA_build/noobaa_supervisor.conf /etc/noobaa_supervisor.conf`
+   ``` 
+   cp /etc/noobaa_supervisor.conf /etc/noobaa_supervisor_replset_backup.conf
+   cp /root/node_modules/noobaa-core/src/deploy/NVA_build/noobaa_supervisor.conf /etc/noobaa_supervisor.conf
+   ```
    - `supervisorctl reload`
    - go into mongo shell `mongo nbcore`
       - remove is_clusterized flag (you should only have one document under clusters, so we are using updateOne):  
