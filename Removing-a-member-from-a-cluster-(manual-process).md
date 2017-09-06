@@ -38,7 +38,10 @@ In any step of the process, if for some reason you don't see `mongod` running or
 
 
 
-# Long explanation 
+
+
+
+# More detailed explanation 
 
 ## remove member from mongodb configuration
 This step will remove a member from the replica set, and should restore the PRIMARY in case there isn't a majority to elect one (e.g. a cluster of 2 members, and one is down). [The instructions are based on this document](https://docs.mongodb.com/manual/tutorial/remove-replica-set-member/)
