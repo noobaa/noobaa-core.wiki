@@ -1,6 +1,7 @@
 # TL;DR
-1. **In the removed member (if alive)** - `supervisorctl stop all`
-2. **In the master** - reconfigure the replica set to exclude the removed member:
+1. if there is only one single server, edit /etc/noobaa_supervisor.conf and remove "--testsystem" 
+2. **In the removed member (if alive)** - `supervisorctl stop all`
+3. **In the master** - reconfigure the replica set to exclude the removed member:
    - `mongors --port 27000`
    - `var rs_config = rs.config()`
    - edit `rs_config.members` to exclude the removed node
