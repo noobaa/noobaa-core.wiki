@@ -14,5 +14,6 @@
 ## Unlock Jenkins:
 
 To ensure Jenkins is securely set up by the administrator, a password has been written to /var/lib/jenkins/secrets/initialAdminPassword.
+
 run "less /var/lib/jenkins/secrets/initialAdminPassword" and pass the password into the jenkins.
 
