@@ -3,7 +3,16 @@
 
 * Get the jenkins repro "wget -O /etc/yum.repos.d/jenkins.repo http://pkg.jenkins-ci.org/redhat/jenkins.repo"
 * Import "sudo rpm --import https://jenkins-ci.org/redhat/jenkins-ci.org.key"
-* Install jenkins: "yum install jenkins"
-* Install java: "yum install java"
+* Install jenkins: "yum install -y jenkins"
+* Install java: "yum install -y java"
 * Check that java is installed: "java -version"
 * Check that there is no firewall: "firewall-cmd --list-all"
+
+* make sure that port 8080 is open in the firewall.
+* login to the jenkins URL with port 8080 
+
+## Unlock Jenkins:
+
+To ensure Jenkins is securely set up by the administrator, a password has been written to /var/lib/jenkins/secrets/initialAdminPassword.
+run "less /var/lib/jenkins/secrets/initialAdminPassword" and pass the password into the jenkins.
+
