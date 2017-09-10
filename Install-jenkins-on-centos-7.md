@@ -17,3 +17,4 @@ To ensure Jenkins is securely set up by the administrator, a password has been w
 
 run "less /var/lib/jenkins/secrets/initialAdminPassword" and pass the password into the jenkins.
 
+* run the Getting Started.
