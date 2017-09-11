@@ -19,4 +19,4 @@ run "less /var/lib/jenkins/secrets/initialAdminPassword" and pass the password i
 
 * run the Getting Started.
 
-* [Back to jenking menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
+* [Back to jenkins menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
