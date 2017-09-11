@@ -26,6 +26,5 @@ currently vitaly ip is: 52.191.139.95
 * Change the authentication method to "Non verify verification strategy" 
 * Save
 
-
-
-* [Back to jenking menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
+## Back to jenkins menu page
+* [Back to jenkins menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
