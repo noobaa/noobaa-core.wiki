@@ -5,6 +5,7 @@
 * Import "sudo rpm --import https://jenkins-ci.org/redhat/jenkins-ci.org.key"
 * Install jenkins: "yum install -y jenkins"
 * Install java: "yum install -y java"
+* Install git "yum install -y git"
 * Check that java is installed: "java -version"
 * Check that there is no firewall: "firewall-cmd --list-all"
 
