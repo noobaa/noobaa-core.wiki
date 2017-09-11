@@ -21,7 +21,7 @@
 * in the Configure:
 * * On "Remote root directory" add "c:\jenkins"
 * * Choose "Launch agents via Java Web Start" and save
-* Go to: Manage Jenkins => Manage Nodes => <node name>
+* Go to: Manage Jenkins => Manage Nodes => \<node name\>
 * * Press lunch
 * * When it is connecting press on "File => Install as Windows Service"
 * * Start, type Services and Select the Services program.
