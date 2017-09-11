@@ -19,4 +19,8 @@ run "less /var/lib/jenkins/secrets/initialAdminPassword" and pass the password i
 
 * run the Getting Started.
 
+## Connect jenkins into github:
+* [Connect jenkins into github](https://github.com/noobaa/noobaa-core/wiki/Connect-jenkins-into-github)
+
+## Back to jenkins menu page
 * [Back to jenkins menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
