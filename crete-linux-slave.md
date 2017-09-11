@@ -62,3 +62,6 @@
 * On "Credentials" choose root
 * Change the authentication method to "Non verify verification strategy" 
 * Save
+
+
+* [Back to jenking menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
