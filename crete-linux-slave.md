@@ -24,8 +24,8 @@
 * * chown -R root:dev /usr/local/node
 * * chmod -R 775 /usr/local/node
 * Run "vi /etc/profile.d/nvm.sh" and insert the following lines:
-* * export NVM_DIR=/usr/local/nvm
-* * source /opt/nvm/nvm.sh
+* * export NVM_DIR=/opt/nvm
+* * source ${NVM_DIR}/nvm.sh
 
 * Now we need to open root for ssh login:
 * * vim /etc/ssh/sshd_config
