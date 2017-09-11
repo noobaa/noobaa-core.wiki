@@ -29,4 +29,5 @@
 * * Select Startup type => Automatic.
 * * Go to the Log On tab, change the Log on as to a user of the machine (notadmin)
 
- 
+
+* [Back to jenking menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
