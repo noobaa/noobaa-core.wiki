@@ -23,9 +23,8 @@ job.getBuilds().each { it.delete() }
 job.nextBuildNumber = 1
 job.save()
 ```
-
-
-* [Back to jenking menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
+## Back to jenkins menu page
+* [Back to jenkins menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
 
 
 
