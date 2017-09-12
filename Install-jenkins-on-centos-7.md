@@ -6,6 +6,11 @@
 * Install jenkins: "yum install -y jenkins"
 * Install java: "yum install -y java"
 * Install git "yum install -y git"
+* Install gcc "yum install -y gcc"
+* Install nvm:
+* * git clone https://github.com/creationix/nvm.git /opt/nvm
+* *
+* *
 * Check that java is installed: "java -version"
 * Check that there is no firewall: "firewall-cmd --list-all"
 
