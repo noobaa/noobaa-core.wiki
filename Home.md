@@ -35,7 +35,7 @@ Welcome to the noobaa-core wiki!
 *  [First HA Discussion](https://github.com/noobaa/noobaa-core/wiki/First-High-Availability-Discussion)
 *  [Free Space Policy Discussion](https://github.com/noobaa/noobaa-core/wiki/Free-Space-Policy)
 *  [RPC](https://github.com/noobaa/noobaa-core/wiki/RPC)
-*  [SchemaChanges](https://github.com/noobaa/noobaa-core/wiki/Schema-changes-between-1.12-1.13-to-2.0)
+*  [Schema Changes between 1.12/1.13 to 2.0](https://github.com/noobaa/noobaa-core/wiki/Schema-changes-between-1.12-1.13-to-2.0)
 
 # Methodologies
 *  [Issues Severity and Priority](https://github.com/noobaa/noobaa-core/wiki/Issues-Severity-and-Priority)
