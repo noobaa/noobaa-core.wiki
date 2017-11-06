@@ -13,6 +13,7 @@ currently vitaly ip is: 52.191.139.95
 * * restart the ssh service: "service sshd restart"
 
 * we are changing the root password to roonoobaa using "passwd"
+* [bash login wrapper](https://github.com/noobaa/noobaa-core/wiki/bash-login-wrapper)
 
 ## Make vitaly as a jenkins slave
 * Login to the jenkins (http://13.66.231.72:8080/)
