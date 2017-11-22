@@ -38,8 +38,8 @@
 * * chmod 777 /var/jenkins/workspace/<job name>
 
 * install nvm:
-* * nvm install <version>
-* * nvm use <version>
+* * nvm install \<version\>
+* * nvm use \<version\>
 
 * mkdir /usr/local/noobaa/
 * vim /usr/local/noobaa/.env and add the following:
