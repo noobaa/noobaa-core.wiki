@@ -48,7 +48,7 @@
 * * CLIENT_ID=199522b3-407d-45eb-b7fb-023d21ab6406
 * * APPLICATION_SECRET=JRqvAUh95fF+3aBaz0SJcB21ocTO8+MCtjJ7adg9fhE=
 * * DOMAIN=noobaa.com
-* * AZURE_STORAGE_CONNECTION_STRING='<storage key>'
+* * AZURE_STORAGE_CONNECTION_STRING='\<storage key\>'
 
 ## Make the linux as a jenkins slave
 * Login to the jenkins (http://noobaa-jenkins.westus2.cloudapp.azure.com:8080)
