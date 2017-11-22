@@ -51,7 +51,7 @@
 * * AZURE_STORAGE_CONNECTION_STRING='<storage key>'
 
 ## Make the linux as a jenkins slave
-* Login to the jenkins (http://13.66.231.72:8080/)
+* Login to the jenkins (http://noobaa-jenkins.westus2.cloudapp.azure.com:8080)
 * Go to "Jenkins -> Nodes"
 * Press on "new node"
 * Type the node name and choose "Permanent Agent"
