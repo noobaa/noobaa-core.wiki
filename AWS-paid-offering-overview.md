@@ -12,23 +12,23 @@ AWS paid offer requires that we will not ask the customer to get his activation 
  http://169.254.169.254/latest/dynamic/instance-identity/document
 The response is the following JSON. This is also the way to figure if we need this process or not (if we can't get the marketplaceProductCodes, we should behave normally)
 
-{
-  “devpayProductCodes” : null,
-    “marketplaceProductCodes” : [ “1etpchki9tt3cug6esogoyq1k” ],
-  “availabilityZone” : “us-east-1a”,
-  “version” : “2017-09-30”,
-  “instanceId” : “i-0490eb289e26e0210”,
-  “billingProducts” : null,
-  “instanceType” : “t2.large”,
-  “pendingTime” : “2017-11-21T19:49:15Z”,
-  “privateIp” : “172.30.0.18",
-  “accountId” : “638243541865",
-  “architecture” : “x86_64",
-  “kernelId” : null,
-  “ramdiskId” : null,
-  “imageId” : “ami-ba66eec0",
-  “region” : “us-east-1"
-}
+`{`
+  `“devpayProductCodes” : null,`
+    `“marketplaceProductCodes” : [ “1etpchki9tt3cug6esogoyq1k” ],`
+  `“availabilityZone” : “us-east-1a”,`
+  `“version” : “2017-09-30”,`
+  `“instanceId” : “i-0490eb289e26e0210”,`
+  `“billingProducts” : null,`
+  `“instanceType” : “t2.large”,`
+  `“pendingTime” : “2017-11-21T19:49:15Z”,`
+  `“privateIp” : “172.30.0.18",`
+  `“accountId” : “638243541865",`
+  `“architecture” : “x86_64",`
+  `“kernelId” : null,`
+  `“ramdiskId” : null,`
+  `“imageId” : “ami-ba66eec0",`
+  `“region” : “us-east-1"`
+`}`
 
 **Zaps used for this process are:**
 
