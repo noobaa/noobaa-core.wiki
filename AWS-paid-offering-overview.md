@@ -2,9 +2,9 @@ AWS paid offer requires that we will not ask the customer to get his activation 
 
 **The current temporary solution is the following:**
 
-1. Cloud-init script will register the instance and use <instance id>@noobaa.com 
-2. The registration will update temporary storage on zapier https://store.zapier.com/api/records?secret=<instance id>@noobaa.com
-3. The setup web console window will show the username (<instance id>@noobaa.com) and [optionaly] the activation code, instead of asking for the customer input.
+1. Cloud-init script will register the instance and use `<instance id>@noobaa.com`
+2. The registration will update temporary storage on zapier https://store.zapier.com/api/records?secret= `<instance id>@noobaa.com`
+3. The setup web console window will show the username (`<instance id>@noobaa.com`) and [optionaly] the activation code, instead of asking for the customer input.
 4. The activation process will clean up the temporary storage from zapier. 
 
 **AWS metadata contains all the required information**
