@@ -54,6 +54,7 @@
 * vim /var/lib/jenkins/bash-login-wrapper
 * * #!/bin/sh
 * * exec /bin/bash -l "$@"
+* chmod 777 /var/lib/jenkins/bash-login-wrapper
 
 ## Make the linux as a jenkins slave
 * Login to the jenkins (http://noobaa-jenkins.westus2.cloudapp.azure.com:8080)
