@@ -10,7 +10,7 @@ AWS paid offer requires that we will not ask the customer to get his activation 
 **AWS metadata contains all the required information**
 
  http://169.254.169.254/latest/dynamic/instance-identity/document
-The response is the following JSON
+The response is the following JSON. This is also the way to figure if we need this process or not (if we can't get the marketplaceProductCodes, we should behave normally)
 
 {
   “devpayProductCodes” : null,
