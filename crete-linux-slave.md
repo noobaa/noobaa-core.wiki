@@ -50,6 +50,7 @@
 * * DOMAIN=noobaa.com
 * * AZURE_STORAGE_CONNECTION_STRING='\<storage key\>'
 
+* mkdir /var/lib/jenkins/
 * vim /var/lib/jenkins/bash-login-wrapper
 * * #!/bin/sh
 * * exec /bin/bash -l "$@"
