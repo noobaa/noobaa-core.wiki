@@ -50,6 +50,10 @@
 * * DOMAIN=noobaa.com
 * * AZURE_STORAGE_CONNECTION_STRING='\<storage key\>'
 
+* vim /var/lib/jenkins/bash-login-wrapper
+* * #!/bin/sh
+* * exec /bin/bash -l "$@"
+
 ## Make the linux as a jenkins slave
 * Login to the jenkins (http://noobaa-jenkins.westus2.cloudapp.azure.com:8080)
 * Go to "Jenkins -> Nodes"
