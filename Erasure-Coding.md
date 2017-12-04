@@ -1,6 +1,6 @@
 ### How to enable Erasure Coding for a Bucket
 
-Login to the web console, open the web dev tools.
+Login to the NooBaa web console and open Developer Tools (`Cmd-Alt-j` on Mac Chrome):
 
 To check the EC state of a bucket (replace with your bucket name):
 ```
