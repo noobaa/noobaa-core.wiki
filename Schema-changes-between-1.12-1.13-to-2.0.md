@@ -4,6 +4,7 @@
 
 ### Tier
 - Added chunk_config id (required)
+- Replicas moved from tier to chunk_config
 
 ### DataChunk
 - Extracted digest_type, cipher_type, compress_type to chunk_config
