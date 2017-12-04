@@ -1,15 +1,15 @@
 ### How to enable Erasure Coding for a Bucket
 
-1. Open the web console and write:
+Login to the web console, open the web dev tools.
+
+To check the EC state of a bucket (replace with your bucket name):
 ```
 nb.api.bucket.read_bucket({name:'first.bucket'})
-    .then(res => nb.api.tier.read_tier({
-        name: res.tiering.tiers[0].tier
-    }))
+    .then(res => nb.api.tier.read_tier({ name: res.tiering.tiers[0].tier }))
+    .then(res => console.warn(res.chunk_coder_config))
 ```
-Replace the name `first.bucket` with the desired bucket name
 
-2. Once the previous command worked you can run:
+Update to use EC:
 ```
 nb.api.bucket.read_bucket({name:'first.bucket'})
     .then(res => nb.api.tier.update_tier({
@@ -18,4 +18,11 @@ nb.api.bucket.read_bucket({name:'first.bucket'})
     }))
 ```
 
-3. That's it.
+Update to use Replicas:
+```
+nb.api.bucket.read_bucket({name:'first.bucket'})
+    .then(res => nb.api.tier.update_tier({
+        name: res.tiering.tiers[0].tier,
+        chunk_coder_config: { replicas: 3 }
+    }))
+```
