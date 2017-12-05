@@ -27,8 +27,8 @@ nb.api.bucket.read_bucket({ name:'first.bucket' })
     }))
 ```
 
-=== Known Gaps
+### Known Gaps
 - Spillover - tier for write is not considering available space
 - Scrubber/Node-Rebuild - not creating new block for missing fragments
 - Cloud Resource - parity fragments are created on cloud/internal-storage
-- Update Tier Config - moving chunks between tiers with different config still uses previous config
+- Update Tier Config / Spillover - moving chunks between tiers with different config still uses previous config
