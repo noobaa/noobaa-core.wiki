@@ -32,3 +32,14 @@ nb.api.bucket.read_bucket({ name:'first.bucket' })
 - Scrubber/Node-Rebuild - not creating new block for missing fragments
 - Cloud Resource - parity fragments are created on cloud/internal-storage
 - Update Tier Config / Spillover - moving chunks between tiers with different config still uses previous config
+
+### Test plan
+1. Data path (3R & EC) - R/W integrity, MD operations, S3 copy, Multipart uploads.
+2. Data availability (3R & EC) - stop nodes and check read.
+3. Spillover
+4. Cloud
+5. Changing policy
+6. Rebuild
+7. Stress (Veritas)
+8. Performance
+9. Capacity 
