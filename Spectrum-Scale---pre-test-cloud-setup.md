@@ -8,6 +8,10 @@ IBM Product for data plan management. Its configuration is not clear, and due to
 
 https://www-01.ibm.com/marketing/iwm/iwm/web/pick.do?source=swerpzsw-scale42-3&S_TACT=C458019W&lang=en_US
 
+My copy is here, not sure it will work after 30 days. 
+
+https://storage.googleapis.com/spectrum-scale/SpectrumScale_4.2.3.0_TrialVM_NooBaa.ova
+
 ## Setup
 1. user is root, password is ibm
 2. Check the mac address of the nic that is configured for NAT. Find it with ifconfig. 
