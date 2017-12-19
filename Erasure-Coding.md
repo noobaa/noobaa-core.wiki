@@ -3,14 +3,14 @@
 Login to the NooBaa web console and open Developer Tools (`Cmd-Alt-j` on Mac Chrome):
 
 To check the EC state of a bucket (replace with your bucket name):
-```
+```javascript
 nb.api.bucket.read_bucket({ name:'first.bucket' })
     .then(res => nb.api.tier.read_tier({ name: res.tiering.tiers[0].tier }))
     .then(res => console.warn(res.chunk_coder_config))
 ```
 
 Update to use EC:
-```
+```javascript
 nb.api.bucket.read_bucket({ name:'first.bucket' })
     .then(res => nb.api.tier.update_tier({
         name: res.tiering.tiers[0].tier,
@@ -19,7 +19,7 @@ nb.api.bucket.read_bucket({ name:'first.bucket' })
 ```
 
 Update to use Replicas:
-```
+```javascript
 nb.api.bucket.read_bucket({ name:'first.bucket' })
     .then(res => nb.api.tier.update_tier({
         name: res.tiering.tiers[0].tier,
