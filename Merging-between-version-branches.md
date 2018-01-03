@@ -7,7 +7,7 @@ Apparently the solutions that avoid repeating conflict resolution is either merg
 # Cherry-picking - Preferred!
 
 ```
-# fetch all relevant branches
+# fetch and update branches from origin
 git fetch origin master:master 2.0:2.0
 
 # create new branch from master
@@ -31,7 +31,7 @@ git push
 # Using merge
 
 ```
-# fetch all relevant branches
+# fetch and update branches from origin
 git fetch origin master:master 2.0:2.0
 
 # create new branch from master
@@ -52,7 +52,7 @@ git push
 We tried to do it using a standard rebase as follows:
 
 ```
-# fetch all relevant branches
+# fetch and update branches from origin
 git fetch origin master:master 2.0:2.0
 
 # create new branch from 2.0
@@ -74,7 +74,7 @@ However, when there are resolved conflicts and this method is repeated the probl
 Even starting with a merge, and then use rebase in order to remove all duplicated commits, the result is the same as the simple rebase option that repeats conflicts.
 
 ```
-# fetch all relevant branches
+# fetch and update branches from origin
 git fetch origin master:master 2.0:2.0
 
 # create new branch from master
