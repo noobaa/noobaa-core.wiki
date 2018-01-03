@@ -49,6 +49,30 @@ git merge 2.0
 git push
 ```
 
+# Arrow
+
+Creating an "Arrow" in source control means to mark the current state of two branches as if they are merged, even if they are not in terms of git. 
+
+From https://git-scm.com/docs/git-merge#_merge_strategies:
+ours
+This resolves any number of heads, but the resulting tree of the merge is always that of the current branch head, effectively ignoring all changes from all other branches. It is meant to be used to supersede old development history of side branches.
+
+In order to mark a branch merged to another branch we can do a pseudo merge with the "ours" merge strategy like this:
+
+```
+# fetch and update branches from origin
+git fetch origin master:master 2.0:2.0
+
+# create new branch from 2.0
+git checkout -b guy-arrow-from-2-0 2.0
+
+# merge by "ours" strategy will add the missing commits to the history but will not change the master head
+git merge -s ours 2.0
+
+# push and PR
+git push
+```
+
 
 # What doesn't work?
 
