@@ -2,9 +2,32 @@ Once we create a version branch, let's say `2.0`, and keep pushing commits to th
 
 This wiki describes how to forward merge changes from 2.0 to master.
 
-# What works?
+Apparently the solutions that avoid repeating conflict resolution is either merge or cherry-pick. Using rebase will inherently force to repeat conflicts on every rebase.
+
+# Using cherry-pick - preferred
+
+```
+# fetch all relevant branches
+git fetch origin master:master
+git fetch origin 2.0:2.0
+
+# create new branch from master
+git checkout -b guy-merge-from-2-0 master
+
+# cherry-pick commits from 2.0
+git log --oneline 2.0 ^master
+git cherry-pick <commit-hash-1>
+...
+git cherry-pick <commit-hash-n>
+
+# manually resolve conflicts for each commit ...
+
+# push and PR
+git push
+```
 
 
+# Using merge
 
 ```
 # fetch all relevant branches
@@ -18,10 +41,6 @@ git checkout -b guy-merge-from-2-0 master
 git merge 2.0
 
 # manually resolve conflicts for the entire merge ...
-
-# rebase the merged commits on top of master
-# this will remove unneeded commits and potentially also the merge commit
-git rebase master
 
 # push and PR
 git push
@@ -52,4 +71,27 @@ git push
 This method seems to work well for the first time, and all the commits from 2.0 are re-created on master, so they have different commit hashes.
 
 However, when there are resolved conflicts and this method is repeated the problem is that git does *not* identify those commits on master as resolved conflicts, and the next rebase will ask to manually resolve the same conflict again without any real diff to apply.
+
+Even starting with a merge, and then use rebase in order to remove all duplicated commits, the result is the same as the simple rebase option that repeats conflicts.
+
+```
+# fetch all relevant branches
+git fetch origin master:master
+git fetch origin 2.0:2.0
+
+# create new branch from master
+git checkout -b guy-merge-from-2-0 master
+
+# merge that branch from 2.0
+git merge 2.0
+
+# manually resolve conflicts for the entire merge ...
+
+# rebase the merged commits on top of master
+# this will remove unneeded commits and potentially also the merge commit
+git rebase master
+
+# push and PR
+git push
+```
 
