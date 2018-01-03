@@ -8,8 +8,7 @@ Apparently the solutions that avoid repeating conflict resolution is either merg
 
 ```
 # fetch all relevant branches
-git fetch origin master:master
-git fetch origin 2.0:2.0
+git fetch origin master:master 2.0:2.0
 
 # create new branch from master
 git checkout -b guy-cherry-from-2-0 master
@@ -33,8 +32,7 @@ git push
 
 ```
 # fetch all relevant branches
-git fetch origin master:master
-git fetch origin 2.0:2.0
+git fetch origin master:master 2.0:2.0
 
 # create new branch from master
 git checkout -b guy-merge-from-2-0 master
@@ -55,8 +53,7 @@ We tried to do it using a standard rebase as follows:
 
 ```
 # fetch all relevant branches
-git fetch origin master:master
-git fetch origin 2.0:2.0
+git fetch origin master:master 2.0:2.0
 
 # create new branch from 2.0
 git checkout -b guy-merge-from-2-0 2.0
@@ -78,8 +75,7 @@ Even starting with a merge, and then use rebase in order to remove all duplicate
 
 ```
 # fetch all relevant branches
-git fetch origin master:master
-git fetch origin 2.0:2.0
+git fetch origin master:master 2.0:2.0
 
 # create new branch from master
 git checkout -b guy-merge-from-2-0 master
