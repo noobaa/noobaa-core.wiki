@@ -4,7 +4,7 @@ This wiki describes how to forward merge changes from 2.0 to master.
 
 Apparently the solutions that avoid repeating conflict resolution is either merge or cherry-pick. Using rebase will inherently force to repeat conflicts on every rebase.
 
-# Using cherry-pick - preferred
+# Cherry-picking - Preferred!
 
 ```
 # fetch all relevant branches
@@ -12,10 +12,12 @@ git fetch origin master:master
 git fetch origin 2.0:2.0
 
 # create new branch from master
-git checkout -b guy-merge-from-2-0 master
+git checkout -b guy-cherry-from-2-0 master
+
+# get list of commits to cherry pick (see https://git-scm.com/docs/git-cherry)
+git cherry -v master 2.0
 
 # cherry-pick commits from 2.0
-git log --oneline 2.0 ^master
 git cherry-pick <commit-hash-1>
 ...
 git cherry-pick <commit-hash-n>
