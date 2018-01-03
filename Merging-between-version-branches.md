@@ -31,6 +31,8 @@ git push
 
 # Using merge
 
+While this method works pretty easily, merges behave a bit weird as the commits that merge brings are pushed in the middle of the commit stream and a final "merge commit" is created in the end to fix any automatic merging or manual conflicts. This is why we prefer to use cherry-picking instead, but merge will work too.
+
 ```
 # fetch and update branches from origin
 git fetch origin master:master 2.0:2.0
