@@ -14,7 +14,7 @@ git fetch origin master:master 2.0:2.0
 git checkout -b guy-cherry-from-2-0 master
 
 # get list of commits to cherry pick (see https://git-scm.com/docs/git-cherry)
-git cherry -v master 2.0
+git cherry -v HEAD 2.0
 
 # cherry-pick commits from 2.0
 git cherry-pick <commit-hash-1>
