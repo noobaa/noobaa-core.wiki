@@ -40,3 +40,4 @@ Welcome to the noobaa-core wiki!
 # Methodologies
 *  [Issues Severity and Priority](https://github.com/noobaa/noobaa-core/wiki/Issues-Severity-and-Priority)
 *  [UX Issues](https://github.com/noobaa/noobaa-core/wiki/UX-Issues)
+*  [Merging between version branches](https://github.com/noobaa/noobaa-core/wiki/Merging-between-version-branches)
