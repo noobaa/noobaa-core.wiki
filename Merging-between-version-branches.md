@@ -28,27 +28,6 @@ git cherry-pick <commit-hash-n>
 git push
 ```
 
-
-# Using merge
-
-While this method works pretty easily, merges behave a bit weird as the commits that merge brings are pushed in the middle of the commit stream and a final "merge commit" is created in the end to fix any automatic merging or manual conflicts. This is why we prefer to use cherry-picking instead, but merge will work too.
-
-```
-# fetch and update branches from origin
-git fetch origin master:master 2.0:2.0
-
-# create new branch from master
-git checkout -b guy-merge-from-2-0 master
-
-# merge that branch from 2.0
-git merge 2.0
-
-# manually resolve conflicts for the entire merge ...
-
-# push and PR
-git push
-```
-
 # Arrow
 
 Creating an "Arrow" in source control means to mark the current state of two branches as if they are merged, even if they are not in terms of git. 
@@ -68,6 +47,27 @@ git checkout -b guy-arrow-from-2-0 2.0
 
 # merge by "ours" strategy will add the missing commits to the history but will not change the master head
 git merge -s ours 2.0
+
+# push and PR
+git push
+```
+
+
+# Using merge
+
+While this method works pretty easily, merges behave a bit weird as the commits that merge brings are pushed in the middle of the commit stream and a final "merge commit" is created in the end to fix any automatic merging or manual conflicts. This is why we prefer to use cherry-picking instead, but merge will work too.
+
+```
+# fetch and update branches from origin
+git fetch origin master:master 2.0:2.0
+
+# create new branch from master
+git checkout -b guy-merge-from-2-0 master
+
+# merge that branch from 2.0
+git merge 2.0
+
+# manually resolve conflicts for the entire merge ...
 
 # push and PR
 git push
