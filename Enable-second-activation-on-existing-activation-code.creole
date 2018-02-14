@@ -1,0 +1,19 @@
+In order to allow second activation, simply follow the next steps:
+
+1. Open http://phonehome.noobaa.com:8080/db/nbphonehome/signups
+
+{{https://cdn2.hubspot.net/hubfs/2981479/wiki/signups.png|Enter the details}}
+
+
+2. key: Business Email
+   value: customer@email.com
+   
+   click on Find button
+
+{{https://cdn2.hubspot.net/hubfs/2981479/wiki/signups_2.png|find the record}}
+
+3. Delete the activated field
+
+{{https://cdn2.hubspot.net/hubfs/2981479/wiki/signups_3.png|Delete this line and save}}  
+
+
