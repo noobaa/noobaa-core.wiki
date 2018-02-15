@@ -24,11 +24,12 @@ Opens a proprietary debug console tool that tracks the Management Console state 
 
 ***```nb.utils.printAsJsonInNewTab(value: any)```***
 
-Stringify the given value to JSON format and dump the json to a new window/tab.
+Stringify the ***```value```*** to JSON format and dump the json to a new window/tab.
 
 ---
 
-***```nb.utils.downloadAsJson(value)```***
-Stringify the given value to JSON format and download a file containing the json.
+***```nb.utils.downloadAsJson(value: any)```***
+
+Stringify the ***```value```*** to JSON format and download a file containing the json.
 
 ---
