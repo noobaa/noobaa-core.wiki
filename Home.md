@@ -19,6 +19,7 @@ Welcome to the noobaa-core wiki!
 *  [Releasing build](https://github.com/noobaa/noobaa-core/wiki/Releasing-build)
 *  [installing-proxy-environment](https://github.com/noobaa/noobaa-core/wiki/installing-proxy-environment)
 *  [performance-testing](https://github.com/noobaa/noobaa-core/wiki/performance-testing)
+*  [NooBaa Management Console: Command Line utils](https://github.com/noobaa/noobaa-core/wiki/NooBaa-Management-Console:-Command-Line-utils)
 
 # Knowledge & Overview
 *  [Google Drive Training Materials](https://github.com/noobaa/noobaa-core/wiki/Google-Drive-Training-Materials)
