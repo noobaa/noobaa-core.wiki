@@ -30,3 +30,5 @@ Stringify the given value to JSON format and dump the json to a new window/tab.
 
 ***```nb.utils.downloadAsJson(value)```***
 Stringify the given value to JSON format and download a file containing the json.
+
+---
