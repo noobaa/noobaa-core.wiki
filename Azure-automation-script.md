@@ -37,4 +37,4 @@ node src/deploy/azure.js --help server
 
  username: ```notadmin```
 
- pass: ``0bj3ctSt0r3!```
+ pass: ```0bj3ctSt0r3!```
