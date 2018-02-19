@@ -33,3 +33,9 @@ Stringify the ***```value```*** to JSON format and dump the json to a new window
 Stringify the ***```value```*** to JSON format and download a file containing the json.
 
 ---
+
+***```nb.utils.togglePreviewContent()```***
+
+Shows/Hides content marked as preview content
+
+---
