@@ -14,6 +14,8 @@
 - install noobaa
 - remove the external ip
 - add security rule for inbound and outbound "105 <name> Any Internet Custom (Any/Any) Deny"
+  a. for inbound: source = service tag , source service tag = internet.
+
 
 ## installing windows for connecting to the noobaa UI 
 - log into the internal nooba ip "//\<ip\>:8080"
