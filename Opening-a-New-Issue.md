@@ -31,12 +31,13 @@ Our current issue template looks like
 
 6. **Steps to reproduce** - If the issue is reproducible, write which steps were taken in order to reproduce it. If the issue is not reproducible, write what you did before the issue occur and state that you did not manage to repro.
 
-7. **Title** - please use a short descriptive title of the issue which conveys what the problem is to someone who is not into all the technical details (so for an example, 
-- s3server throws when receiving tag x-screw-me-tag 
+7. **Title** - please use a short descriptive title of the issue which conveys what the problem is to someone who is not into all the technical details. so for an example, 
 
-is not very understandable but 
+ "s3server throws when receiving tag x-screw-me-tag"
 
-- uploading a file of type .screwme fails
+ is not very understandable but 
 
-is more understandable )
+ "uploading a file of type .screwme fails"
+
+ is more understandable 
 
