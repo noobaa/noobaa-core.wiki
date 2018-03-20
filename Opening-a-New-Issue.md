@@ -44,11 +44,11 @@ Our current issue template looks like
 8. **Labels**
    We have several types of labels in the issue system.
 
-   Severity: please consult [Issue Severities](https://github.com/noobaa/noobaa-core/wiki/Issues-Severity-and-Priority) 
+   1. Severity: please consult [Issue Severities](https://github.com/noobaa/noobaa-core/wiki/Issues-Severity-and-Priority) 
 
-   Priority: No need to set
+   2. Priority: No need to set
 
-   UX tags: If the issue is a UX issue, consult [UX Issues](https://github.com/noobaa/noobaa-core/wiki/UX-Issues) for finding the correct type
+   3. UX tags: If the issue is a UX issue, consult [UX Issues](https://github.com/noobaa/noobaa-core/wiki/UX-Issues) for finding the correct type
 
-   Area/feature labels: Some areas / features have their own labels such as data placement, ui implementation, system configuration etc. If the issue falls in one of the existing labels, set that label as well.
+   4. Area/feature labels: Some areas / features have their own labels such as data placement, ui implementation, system configuration etc. If the issue falls in one of the existing labels, set that label as well.
 
