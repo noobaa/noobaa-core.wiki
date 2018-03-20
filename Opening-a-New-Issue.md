@@ -33,11 +33,11 @@ Our current issue template looks like
 
 7. **Title** - please use a short descriptive title of the issue which conveys what the problem is to someone who is not into all the technical details. so for an example, 
 
- "s3server throws when receiving tag x-screw-me-tag"
+   "s3server throws when receiving tag x-screw-me-tag"
 
- is not very understandable but 
+   is not very understandable but 
 
- "uploading a file of type .screwme fails"
+   "uploading a file of type .screwme fails"
 
- is more understandable 
+   is more understandable 
 
