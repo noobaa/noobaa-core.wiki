@@ -10,6 +10,25 @@
 - check that the squid is on: "chkconfig squid on"
 * connection log is under "/var/log/squid/access.log"
 
+## installing proxy on ubuntu14
+- install squid for ubuntu: 
+```
+apt-get install squid
+```
+- run ifconfig and find you local-vnet address: (something like 10.2.4.0/255.255.255.0)
+- put the following in the file /etc/squid/squid.conf: 
+``` 
+acl localnet src <local-vnet>
+
+http_access allow localnet
+http_access allow localhost
+
+# And finally deny all other access to this proxy
+http_access deny all
+http_port 3128
+```
+- restart the service: "service squid restart"
+
 ## installing Noobaa
 - install noobaa
 - remove the external ip
