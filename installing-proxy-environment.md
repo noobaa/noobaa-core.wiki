@@ -10,7 +10,7 @@
 - check that the squid is on: "chkconfig squid on"
 * connection log is under "/var/log/squid/access.log"
 
-## installing proxy on ubuntu14
+## installing proxy on ubuntu
 - install squid for ubuntu: 
 ```
 apt-get install squid
