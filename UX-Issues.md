@@ -12,8 +12,8 @@ These are the UX principles currently being used by developers working on Firefo
 * **ux-consistency**
  In general software should be internally consistent with itself, and externally consistent with similar interfaces to leverage the user's existing knowledge. [Source: Nielsen]
 * **ux-error-prevention**
- 1. Interfaces should proactively try to prevent errors from happening. [Source: Nielsen]
- 2. Users should not encounter errors because the interface is in a different state than they expected it to be. 
+    * Interfaces should proactively try to prevent errors from happening. [Source: Nielsen]
+    * Users should not encounter errors because the interface is in a different state than they expected it to be. 
 * **ux-error-recovery**
  Interfaces should proactively help users recover from both user errors and technology errors. (A preferable case is to address through ux-error-prevention so that the error does not occur). [Source: Nielsen]
 * **ux-minimalism**
@@ -23,8 +23,8 @@ These are the UX principles currently being used by developers working on Firefo
 * **ux-interruption**
  Interfaces should not interrupt the user. Interfaces should never ask the user a question that they are not prepared to answer simply for a false sense of ux-control. In general software should only speak when spoken to.
 * **ux-affordance**
- 1. Controls should visually express how the user should interact with them. [Source: Norm]
- 2. Controls should be placed in the correct location relative to the effect that they will have. [Source: Norman]
+    * Controls should visually express how the user should interact with them. [Source: Norm]
+    * Controls should be placed in the correct location relative to the effect that they will have. [Source: Norman]
 * **ux-discovery**
  Users should be able to discover functionality and information by visually exploring the interface, they should not be forced to recall information from memory. (This is often the nemesis of ux-minimalism since additional visible items diminish the relative visibility of other items being displayed). [Source: Nielsen]
  Controls that are more important or more commonly used should leverage visual variables such as size and contrast so that they have more dominance and weight relative to other controls. 
