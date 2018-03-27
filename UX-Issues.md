@@ -24,6 +24,7 @@ These are the UX principles currently being used by developers working on Firefo
     * Users should not encounter errors because the interface is in a different state than they expected it to be. 
 
 * **ux-error-recovery**
+
  Interfaces should proactively help users recover from both user errors and technology errors. (A preferable case is to address through ux-error-prevention so that the error does not occur). [Source: Nielsen]
 
 * **ux-minimalism**
