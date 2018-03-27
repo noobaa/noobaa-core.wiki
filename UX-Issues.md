@@ -3,8 +3,10 @@ Based on https://uxmag.com/articles/quantifying-usability
 These are the UX principles currently being used by developers working on Firefox and other projects in the Mozilla community. We are currently utilizing Bugzilla's keyword functionality, similar to how current bugs can be flagged as violating implementation level heuristics, like data loss. These principles can be added to any bug tracking that allows bugs to be tagged.
 
 * **ux-feedback**
+
  Interfaces should provide feedback about their current status. Users should never wonder what state the system is in. [Source: Nielsen]
 * **ux-jargon/ tone**
+
  Users should not be required to understand any form of implementation level terminology. (This principle is a special case of ux-implementation-level). [Source: Nielsen]
  Interfaces should not blame the user, or communicate in a way that is overly negative or dramatic.
 * **ux-control**
