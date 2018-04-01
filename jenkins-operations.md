@@ -18,11 +18,16 @@
 * after that press run.
 ```
 def jobName = "copy_folder"
-def job = Jenkins.instance.getItem(jobName)
+def job = Jenkins.instance.getItemByFullName(jobName)
 job.getBuilds().each { it.delete() }
 job.nextBuildNumber = 1
 job.save()
 ```
+* previously we used:
+```
+def job = Jenkins.instance.getItem(jobName)
+```
+
 ## Back to jenkins menu page
 * [Back to jenkins menu page](https://github.com/noobaa/noobaa-core/wiki/jenkins-menu)
 
