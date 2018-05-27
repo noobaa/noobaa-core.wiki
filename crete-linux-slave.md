@@ -16,8 +16,6 @@
 * * git clone https://github.com/creationix/nvm.git /opt/nvm
 * * mkdir /usr/local/nvm
 * * mkdir /usr/local/node
-* * chown -R root:dev /usr/local/nvm
-* * chmod -R 775 /usr/local/nvm
 * * groupadd dev
 * * chown -R root:dev /usr/local/nvm
 * * chmod -R 775 /usr/local/nvm
