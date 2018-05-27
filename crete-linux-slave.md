@@ -37,6 +37,7 @@ source ${NVM_DIR}/nvm.sh
 * * chmod 777 /var/jenkins/workspace/<job name>
 
 * install nvm:
+* * logout/login
 * * nvm install \<version\>
 * * nvm use \<version\>
 
