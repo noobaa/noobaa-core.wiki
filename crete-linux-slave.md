@@ -92,6 +92,7 @@
 * * chmod 777 /var/jenkins/workspace/<job name>
 
 * install nvm:
+* * log out/login
 * * nvm install \<version\>
 * * nvm use \<version\>
 
