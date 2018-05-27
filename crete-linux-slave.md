@@ -21,8 +21,10 @@
 * * chown -R root:dev /usr/local/node
 * * chmod -R 775 /usr/local/node
 * Run "vi /etc/profile.d/nvm.sh" and insert the following lines:
-* * export NVM_DIR=/opt/nvm
-* * source ${NVM_DIR}/nvm.sh
+```
+export NVM_DIR=/opt/nvm
+source ${NVM_DIR}/nvm.sh
+```
 
 * Now we need to open root for ssh login:
 * * vim /etc/ssh/sshd_config
@@ -40,12 +42,14 @@
 
 * mkdir /usr/local/noobaa/
 * vim /usr/local/noobaa/.env and add the following:
-* * #AZURE
-* * AZURE_SUBSCRIPTION_ID=a3556050-2d88-42a4-a4e3-f0a2087edc60
-* * CLIENT_ID=199522b3-407d-45eb-b7fb-023d21ab6406
-* * APPLICATION_SECRET=JRqvAUh95fF+3aBaz0SJcB21ocTO8+MCtjJ7adg9fhE=
-* * DOMAIN=noobaa.com
-* * AZURE_STORAGE_CONNECTION_STRING='\<storage key\>'
+```
+#AZURE
+AZURE_SUBSCRIPTION_ID=a3556050-2d88-42a4-a4e3-f0a2087edc60
+CLIENT_ID=199522b3-407d-45eb-b7fb-023d21ab6406
+APPLICATION_SECRET=JRqvAUh95fF+3aBaz0SJcB21ocTO8+MCtjJ7adg9fhE=
+DOMAIN=noobaa.com
+AZURE_STORAGE_CONNECTION_STRING='\<storage key\>'
+```
 
 * mkdir /var/lib/jenkins/
 * vim /var/lib/jenkins/bash-login-wrapper
