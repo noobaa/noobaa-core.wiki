@@ -72,8 +72,6 @@
 * * git clone https://github.com/creationix/nvm.git /opt/nvm
 * * mkdir /usr/local/nvm
 * * mkdir /usr/local/node
-* * chown -R root:dev /usr/local/nvm
-* * chmod -R 775 /usr/local/nvm
 * * groupadd dev
 * * chown -R root:dev /usr/local/nvm
 * * chmod -R 775 /usr/local/nvm
@@ -86,7 +84,7 @@
 * Now we need to open root for ssh login:
 * * vim /etc/ssh/sshd_config
 * * change the "PermitRootLogin" to yes
-* * restart the ssh service: "/etc/init.d/ssh restart"
+* * restart the ssh service: "service sshd restart"
 
 * we are changing the root password to roonoobaa using "passwd"
 * create a workspece: 
