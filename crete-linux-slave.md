@@ -1,5 +1,5 @@
 ## creating a new Ubuntu slave machine
-* Create a new Ubunto server (we are using the jenkins-group rg on azure)
+* Create a new Ubunto server (we are using the jenkins-7-group rg on azure)
 * Become a root user by "sudo -i"
 * Create a jenkins directory "mkdir /var/jenkins"
 * install java:
