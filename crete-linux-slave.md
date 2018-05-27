@@ -4,7 +4,6 @@
 * Create a jenkins directory "mkdir /var/jenkins"
 * install java:
 * * java -version
-* * apt-get install oracle-java8-installer
 * * add-apt-repository ppa:webupd8team/java
 * * apt-get update
 * * apt-get install oracle-java8-installer
