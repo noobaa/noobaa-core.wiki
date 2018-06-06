@@ -6,6 +6,10 @@
                               the restart is complete.                 
 * (jenkins_url)/restart     - Forces a restart without waiting for builds to complete.
 
+## jenkins quiet time:
+* (jenkins_url)/quietDown - Preventing New jobs
+* (jenkins_url)/cancelQuietDown - Stop preventing New jobs
+
 ## saving job configuration:
 * go to (jenkins_url)/job/<job name\>/config.xml and save the xml
 
