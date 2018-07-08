@@ -43,29 +43,3 @@ Update the following files:
 * start the service
 
 
-
-
-
-
-
-
-
-src/native/nb_native.gyp - removed cm256
-
-npm install node-addon-api nan
-npm install -g node-gyp
-node-gyp rebuild
-sudo npm install (I had access issue, hence the sudo)
-sudo npm install heapdump (I expected npm install to run it. For some reason it didn’t)
-
-copied node_modules and build back to noobaa’s installation under /usr/local/noobaa
-
-
-
-
-const child_process = require('child_process');
-var proc = child_process.fork('./src/agent/agent_cli');
-
-
-
-
