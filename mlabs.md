@@ -1,6 +1,6 @@
 Link:
 https://mlab.com/login/?user=noobaatester
-noobaatester / T3st1ng1sFun! (edited)
+noobaatester / T3st1ng1sFun!
 
 To connect using the mongo shell:
 ```
