@@ -15,7 +15,7 @@ In any step of the process, if for some reason you don't see `mongod` running or
       - for example if you remove the server in members[1]:  
 `rs_config.members = [ rs_config.members[0], rs_config.members[2], ...]`
    - set the edited configuration: `rs.reconfig(rs_config, {force: true})`
-3. **Only in the master** - update `clusters` collection with the correct topology:
+3. **Only in the master** - use nbcore and update `clusters` collection with the correct topology:
    - remove the document of the removed server from the clusters collection:  
 `db.clusters.remove({ owner_address: removed_server_ip })`
    - for each other documents in the clusters collection - update the servers array under shards[0] to contain only the ips of the servers that are included in the cluster:  
