@@ -24,12 +24,14 @@ In any step of the process, if for some reason you don't see `mongod` running or
 5. **In all members cluster** - restart all services other than mongo_wrapper:  
 `supervisorctl restart bg_workers hosted_agents s3rver webserver mongo_monitor`
 
-6. If only one server remains in the cluster, it should be put back into stand alone mode instead of replica set of one server:
+6. **If only one server remains in the cluster**, it should be put back into stand alone mode instead of replica set of one server:
    - restore original supervisor.conf file (first backup the existing one)
    ``` 
    cp /etc/noobaa_supervisor.conf /etc/noobaa_supervisor_replset_backup.conf
    cp /root/node_modules/noobaa-core/src/deploy/NVA_build/noobaa_supervisor.conf /etc/noobaa_supervisor.conf
-   ```
+   rm /tmp/mongo_wrapper_backoff
+    ```
+
    - `supervisorctl reload`
    - go into mongo shell `mongo nbcore`
       - remove is_clusterized flag (you should only have one document under clusters, so we are using updateOne):  
