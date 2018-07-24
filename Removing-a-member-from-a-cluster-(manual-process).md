@@ -30,6 +30,7 @@ In any step of the process, if for some reason you don't see `mongod` running or
    cp /etc/noobaa_supervisor.conf /etc/noobaa_supervisor_replset_backup.conf
    cp /root/node_modules/noobaa-core/src/deploy/NVA_build/noobaa_supervisor.conf /etc/noobaa_supervisor.conf
    rm /tmp/mongo_wrapper_backoff
+   remove MONGO_RS_URL from .env
     ```
 
    - `supervisorctl reload`
