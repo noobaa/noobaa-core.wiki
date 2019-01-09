@@ -36,7 +36,7 @@ oc login -u system:admin
 oc adm policy add-scc-to-group privileged system:authenticated
 ```
 
-6. deploy Noobaa stateful set:
+6. deploy Noobaa stateful set. first edit the yaml file and change the image to point to your registry:
 ```
 oc create -f ./src/deploy/NVA_build/noobaa_kube_statefulset.yaml
 ```
