@@ -1,5 +1,5 @@
 1. Installations: 
-  - Make sure you have VirtualBox version 5.2 and up but not 6 (couldn't get it to work with version 6) - https://www.virtualbox.org/wiki/Download_Old_Builds_5_2
+  - Make sure you have VirtualBox version 5.2 and up, but not 6 (couldn't get it to work with version 6) - https://www.virtualbox.org/wiki/Download_Old_Builds_5_2
   - Install docker - https://hub.docker.com/editions/community/docker-ce-desktop-mac
   - Setup xhyve drivers according to [this](https://docs.okd.io/latest/minishift/getting-started/setting-up-virtualization-environment.html#for-macos). tldr:
 ```
