@@ -20,8 +20,8 @@ brew install openshift-cli
 
 3. start minishift: 
 ```
-minishift start --insecure-registry [local ip]:5000. e.g:
-minishift start --insecure-registry 172.20.80.59:5000
+minishift start --insecure-registry [local ip]:5000. 
+#e.g: minishift start --insecure-registry 172.20.80.59:5000
 ```
 4. need to set container_manage_cgroup flag on the OpenShift node itself:
 ```
