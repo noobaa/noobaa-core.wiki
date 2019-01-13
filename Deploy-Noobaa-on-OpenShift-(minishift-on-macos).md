@@ -3,7 +3,7 @@
   - Install docker - https://hub.docker.com/editions/community/docker-ce-desktop-mac
   - Setup xhyve drivers according to [this](https://docs.okd.io/latest/minishift/getting-started/setting-up-virtualization-environment.html#for-macos). tldr:
 ```
-brew install docker-machine-driver-xhyve
+brew install docker-machine-driver-xhyve #if docker already installed I think this is unnecessary 
 sudo chown root:wheel /usr/local/opt/docker-machine-driver-xhyve/bin/docker-machine-driver-xhyve
 sudo chmod u+s /usr/local/opt/docker-machine-driver-xhyve/bin/docker-machine-driver-xhyve
 ```
