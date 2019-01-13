@@ -26,7 +26,7 @@ minishift start --insecure-registry 172.20.80.59:5000
 4. need to set container_manage_cgroup flag on the OpenShift node itself:
 ```
 minishift ssh # will ssh to the minishift node
-setsebool -P container_manage_cgroup 1
+sudo setsebool -P container_manage_cgroup 1
 exit
 ```
 
