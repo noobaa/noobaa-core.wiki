@@ -40,6 +40,10 @@ oc adm policy add-scc-to-group privileged system:authenticated
 ```
 oc create -f ./src/deploy/NVA_build/noobaa_statefulset.yaml
 ```
+7. Verify with 
+```
+oc exec -it noobaa-0 /bin/bash
+```
 
 Good Luck!!
 
