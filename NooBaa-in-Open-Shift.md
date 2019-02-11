@@ -55,9 +55,7 @@ https://docs.microsoft.com/en-us/azure/container-registry/container-registry-aut
 
 Run the bash file.
 
-_chmod 777 azure_registry.sh_
-
-_./azure_registry.sh _
+_chmod 777 azure_registry.sh;./azure_registry.sh_
 
 Expect an output similar to the following:
 
