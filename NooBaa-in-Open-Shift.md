@@ -1,0 +1,117 @@
+# Open Shift Installation 
+
+This section will deploy Open Shift on AWS. Use funcs.io domain 
+
+Pull secret from here: https://cloud.openshift.com/clusters/install
+git clone https://github.com/openshift/installer
+
+At the end of the installation, you will see something like the following
+
+NFO Creating cluster...                          *******************************************************************************************************************************************************
+INFO Waiting up to 30m0s for the Kubernetes API... 
+INFO API v1.11.0+8868a98a7b up                    
+INFO Waiting up to 30m0s for the bootstrap-complete event... 
+ERROR: logging before flag.Parse: E0204 23:56:33.391618   27781 streamwatcher.go:109] Unable to decode an event from the watch stream: http2: server sent GOAWAY and closed the connection; LastStreamID=3, ErrCode=NO_ERROR, debug=""
+WARNING RetryWatcher - getting event failed! Re-creating the watcher. Last RV: 148 
+INFO Destroying the bootstrap resources...        
+INFO Waiting up to 10m0s for the openshift-console route to be created... 
+INFO Install complete!                            
+INFO Run '**export KUBECONFIG=/Users/erantamir/workspace/openshift/auth/kubeconfig**' to manage the cluster with 'oc', the OpenShift CLI. 
+INFO The cluster is ready when '**oc login -u kubeadmin -p XXXXX-XXXXX-XXXXX-XXXXX**' succeeds (wait a few minutes). 
+INFO Access the OpenShift web-console here: https://console-openshift-console.apps.xxxx.funcs.io 
+INFO Login to the console with user: kubeadmin, password: XXXXX-XXXXX-XXXXX-XXXXX 
+
+oc login https://xxxx-api.funcs.io:6443
+
+
+# Azure registry setup for Open Shift
+
+This section setup open shift, so it can pull private images from Azure
+Login to Azure account, navigate to the registry repository and pull the name and access key
+Run the following command in order to get 
+docker login noobaaimages.azurecr.io -u noobaaimages -p nIxPLIZsmERRfBs=77fms6bsC1VbroEe
+
+Create bash file **azure_registry.sh **with the following content (reference 
+https://docs.microsoft.com/en-us/azure/container-registry/container-registry-auth-aks)
+
+`#!/bin/bash`
+
+`ACR_NAME=noobaaimages`
+`SERVICE_PRINCIPAL_NAME=acr-service-principal`
+
+`# Populate the ACR login server and resource id.`
+`ACR_LOGIN_SERVER=$(az acr show --name $ACR_NAME --query loginServer --output tsv)`
+`ACR_REGISTRY_ID=$(az acr show --name $ACR_NAME --query id --output tsv)`
+
+`# Create acrpull role assignment with a scope of the ACR resource.`
+`SP_PASSWD=$(az ad sp create-for-rbac --name $SERVICE_PRINCIPAL_NAME --role acrpull --scopes $ACR_REGISTRY_ID --query password --output tsv)`
+
+`# Get the service principal client id.`
+`CLIENT_ID=$(az ad sp show --id http://$SERVICE_PRINCIPAL_NAME --query appId --output tsv)`
+
+`# Output used when creating Kubernetes secret.`
+`echo "Service principal ID: $CLIENT_ID"`
+`echo "Service principal password: $SP_PASSWD"`
+
+Run the bash file.
+
+_chmod 777 azure_registry.sh_
+
+_./azure_registry.sh _
+
+Expect an output similar to the following:
+
+**Service principal ID:** bd91bb5c-1815-4a88-b9f7-955f51b5a143
+
+**Service principal password:** 08e92de0-e97a-4618-a558-448c0439d298
+
+**Run the following commands in order to create a secret that will be used by NooBaa YAML**
+
+_kubectl create secret docker-registry acr-auth --docker-server noobaaimages.azurecr.io --docker-username bd91bb5c-1815-4a88-b9f7-955f51b5a143 --docker-password 08e92de0-e97a-4618-a558-448c0439d298 --docker-email eran.tamir@noobaa.com_
+
+_kubectl patch serviceaccount default -p '{"imagePullSecrets": [{"name": “acr-auth”}]}’_
+
+Update the yaml and add the following lines under the image annotation
+
+`image: noobaaimages.azurecr.io/noobaa/nbserver:sloth`
+        `secrets:`
+        `- name: default-token-h5864`
+        `imagePullSecrets:`
+        `- name: acr-auth`
+
+# NooBaa deployment 
+## **one time** configuration
+_oc adm policy add-scc-to-group privileged system:authenticated_
+## Deploy 
+_oc create -f noobaa_statefuleset.yaml ; sleep 15;oc get pod;oc get service_
+## Destroy:
+
+_oc delete -f noobaa_statefuleset.yaml ; sleep 15; oc delete pvc/datadir-noobaa-0 ; oc delete pvc/logdir-noobaa-0;oc get pv_
+
+## Upgrade if there is a new image
+
+_oc apply -f noobaa_statefuleset.yaml_
+
+## Access noobaa machine with bash
+
+_oc exec -it noobaa-0 /bin/bash_
+
+# Promethues
+
+copy the yaml and perform the commands from the addon itself
+
+https://github.com/minishift/minishift-addons/tree/master/add-ons/prometheus on default project.
+
+# grafana
+
+_oc new-app -f https://raw.githubusercontent.com/ConSol/springboot-monitoring-example/master/templates/grafana.yaml -p NAMESPACE=grafana_
+_oc policy add-role-to-user view system:serviceaccount:grafana:grafana-ocp -n prometheus_
+
+**Create data source with prometheus with token**
+_oc sa get-token prometheus -n prometheus_
+
+**Skip authenticated connection by running the following command and take the endpoints and use for data source: ** (better use dns, follow this article - https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
+
+**oc describe service prometheus -n default**
+
+## Internal agent installation is done via install node. Simply copy the K8 yaml from the UI
