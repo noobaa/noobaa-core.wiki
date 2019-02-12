@@ -119,10 +119,7 @@ git clone https://github.com/rook/rook.git
 cd cluster/examples/kubernetes/ceph/
 
 Edit operator.yaml and change ROOK_HOSTPATH_REQUIRES_PRIVILEGED to true
-Edit operator.yaml and uncomment 
-
-- name: FLEXVOLUME_DIR_PATH
-          value: /etc/kubernetes/kubelet-plugins/volume/exec
+Edit operator.yaml and uncomment the two lines starts with name: FLEXVOLUME_DIR_PATH, set the value to /etc/kubernetes/kubelet-plugins/volume/exec
 
 Edit cluster.yaml and change dataDirHostPath  to /data/rook
 
