@@ -113,3 +113,8 @@ _oc sa get-token prometheus -n prometheus_
 **oc describe service prometheus -n default**
 
 ## Internal agent installation is done via install node. Simply copy the K8 yaml from the UI
+
+# Champion tip
+
+If you need to cleanup, but failed, use this one https://github.com/ctron/kill-kube-ns/blob/master/kill-kube-ns
+
