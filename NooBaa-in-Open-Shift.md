@@ -112,6 +112,8 @@ _oc sa get-token prometheus -n prometheus_
 
 **oc describe service prometheus -n default**
 
+
+￼
 ## Internal agent installation is done via install node. Simply copy the K8 yaml from the UI
 
 # Ceph
