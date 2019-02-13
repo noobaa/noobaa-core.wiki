@@ -68,7 +68,7 @@ docker exec ceph-nano radosgw-admin user create --uid=nano --display-name=nano -
 docker exec ceph-nano ceph dashboard set-rgw-api-access-key [[[from user create output]]]
 docker exec ceph-nano ceph dashboard set-rgw-api-secret-key [[[from user create output]]]
 
-docker exec ceph-nano sed -i 's/rgw frontends = civetweb .*/rgw frontends = civetweb  port=127.0.0.1:8080/' /etc/ceph/ceph.conf
+docker exec ceph-nano sed -i 's/rgw frontends = civetweb .*/rgw frontends = civetweb  port=0.0.0.0:8080/' /etc/ceph/ceph.conf
 docker stop ceph-nano
 docker start ceph-nano
 ```
