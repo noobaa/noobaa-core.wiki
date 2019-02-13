@@ -42,6 +42,7 @@ Note: The 'enable dashboard' command will cause the container to stop, so need t
 ```
 docker exec ceph-nano ceph mgr module enable dashboard
 docker start ceph-nano
+sleep 8 # let it start the services
 docker exec ceph-nano ceph config set mgr mgr/dashboard/ssl false
 docker exec ceph-nano ceph config set mgr mgr/dashboard/server_addr 0.0.0.0
 docker exec ceph-nano ceph config set mgr mgr/dashboard/server_port 8080
