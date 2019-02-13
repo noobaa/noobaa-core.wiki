@@ -31,8 +31,8 @@ Perform the following script:
 ```
 ./cn cluster start temp -d /tmp/ceph-nano-work-dir
 docker commit ceph-nano-temp ceph-nano
-docker run -dt -p 8080:8080 --name ceph-nano ceph-nano
 ./cn cluster purge temp --yes-i-am-sure
+docker run -dt -p 8080:8080 --name ceph-nano ceph-nano
 ```
 
 ## Enable the CEPH manager dashboard
@@ -63,5 +63,5 @@ docker exec ceph-nano radosgw-admin user create --uid=nano --display-name=nano -
 docker exec ceph-nano sed -i 's/rgw frontends = civetweb .*/rgw frontends = civetweb  port=8080/' /etc/ceph/ceph.conf
 docker stop ceph-nano
 docker start ceph-nano
-
+TODO...
 ```
