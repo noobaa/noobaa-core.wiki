@@ -118,23 +118,38 @@ _oc sa get-token prometheus -n prometheus_
 
 # Ceph
 git clone https://github.com/rook/rook.git
+
 cd cluster/examples/kubernetes/ceph/
 
 Edit operator.yaml and change ROOK_HOSTPATH_REQUIRES_PRIVILEGED to true
+
 Edit operator.yaml and uncomment the two lines starts with name: FLEXVOLUME_DIR_PATH, set the value to /etc/kubernetes/kubelet-plugins/volume/exec
+
 
 Edit cluster.yaml and change dataDirHostPath  to /data/rook
 
 Edit object.yaml and change the gateway port from 80 to 8081
 oc create -f scc.yaml
+
 kubectl create -f operator.yaml
+
 kubectl create -f cluster.yaml
+
 kubectl create -f object.yaml
+
 kubectl create -f object-user.yaml
+
 kubectl -n rook-ceph describe secret rook-ceph-object-user-my-store-my-user
-kubectl create -f rgw-external.yaml
+
+
+kubectl create -f rgw-external.yaml # probably redundant
+
 
 echo "AccessKey:";kubectl -n rook-ceph get secret rook-ceph-object-user-my-store-my-user -o yaml | grep AccessKey | awk '{print $2}' | base64 --decode;echo "\n";echo "secret:";kubectl -n rook-ceph get secret rook-ceph-object-user-my-store-my-user -o yaml | grep SecretKey | awk '{print $2}' | base64 --decode
+
+Add route on top of rook-ceph-rgw-my-store. Name it, Keep path / and select the port
+
+You should be able to navigate to http://<your name>-rook-ceph.apps.<your base domain name>.funcs.io/  and get 403. Now you can connect NooBaa to this url and the access and secret key.
 
 # Champion tip
 
