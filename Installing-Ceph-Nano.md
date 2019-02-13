@@ -1,6 +1,6 @@
 # Installing CEPH Nano
 
-## Refer to
+## References
 
 - CEPH nano: https://github.com/ceph/cn
 - CEPH dashboard: http://docs.ceph.com/docs/mimic/mgr/dashboard/
@@ -29,7 +29,7 @@ Perform the following script:
 3. Delete the temp cluster
 
 ```
-./cn cluster start temp -d /tmp/ceph-nano-work-dir
+./cn cluster start temp -d /tmp
 docker commit ceph-nano-temp ceph-nano
 ./cn cluster purge temp --yes-i-am-sure
 docker run -dt -p 8080:8080 --name ceph-nano ceph-nano
@@ -58,14 +58,34 @@ But note that the Object Gateway in the dashboard is not enabled yet, so continu
 
 ```
 docker exec ceph-nano ceph dashboard set-rgw-api-host 127.0.0.1
-docker exec ceph-nano ceph dashboard set-rgw-api-port 8080
+docker exec ceph-nano ceph dashboard set-rgw-api-port 8000
 docker exec ceph-nano ceph dashboard set-rgw-api-scheme http
 docker exec ceph-nano ceph dashboard set-rgw-api-user-id nano
 docker exec ceph-nano radosgw-admin user create --uid=nano --display-name=nano --system
 docker exec ceph-nano ceph dashboard set-rgw-api-access-key [[[from user create output]]]
 docker exec ceph-nano ceph dashboard set-rgw-api-secret-key [[[from user create output]]]
 
-docker exec ceph-nano sed -i 's/rgw frontends = civetweb .*/rgw frontends = civetweb  port=0.0.0.0:8080/' /etc/ceph/ceph.conf
+# docker exec ceph-nano sed -i 's/rgw frontends = civetweb .*/rgw frontends = civetweb  port=0.0.0.0:8080/' /etc/ceph/ceph.conf
 docker stop ceph-nano
 docker start ceph-nano
+```
+
+## Ceph config dump
+
+You should see something like this:
+```
+[root@8048f9dee4d9 /]# ceph config dump
+WHO   MASK LEVEL   OPTION                           VALUE                                                        RO 
+  mgr      unknown mgr/dashboard/RGW_API_ACCESS_KEY ******                                                       *  
+  mgr      unknown mgr/dashboard/RGW_API_HOST       127.0.0.1                                                    *  
+  mgr      unknown mgr/dashboard/RGW_API_PORT       8000                                                         *  
+  mgr      unknown mgr/dashboard/RGW_API_SCHEME     http                                                         *  
+  mgr      unknown mgr/dashboard/RGW_API_SECRET_KEY ******                                                       *  
+  mgr      unknown mgr/dashboard/RGW_API_USER_ID    noobaa                                                       *  
+  mgr      unknown mgr/dashboard/password           ******                                                       *  
+  mgr      unknown mgr/dashboard/server_addr        0.0.0.0                                                      *  
+  mgr      unknown mgr/dashboard/server_port        8080                                                         *  
+  mgr      unknown mgr/dashboard/ssl                false                                                        *  
+  mgr      unknown mgr/dashboard/username           noobaa                                                       *  
+
 ```
