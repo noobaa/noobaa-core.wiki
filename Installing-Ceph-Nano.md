@@ -60,14 +60,15 @@ But note that the Object Gateway in the dashboard is not enabled yet, so continu
 ## Enable RGW dashboard
 
 ```
-docker exec ceph-nano radosgw-admin user create --uid=nano --display-name=nano --system
-docker exec ceph-nano sed -i 's/rgw frontends = civetweb .*/rgw frontends = civetweb  port=127.0.0.1:8080/' /etc/ceph/ceph.conf
 docker exec ceph-nano ceph dashboard set-rgw-api-host 127.0.0.1
 docker exec ceph-nano ceph dashboard set-rgw-api-port 8080
 docker exec ceph-nano ceph dashboard set-rgw-api-scheme http
 docker exec ceph-nano ceph dashboard set-rgw-api-user-id nano
-docker exec ceph-nano ceph dashboard set-rgw-api-access-key F66DI9WB5H2IGWAVSB29
-docker exec ceph-nano ceph dashboard set-rgw-api-secret-key ZK9VsqRtCJex0DSFV6fxE9mourBgsXq4xkSJU9Fy
+docker exec ceph-nano radosgw-admin user create --uid=nano --display-name=nano --system
+docker exec ceph-nano ceph dashboard set-rgw-api-access-key [[[from user create output]]]
+docker exec ceph-nano ceph dashboard set-rgw-api-secret-key [[[from user create output]]]
+
+docker exec ceph-nano sed -i 's/rgw frontends = civetweb .*/rgw frontends = civetweb  port=127.0.0.1:8080/' /etc/ceph/ceph.conf
 docker stop ceph-nano
 docker start ceph-nano
 ```
