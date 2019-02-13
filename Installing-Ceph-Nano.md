@@ -49,10 +49,7 @@ docker exec ceph-nano ceph config set mgr mgr/dashboard/server_port 8080
 docker exec ceph-nano ceph dashboard set-login-credentials nano nano
 ```
 
-That's it, the dashboard is ready, open it and login with user 'nano' password 'nano'.
-```
-open "http://$(docker exec ceph-nano bash -c 'echo $EXPOSED_IP'):8080"
-```
+That's it, the dashboard is ready, open http://127.0.0.1:8080 and login with user 'nano' password 'nano'.
 
 But note that the Object Gateway in the dashboard is not enabled yet, so continue to next section.
 
