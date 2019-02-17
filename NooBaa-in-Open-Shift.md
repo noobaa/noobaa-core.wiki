@@ -67,15 +67,21 @@ Expect an output similar to the following:
 
 _kubectl create secret docker-registry acr-auth --docker-server noobaaimages.azurecr.io --docker-username bd91bb5c-1815-4a88-b9f7-955f51b5a143 --docker-password 08e92de0-e97a-4618-a558-448c0439d298 --docker-email eran.tamir@noobaa.com_
 
-_kubectl patch serviceaccount default -p '{"imagePullSecrets": [{"name": “acr-auth”}]}’_
+_kubectl patch serviceaccount default -p '{"imagePullSecrets": [{"name": “acr-auth”}]}'_
 
 Update the yaml and add the following lines under the image annotation
+`
+image: noobaaimages.azurecr.io/noobaa/nbserver:\<version tag\>
 
-`image: noobaaimages.azurecr.io/noobaa/nbserver:sloth`
-        `secrets:`
-        `- name: default-token-h5864`
-        `imagePullSecrets:`
-        `- name: acr-auth`
+        secrets:
+
+        - name: default-token-h5864
+
+        imagePullSecrets:
+
+        - name: acr-auth
+
+`
 
 # NooBaa deployment 
 ## **one time** configuration
