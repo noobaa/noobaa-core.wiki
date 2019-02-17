@@ -1,6 +1,6 @@
 # Open Shift Installation 
 
-This section will deploy Open Shift on AWS. Use funcs.io domain 
+This section will deploy Open Shift (OpenShift) on AWS. Use funcs.io domain 
 
 Pull secret from here: https://cloud.openshift.com/clusters/install
 git clone https://github.com/openshift/installer
