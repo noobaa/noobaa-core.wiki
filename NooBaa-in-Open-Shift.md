@@ -149,7 +149,7 @@ echo "AccessKey:";kubectl -n rook-ceph get secret rook-ceph-object-user-my-store
 
 Add route on top of rook-ceph-rgw-my-store. Name it, Keep path / and select the port
 
-You should be able to navigate to http://<your name>-rook-ceph.apps.<your base domain name>.funcs.io/  and get 403. Now you can connect NooBaa to this url and the access and secret key.
+You should be able to navigate to http://\<your name\>-rook-ceph.apps.<your base domain name>.funcs.io/  and get 403. Now you can connect NooBaa to this url and the access and secret key.
 
 # Champion tip
 
