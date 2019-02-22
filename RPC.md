@@ -1,5 +1,3 @@
-# RPC
-
 NooBaa RPC is basically a simple JSON-in-JSON-out API.
 
 ## API Schema
