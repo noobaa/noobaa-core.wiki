@@ -30,13 +30,13 @@ $ curl http://127.0.0.1:5001/rpc/ -sd '{
   "reqid": null,
   "took": 2017.9986989996396,
   "reply": {
-    "token": "XXXXXXXXXX"
+    "token": "******************"
   }
 }
 ```
 
 You can copy-pasta the token inline for the next API calls, but it would be much easier to save it to a file.
-Copy the token returned from create_system and write to a local file, or a bash variable if you prefer to leave no traces on the local machine: `echo "XXXXXXXXX" > .nbtoken`
+Copy the token returned from create_system and write to a local file, or a bash variable if you prefer to leave no traces on the local machine: `echo "******************" > .nbtoken`
 
 ### Read Auth / System (no params, just auth_token)
 Pass the auth token (JWT token) to authenticate to the API:
