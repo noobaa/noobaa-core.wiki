@@ -1,4 +1,4 @@
-NooBaa RPC is basically a simple JSON-in-JSON-out API.
+NooBaa RPC is basically a JSON-in-JSON-out API.
 
 ## API Schema
 The API's are defined as JSON-schema which are located in the project under `src/api/`.
