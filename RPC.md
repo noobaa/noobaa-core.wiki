@@ -14,22 +14,29 @@ NooBaa RPC supports multiple transports for different internal use cases (tcp, w
 
 ### Create System
 ```
-$ curl http://127.0.0.1:5001/rpc/ -sd '{"api":"system_api","method":"create_system","auth_token":"","params":{ "name":"demo", "email":"demo@noobaa.com", "password":"*****", "activation_code":"123" }}' | jq
+$ curl http://127.0.0.1:5001/rpc/ -sd '{
+  "api": "system_api",
+  "method": "create_system",
+  "params": {
+    "name": "demo",
+    "email": "demo@noobaa.com",
+    "password": "*****",
+    "activation_code": "123"
+  }
+}' | jq
 
 {
   "op": "res",
   "reqid": null,
   "took": 2017.9986989996396,
   "reply": {
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50X2lkIjoiNWM2ZmFjZjcxYjBlN2U1YmE1Mjg0MjgxIiwic3lzdGVtX2lkIjoiNWM2ZmFjZjcxYjBlN2U1YmE1Mjg0MjgyIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTUwODIyNjQ3fQ.v0Yg-6H4nokGCQAeKVmSXnSSMs8PV9ciwUGR--LOe2s"
+    "token": "XXXXXXXXXX"
   }
 }
 ```
 
-You can use the token inline, but it would be easier to save it to a file:
-```
-echo "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50X2lkIjoiNWM2ZmFjZjcxYjBlN2U1YmE1Mjg0MjgxIiwic3lzdGVtX2lkIjoiNWM2ZmFjZjcxYjBlN2U1YmE1Mjg0MjgyIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNTUwODIyNjQ3fQ.v0Yg-6H4nokGCQAeKVmSXnSSMs8PV9ciwUGR--LOe2s" > .nbtoken
-```
+You can copy-pasta the token inline for the next API calls, but it would be much easier to save it to a file.
+Copy the token returned from create_system and write to a local file, or a bash variable if you prefer to leave no traces on the local machine: `echo "XXXXXXXXX" > .nbtoken`
 
 ### Read Auth / System (no params, just auth_token)
 Pass the auth token (JWT token) to authenticate to the API:
