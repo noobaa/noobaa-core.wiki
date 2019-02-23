@@ -33,11 +33,23 @@ $ curl http://127.0.0.1:5001/rpc/ -sd '{
 }
 ```
 
-You can copy-pasta the token inline for the next API calls, but it would be much easier to save it to a file.
-Copy the token returned from create_system and write to a local file, or a bash variable if you prefer to leave no traces on the local machine: `echo "******************" > .nbtoken`
+### Auth Token
 
-### Read Auth / System (no params, just auth_token)
-Pass the auth token (JWT token) to authenticate to the API:
+Most of the API's require auth token (JWT token) to authenticate to the API (the first create_system is allowed without a token). You can copy-pasta the token inline for the next API calls, but it would be much easier to save it to a file (or a shell variable if you prefer to leave no traces on the local machine).
+
+Here is an example using create_auth and using `jq` to extract the token from the reply and save to `.nbtoken` file:
+```
+curl http://127.0.0.1:5001/rpc/ -sd '{
+  "api": "auth_api",
+  "method": "create_auth",
+  "params": {
+    "email": "demo@noobaa.com",
+    "password": "*****"
+  }
+}' | jq -r '.reply.token' > .nbtoken
+```
+
+### Read System (no params, just auth_token)
 
 ```
 $ curl http://127.0.0.1:5001/rpc/ -sd '{
