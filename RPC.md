@@ -18,7 +18,7 @@ $ curl http://127.0.0.1:5001/rpc/ -sd '{
   "params": {
     "name": "demo",
     "email": "demo@noobaa.com",
-    "password": "*****",
+    "password": ?????,
     "activation_code": "123"
   }
 }' | jq
@@ -28,7 +28,7 @@ $ curl http://127.0.0.1:5001/rpc/ -sd '{
   "reqid": null,
   "took": 2017.9986989996396,
   "reply": {
-    "token": "******************"
+    "token": ??????????????????????????????
   }
 }
 ```
@@ -46,7 +46,7 @@ curl http://127.0.0.1:5001/rpc/ -sd '{
     "role": "admin",
     "system": "demo",
     "email": "demo@noobaa.com",
-    "password": "*****"
+    "password": ?????
   }
 }' | jq -r '.reply.token' > .nbtoken
 ```
