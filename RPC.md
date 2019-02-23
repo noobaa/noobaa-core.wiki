@@ -43,6 +43,8 @@ curl http://127.0.0.1:5001/rpc/ -sd '{
   "api": "auth_api",
   "method": "create_auth",
   "params": {
+    "role": "admin",
+    "system": "demo",
     "email": "demo@noobaa.com",
     "password": "*****"
   }
