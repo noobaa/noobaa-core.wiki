@@ -157,6 +157,10 @@ Add route on top of rook-ceph-rgw-my-store. Name it, Keep path / and select the 
 
 You should be able to navigate to http://\<your name\>-rook-ceph.apps.<your base domain name>.funcs.io/  and get 403. Now you can connect NooBaa to this url and the access and secret key.
 
+# Quay
+
+https://access.redhat.com/documentation/en-us/red_hat_quay/2.9/html-single/deploy_red_hat_quay_on_openshift/index
+
 # Champion tip
 
 If you need to cleanup, but failed, use this one https://github.com/ctron/kill-kube-ns/blob/master/kill-kube-ns
