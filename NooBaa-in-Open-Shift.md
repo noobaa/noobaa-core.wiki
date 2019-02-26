@@ -160,6 +160,17 @@ You should be able to navigate to http://\<your name\>-rook-ceph.apps.<your base
 # Quay
 
 https://access.redhat.com/documentation/en-us/red_hat_quay/2.9/html-single/deploy_red_hat_quay_on_openshift/index
+before running the lb yaml, edit  the secret according to this article https://access.redhat.com/solutions/3533201
+
+## Deploy postgres
+oc new-app -e POSTGRESQL_USER=quayuser -e POSTGRESQL_PASSWORD=quaypass -e POSTGRESQL_DATABASE=quaydb  registry.access.redhat.com/rhscl/postgresql-94-rhel7
+echo "SELECT * FROM pg_available_extensions" | /opt/rh/rh-postgresql94/root/usr/bin/psql 
+echo "CREATE EXTENSION pg_trgm" | /opt/rh/rh-postgresql94/root/usr/bin/psql 
+echo "SELECT * FROM pg_extension" | /opt/rh/rh-postgresql94/root/usr/bin/psql 
+echo "ALTER USER quayuser WITH SUPERUSER;" | /opt/rh/rh-postgresql94/root/usr/bin/psql 
+
+Grab  the postgresql-94-rhel7  cluster ip  with:
+oc get services -n quay-enterprise 
 
 # Champion tip
 
