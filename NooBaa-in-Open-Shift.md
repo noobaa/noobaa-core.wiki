@@ -181,6 +181,9 @@ Grab  the postgresql-94-rhel7  cluster ip  with:
 _oc get services -n quay-enterprise _
 
 Configure quay to use NooBaa [https://noobaa.desk.com/customer/portal/articles/2970047-quay](https://noobaa.desk.com/customer/portal/articles/2970047-quay)
+
+Turn on debug for Quay - [https://access.redhat.com/solutions/3663691](https://access.redhat.com/solutions/3663691)
+
 # Champions tip
 
 If you need to cleanup, but failed, use this one https://github.com/ctron/kill-kube-ns/blob/master/kill-kube-ns
