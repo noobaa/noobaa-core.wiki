@@ -135,23 +135,23 @@ Edit operator.yaml and uncomment the two lines starts with name: FLEXVOLUME_DIR_
 Edit cluster.yaml and change dataDirHostPath  to /data/rook
 
 Edit object.yaml and change the gateway port from 80 to 8081
-oc create -f scc.yaml
+_oc create -f scc.yaml_
 
-kubectl create -f operator.yaml
+_kubectl create -f operator.yaml_
 
-kubectl create -f cluster.yaml
+_kubectl create -f cluster.yaml_
 
-kubectl create -f object.yaml
+_kubectl create -f object.yaml_
 
-kubectl create -f object-user.yaml
+_kubectl create -f object-user.yaml_
 
-kubectl -n rook-ceph describe secret rook-ceph-object-user-my-store-my-user
-
-
-kubectl create -f rgw-external.yaml # probably redundant
+_kubectl -n rook-ceph describe secret rook-ceph-object-user-my-store-my-user_
 
 
-echo "AccessKey:";kubectl -n rook-ceph get secret rook-ceph-object-user-my-store-my-user -o yaml | grep AccessKey | awk '{print $2}' | base64 --decode;echo "\n";echo "secret:";kubectl -n rook-ceph get secret rook-ceph-object-user-my-store-my-user -o yaml | grep SecretKey | awk '{print $2}' | base64 --decode
+_kubectl create -f rgw-external.yaml # probably redundant_
+
+
+_echo "AccessKey:";kubectl -n rook-ceph get secret rook-ceph-object-user-my-store-my-user -o yaml | grep AccessKey | awk '{print }' | base64 --decode;printf "\n";echo "secret:";kubectl -n rook-ceph get secret rook-ceph-object-user-my-store-my-user -o yaml | grep SecretKey | awk '{print }' | base64 --decode;printf "\n"_
 
 Add route on top of rook-ceph-rgw-my-store. Name it, Keep path / and select the port
 
@@ -164,15 +164,21 @@ before running the lb yaml, edit  the secret according to this article https://a
 
 ## Deploy postgres
 _oc new-app -e POSTGRESQL_USER=quayuser -e POSTGRESQL_PASSWORD=quaypass -e POSTGRESQL_DATABASE=quaydb  registry.access.redhat.com/rhscl/postgresql-96-rhel7_
+
 _oc exec -it postgresql-96-rhel7-1-9vltm   /bin/bash_
 
 `echo "SELECT * FROM pg_available_extensions" | /opt/rh/rh-postgresql96/root/usr/bin/psql `
+
 `echo "CREATE EXTENSION pg_trgm" | /opt/rh/rh-postgresql96/root/usr/bin/psql `
+
 `echo "SELECT * FROM pg_extension" | /opt/rh/rh-postgresql96/root/usr/bin/psql `
+
 `echo "ALTER USER quayuser WITH SUPERUSER;" | /opt/rh/rh-postgresql96/root/usr/bin/psql `
 
+
 Grab  the postgresql-94-rhel7  cluster ip  with:
-oc get services -n quay-enterprise 
+
+_oc get services -n quay-enterprise _
 
 Configure quay to use NooBaa [https://noobaa.desk.com/customer/portal/articles/2970047-quay](https://noobaa.desk.com/customer/portal/articles/2970047-quay)
 # Champions tip
