@@ -178,7 +178,7 @@ _oc exec -it postgresql-96-rhel7-1-9vltm   /bin/bash_
 
 Grab  the postgresql-94-rhel7  cluster ip  with:
 
-_oc get services -n quay-enterprise _
+`oc get services -n quay-enterprise `
 
 Configure quay to use NooBaa [https://noobaa.desk.com/customer/portal/articles/2970047-quay](https://noobaa.desk.com/customer/portal/articles/2970047-quay)
 
