@@ -6,7 +6,7 @@ minikube start
 2. Work with minikube's internal docker - useful for development so you don't need to constantly push\pull images
 ```
 eval $(minikube docker-env)
-# test by listing images - you'll see al kind of k8s images
+# test by listing images - you'll see all kind of k8s images
 docker images
 ```
 
