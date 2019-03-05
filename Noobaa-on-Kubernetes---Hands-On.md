@@ -77,5 +77,18 @@ kubectl create -f src/deploy/NVA_build/noobaa.yaml
 operator-sdk up local --namespace=default
 ```
 
+## AWS-CLI
 
- 
+You can use aws-cli easily from another pod using the service internal dns name:
+`<service>.<namespace>.svc.cluster.local` which is in minikube case `noobaa-services.default.svc.cluster.local`.
+
+For example you could run the following:
+```
+kubectl run aws-cli -it --rm \
+  --generator=run-pod/v1 \
+  --image=mesosphere/aws-cli \
+  --env="AWS_ACCESS_KEY_ID=123" \
+  --env="AWS_SECRET_ACCESS_KEY=abc" \
+  -- --endpoint-url http://noobaa-services.default.svc.cluster.local \
+  s3api list-buckets
+```
