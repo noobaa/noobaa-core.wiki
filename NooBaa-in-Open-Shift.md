@@ -167,13 +167,13 @@ _oc new-app -e POSTGRESQL_USER=quayuser -e POSTGRESQL_PASSWORD=quaypass -e POSTG
 
 _oc exec -it postgresql-96-rhel7-1-9vltm   /bin/bash_
 
-`echo "SELECT * FROM pg_available_extensions" | /usr/bin/psql `
+`echo "SELECT * FROM pg_available_extensions" | /usr/bin/psql -U quayuser -d quaydb`
 
-`echo "CREATE EXTENSION pg_trgm" | /usr/bin/psql `
+`echo "CREATE EXTENSION pg_trgm" | /usr/bin/psql -U quayuser -d quaydb`
 
-`echo "SELECT * FROM pg_extension" | /usr/bin/psql `
+`echo "SELECT * FROM pg_extension" | /usr/bin/psql -U quayuser -d quaydb`
 
-`echo "ALTER USER quayuser WITH SUPERUSER;" | /usr/bin/psql `
+`echo "ALTER USER quayuser WITH SUPERUSER;" | /usr/bin/psql -U quayuser -d quaydb`
 
 
 Grab  the postgresql-94-rhel7  cluster ip  with:
