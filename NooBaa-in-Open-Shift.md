@@ -70,7 +70,7 @@ _kubectl create secret docker-registry acr-auth --docker-server noobaaimages.azu
 _kubectl patch serviceaccount default -p '{"imagePullSecrets": [{"name": “acr-auth”}]}'_
 
 Update the yaml and add the following lines under the image annotation
-`
+```
 image: noobaaimages.azurecr.io/noobaa/nbserver:\<version tag\>
 
         secrets:
@@ -81,7 +81,7 @@ image: noobaaimages.azurecr.io/noobaa/nbserver:\<version tag\>
 
         - name: acr-auth
 
-`
+```
 
 # NooBaa deployment 
 ## **one time** configuration
