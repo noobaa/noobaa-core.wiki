@@ -26,7 +26,7 @@ image: nbserver:1
 
 6. deploy noobaa yaml file in kubernetes
 ```
-kubectl create -f src/deploy/NVA_build/noobaa_core.yaml
+kubectl apply -f src/deploy/NVA_build/noobaa_core.yaml
 ```
 
 7. check that statefulset\service\pods are created
