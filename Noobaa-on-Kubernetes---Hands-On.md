@@ -47,7 +47,7 @@ another option is to forward ports `80` and `8080` from kuberentes to local host
 sudo kubectl port-forward noobaa-server-0 80:80 8080:8080
 ```
 
-10. creating agents - copy agents yaml from the UI to a file and use `kubectl create -f [agents.yaml]` 
+10. creating agents - copy agents yaml from the UI to a file and use `kubectl apply -f [agents.yaml]` 
 
 
 ## Noobaa Operator
