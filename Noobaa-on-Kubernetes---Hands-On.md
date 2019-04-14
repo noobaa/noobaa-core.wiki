@@ -19,14 +19,14 @@ docker build -f ./src/deploy/NVA_build/Server.Dockerfile -t nbserver --rm --no-c
 ```
 docker tag nbserver nbserver:1
 ```
-5. update noobaa_statefulset.yaml to point to the image we just built
+5. update noobaa_core.yaml to point to the image we just built
 ```
 image: nbserver:1
 ```
 
 6. deploy noobaa yaml file in kubernetes
 ```
-kubectl create -f src/deploy/NVA_build/noobaa_statefulset.yaml
+kubectl create -f src/deploy/NVA_build/noobaa_core.yaml
 ```
 
 7. check that statefulset\service\pods are created
