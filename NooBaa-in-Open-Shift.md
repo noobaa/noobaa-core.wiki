@@ -89,19 +89,9 @@ image: noobaaimages.azurecr.io/noobaa/nbserver:\<version tag\>
 ```
 
 # NooBaa deployment 
-## **one time** configuration
-```
-oc adm policy add-scc-to-group privileged system:authenticated
-```
-## Deploy 
-```
-oc create -f noobaa_statefuleset.yaml ; sleep 15;oc get pod;oc get service
-```
-## Destroy:
 
-```
-oc delete -f noobaa_statefuleset.yaml ; sleep 15; oc delete pvc/datadir-noobaa-0 ; oc delete pvc/logdir-noobaa-0;oc get pv
-```
+Follow this [document](https://docs.google.com/document/d/1BqTUwvY2q3FaSFT5J0nyKySyh3ALUTnw8IhZMWjxdb8/edit#heading=h.401bpkajpb40)
+
 
 ## Upgrade if there is a new image
 
@@ -112,7 +102,7 @@ oc apply -f noobaa_statefuleset.yaml
 ## Access noobaa machine with bash
 
 ```
-oc exec -it noobaa-0 /bin/bash
+oc rsh noobaa-0 
 ```
 
 # Promethues
