@@ -92,6 +92,11 @@ image: noobaaimages.azurecr.io/noobaa/nbserver:\<version tag\>
 
 Follow this [document](https://docs.google.com/document/d/1BqTUwvY2q3FaSFT5J0nyKySyh3ALUTnw8IhZMWjxdb8/edit#heading=h.401bpkajpb40)
 
+## Scale agents
+
+```
+kubectl scale --replicas=x statefulset/noobaa-agent
+```
 
 ## Upgrade if there is a new image
 
