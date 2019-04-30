@@ -156,6 +156,7 @@ Edit cluster.yaml and change dataDirHostPath  to /data/rook
 Edit object.yaml and change the gateway port from 80 to 8081
 ```
 oc create -f scc.yaml
+kubectl create -f common.yaml
 kubectl create -f operator.yaml
 kubectl create -f cluster.yaml
 kubectl create -f object.yaml
