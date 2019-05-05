@@ -1,1 +1,0 @@
-[High Availability first draft design](https://drive.google.com/a/noobaa.com/file/d/0B7RUVkW8scLBVmJQME5PZkc0Vkk/view?usp=sharing)
