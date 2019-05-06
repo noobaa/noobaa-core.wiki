@@ -42,15 +42,28 @@ NooBaa operator is a Kubernetes controller that manages NooBaa resource in Kuber
 There are 2 options to build and run NooBaa operator.
 - #### Build and run locally on your dev machine (for dev and debug purposes) 
    You can build and run the operator locally without building and deploying a docker image. This is useful for testing changes during the development and debugging of the operator. 
-   - Before running locally, you first need to deploy 
-   - To run locally, from the project core dir:
+   - Before running locally, you first need to deploy NooBaa CRD and RBAC resources. Use [This yaml file](https://github.com/noobaa/noobaa-core/blob/master/gocode/src/noobaa-operator/deploy/noobaa-operator.yaml) but first comment out the deployment document in the yaml (at the bottom of the file). From the project core dir run
+   ```
+   kubectl apply -f ./gocode/src/noobaa-operator/deploy/noobaa-operator.yaml
+   ```
+   - To build and run the operator run:
    ```
    ./src/deploy/build_operator.sh run
    ```
    This will build and run the operator on your machine, but the controller will handle NooBaa CRD on the Kubernetes cluster which is configured in your current context (`kubectl config current-context`)
 - #### Build a docker image to deploy as a kubernetes deployment 
-
-
+   - To build a docker image of NooBaa operator run
+   ```
+   ./src/deploy/build_operator.sh
+   ```
+   you can also build and push with:
+   ```
+   ./src/deploy/build_operator.sh push TARGET_IMAGE[:TAG]
+   ```
+   - Update [the Deployment in noobaa-operator.yaml](https://github.com/noobaa/noobaa-core/blob/master/gocode/src/noobaa-operator/deploy/noobaa-operator.yaml) to point to the image you just built. Deploy by running 
+   ```
+   kubectl apply -f ./gocode/src/noobaa-operator/deploy/noobaa-operator.yaml
+   ```
 
 ### Testing
 The tests in the project are divided into four categories:  
