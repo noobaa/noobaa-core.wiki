@@ -29,15 +29,15 @@ Note that the s3rver listens on port 80 and needs to be run with a privileged us
 ## Building & Testing
 ### Building
 On your local env, you can build the various components in the following way:
-#### Building the BE services, from the project core dir (this will also build the Frontend component)
+1. #### Building the BE services, from the project core dir (this will also build the Frontend component)
 ```
 npm install
 ```
-#### Building the Frontend component, from the frontend dir
+2. #### Building the Frontend component, from the frontend dir
 ```
 gulp build
 ```
-#### Building NooBaa operator  
+3. #### Building NooBaa operator  
 NooBaa operator is a Kubernetes controller that manages NooBaa resource in Kubernetes. 
 There are 2 options to build and run NooBaa operator.
 - #### Build and run locally on your dev machine (for dev and debug purposes) 
