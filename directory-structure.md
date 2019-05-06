@@ -30,7 +30,7 @@ _frontend/scaffolding_
 
 
 ## gocode
-
+   * src/noobaa-operator - Contains NooBaa operator code
 
 ## src
 _src_
