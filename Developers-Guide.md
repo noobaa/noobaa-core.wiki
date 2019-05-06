@@ -26,6 +26,10 @@ sudo npm run s3
 ```
 Note that the s3rver listens on port 80 and needs to be run with a privileged user
 
+## Project Directory Structure
+Please refer to [Directory Structure](https://github.com/noobaa/noobaa-core/wiki/directory-structure) for better understanding of the project's directory structure
+
+
 ## Building & Testing
 ### Building
 On your local env, you can build the various components in the following way:
