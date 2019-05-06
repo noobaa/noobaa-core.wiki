@@ -28,7 +28,17 @@ Note that the s3rver listens on port 80 and needs to be run with a privileged us
 
 ## Building & Testing
 ### Building
----MISSING BUILDING---
+On your local env, you can build the various components in the following way:
+1. Building the BE services, from the project core dir (this will also build the Frontend component)
+```
+npm isntall
+```
+2. Building the Frontend component, frpm the frontend dir
+```
+gulp build
+```
+3. The NooBaa operator 
+
 
 ### Testing
 The tests in the project are divided into four categories:  
