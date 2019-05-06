@@ -13,21 +13,23 @@ _frontend_
 
 The frontend component provides the GUI for the NooBaa system. Most of the code resides in the app folder, while assets and scaffolding provide ...
 
-#### app
-_frontend/app_
-
 <main directories structure and convention>
 
+#### app
+_frontend/src/app_
+Holds the management console web application code. The application code is mainly comprised of State Schema files (under _./schema_), State Reducers (under _./reducers_), UI Components (under _./components_), action related side effect processes (under _./epics_) and non state related services (under _./services_).
+The folder is transpiled (using Babel.js) and bundled (using Browserify) into _/frontend.dist/app.js_ during the application build process. A .js.map map file is also generated to help with debugging.
+
+#### lib
+Holds third party libraries used by the management console runtime code. These libraries are installed using bower and are bundled into _frontend/dist/lib.js_ during the application build process. A .js.map map file is also generated to help with debugging.
 
 #### assets
-_frontend/assets_
-
+_frontend/src/assets_
+Holds all the raw assets which are used in the management console building process (images, icons and fonts), the results of processing these assets are copied to the _frontend/dist/assets directory_.
 
 #### scaffolding
-_frontend/scaffolding_
-
-
-
+_frontend/src/scaffolding_
+Holds the implementation and templates for a scaffolding tool that ease the creation of new components in the management console application code base. The interactive tool can be launched using _/frontend/scaffold.sh_ and is used to scaffold UI Components, UI Modals and State Reducers including injection of registration code. 
 
 ## gocode
    * src/noobaa-operator - Contains NooBaa operator code
