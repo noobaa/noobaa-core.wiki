@@ -11,14 +11,13 @@ In general, NooBaa contains a few deliverables each with its own directory struc
 ## frontend (frontend)
 _frontend_
 
-The frontend component provides the GUI for the NooBaa system. Most of the code resides in the app folder, while assets and scaffolding provide ...
-
+The frontend component provides the GUI for the NooBaa system. Most of the code resides in the app folder.
 <main directories structure and convention>
 
 #### app
 _frontend/src/app_
 Holds the management console web application code. The application code is mainly comprised of State Schema files (under _./schema_), State Reducers (under _./reducers_), UI Components (under _./components_), action related side effect processes (under _./epics_) and non state related services (under _./services_).
-The folder is transpiled (using Babel.js) and bundled (using Browserify) into _/frontend.dist/app.js_ during the application build process. A .js.map map file is also generated to help with debugging.
+The folder is transpiled (using Babel.js) and bundled (using Browserify) into _/frontend/dist/app.js_ during the application build process. A .js.map map file is also generated to help with debugging.
 
 #### lib
 Holds third party libraries used by the management console runtime code. These libraries are installed using bower and are bundled into _frontend/dist/lib.js_ during the application build process. A .js.map map file is also generated to help with debugging.
