@@ -26,68 +26,6 @@ INFO Login to the console with user: kubeadmin, password: XXXXX-XXXXX-XXXXX-XXXX
 oc login https://xxxx-api.funcs.io:6443
 
 
-# Azure registry setup for Open Shift
-
-This section setup open shift, so it can pull private images from Azure
-Login to Azure account, navigate to the registry repository and pull the name and access key
-Run the following command in order to get 
-docker login noobaaimages.azurecr.io -u noobaaimages -p nIxPLIZsmERRfBs=77fms6bsC1VbroEe
-
-Create bash file **azure_registry.sh** with the following content (reference 
-[https://docs.microsoft.com/en-us/azure/container-registry/container-registry-auth-aks](https://docs.microsoft.com/en-us/azure/container-registry/container-registry-auth-aks))
-
-```
-#!/bin/bash
-
-ACR_NAME=noobaaimages
-SERVICE_PRINCIPAL_NAME=acr-service-principal
-# Populate the ACR login server and resource id.
-ACR_LOGIN_SERVER=$(az acr show --name $ACR_NAME --query loginServer --output tsv)
-ACR_REGISTRY_ID=$(az acr show --name $ACR_NAME --query id --output tsv)
-# Create acrpull role assignment with a scope of the ACR resource.
-SP_PASSWD=$(az ad sp create-for-rbac --name $SERVICE_PRINCIPAL_NAME --role acrpull --scopes $ACR_REGISTRY_ID --query password --output tsv)
-
-# Get the service principal client id.
-CLIENT_ID=$(az ad sp show --id http://$SERVICE_PRINCIPAL_NAME --query appId --output tsv)
-
-# Output used when creating Kubernetes secret.
-echo "Service principal ID: $CLIENT_ID"
-echo "Service principal password: $SP_PASSWD"
-
-```
-
-Run the bash file.
-```
-chmod 777 azure_registry.sh;./azure_registry.sh
-```
-Expect an output similar to the following:
-```
-Service principal ID: **bd91bb5c-1815-4a88-b9f7-955f51b5a143**
-Service principal password: **08e92de0-e97a-4618-a558-448c0439d298**
-```
-Run the following commands in order to create a secret that will be used by NooBaa YAML
-
-
-``` 
-kubectl create secret docker-registry acr-auth --docker-server noobaaimages.azurecr.io --docker-username bd91bb5c-1815-4a88-b9f7-955f51b5a143 --docker-password 08e92de0-e97a-4618-a558-448c0439d298 --docker-email eran.tamir@noobaa.com
-
-kubectl patch serviceaccount default -p '{"imagePullSecrets": [{"name": "acr-auth"}]}'
-```
-
-Update the yaml and add the following lines under the image annotation
-```
-image: noobaaimages.azurecr.io/noobaa/nbserver:\<version tag\>
-
-        secrets:
-
-        - name: default-token-h5864
-
-        imagePullSecrets:
-
-        - name: acr-auth
-
-```
-
 # NooBaa deployment 
 
 Follow this [document](https://docs.google.com/document/d/1BqTUwvY2q3FaSFT5J0nyKySyh3ALUTnw8IhZMWjxdb8/edit#heading=h.401bpkajpb40)
