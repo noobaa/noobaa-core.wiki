@@ -53,7 +53,9 @@ oc rsh noobaa-0
 1. Use OperatorHub and deploy Promethues on your namespace
 2. In the newly deployed Promethues operator, create a new service monitor. Update the yaml with:
  * label app:noobaa and
+
  * selector to match app:noobaa
+
  * port for mgmt
 
 yaml example below:
@@ -103,9 +105,13 @@ yaml example below:
 3. Create new Promehtues instance from the operator. 
 Update its YAML:
 * label app: noobaa
+
 *   serviceMonitorSelector:
+
     matchLabels:
+
       app: noobaa
+
 Example below
 
  ```
