@@ -28,7 +28,7 @@ oc login https://xxxx-api.funcs.io:6443
 
 # NooBaa deployment 
 
-Follow this [document](https://docs.google.com/document/d/1BqTUwvY2q3FaSFT5J0nyKySyh3ALUTnw8IhZMWjxdb8/edit#heading=h.401bpkajpb40)
+Follow these [instructions](https://github.com/noobaa/noobaa-core#top)
 
 ## Scale agents
 
