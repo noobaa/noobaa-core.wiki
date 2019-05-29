@@ -50,9 +50,122 @@ oc rsh noobaa-0
 
 # Promethues
 
-copy the yaml and perform the commands from the addon itself
+1. Use OperatorHub and deploy Promethues on your namespace
+2. In the newly deployed Promethues operator, create a new service monitor. Update the yaml with:
+ * label app:noobaa and
+ * selector to match app:noobaa
+ * port for mgmt
 
-[https://github.com/minishift/minishift-addons/tree/master/add-ons/prometheus](https://github.com/minishift/minishift-addons/tree/master/add-ons/prometheus) on default project.
+yaml example below:
+ 
+```
+
+ apiVersion: monitoring.coreos.com/v1
+
+ kind: ServiceMonitor
+
+ metadata:
+
+    creationTimestamp: '2019-05-29T11:23:26Z'
+
+    generation: 2
+
+    labels:
+
+      app: noobaa
+
+    name: example
+
+    namespace: etdelete
+
+    resourceVersion: '15515463'
+
+    selfLink: /apis/monitoring.coreos.com/v1/namespaces/etdelete/servicemonitors/example
+
+    uid: 2d3961eb-8204-11e9-9d85-060f3d1851ac
+
+  spec:
+
+    endpoints:
+
+      - interval: 30s
+
+        port: mgmt
+
+    selector:
+
+      matchLabels:
+
+        app: noobaa
+```
+
+
+3. Create new Promehtues instance from the operator. 
+Update its YAML:
+* label app: noobaa
+*   serviceMonitorSelector:
+    matchLabels:
+      app: noobaa
+Example below
+
+ ```
+
+ apiVersion: monitoring.coreos.com/v1
+
+ kind: Prometheus
+
+ metadata:
+
+   creationTimestamp: '2019-05-29T11:23:35Z'
+
+   generation: 2
+
+   labels:
+
+     app: noobaa
+
+     prometheus: k8s
+
+   name: example
+
+   namespace: etdelete
+
+   resourceVersion: '15507192'
+
+   selfLink: /apis/monitoring.coreos.com/v1/namespaces/etdelete/prometheuses/example
+
+   uid: 329deae6-8204-11e9-9d85-060f3d1851ac
+
+ spec:
+
+   alerting:
+
+     alertmanagers:
+
+       - name: alertmanager-main
+
+         namespace: monitoring
+
+         port: web
+
+   replicas: 2
+
+   ruleSelector: {}
+
+   securityContext: {}
+
+   serviceAccountName: prometheus-k8s
+
+   serviceMonitorSelector:
+
+     matchLabels:
+
+       app: noobaa
+
+   version: v2.7.1
+
+```
+
 
 # grafana
 
