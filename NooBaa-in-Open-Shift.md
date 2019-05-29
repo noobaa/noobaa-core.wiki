@@ -57,6 +57,7 @@ oc rsh noobaa-0
  * selector to match app:noobaa
 
  * port for mgmt
+3. Make sure there is only one label, which is NooBaa
 
 yaml example below:
  
@@ -174,7 +175,7 @@ Example below
 
 
 # grafana
-
+[out dated, WIP]
 ```
 oc new-app -f https://raw.githubusercontent.com/ConSol/springboot-monitoring-example/master/templates/grafana.yaml -p NAMESPACE=grafana
 
