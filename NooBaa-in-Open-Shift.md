@@ -567,28 +567,36 @@ kubectl create -f manifests/operator-service-account-rbac.yaml
 
 kubectl create -f manifests/postgres-operator.yaml
 
-kubectl create -f manifests/minimal-postgres-manifest.yaml```
-
+kubectl create -f manifests/minimal-postgres-manifest.yaml
+```
  
-Connect to the database
+Bring up proxy 
 
 ```
-# get name of master pod of acid-minimal-cluster
+#get name of master pod of acid-minimal-cluster
+
 export PGMASTER=$(kubectl get pods -o jsonpath={.items..metadata.name} -l version=acid-minimal-cluster -n default)
 
-# set up port forward
+#set up port forward
+
 kubectl port-forward $PGMASTER 6432:5432
 
 ```
+
 open a new terminal and run the following commands
 
+Get quay user's password with the following command
+
 ```
-#Get quay user's password with the following command
+echo $(kubectl get secret quayuser.acid-minimal-cluster.credentials -o 'jsonpath={.data.password}' -n default ) |base64 -D
+```
+Connect the database
 
-```echo $(kubectl get secret quayuser.acid-minimal-cluster.credentials -o 'jsonpath={.data.password}' -n default ) |base64 -D```
-
+```
  psql -U quayuser -p 6432 -h 127.0.0.1 -W quay
-
+```
+Run the following commands:
+```
  SELECT * FROM pg_available_extensions;
 
  CREATE EXTENSION pg_trgm;
@@ -597,6 +605,7 @@ open a new terminal and run the following commands
 
  ALTER USER quayuser WITH SUPERUSER;
 
+```
 
 PostgreSQL hostname is **acid-minimal-cluster.default**
 
