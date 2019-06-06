@@ -226,7 +226,7 @@ You should be able to navigate to http://\<your name\>-rook-ceph.apps.<your base
 https://access.redhat.com/documentation/en-us/red_hat_quay/2.9/html-single/deploy_red_hat_quay_on_openshift/index
 before running the lb yaml, edit  the secret according to this article https://access.redhat.com/solutions/3533201
 
-## Deploy postgres
+## Deploy postgres in OCP 3.11
 
 Create a new file called postgres-persistent.json with the following content:
 
@@ -520,6 +520,60 @@ _oc exec -it postgresql-96-rhel7-1-9vltm   /bin/bash_
 Grab  the postgresql  cluster ip  with:
 
 `oc get services -n quay-enterprise `
+
+# Deploy PostgreSql in OCP4
+
+`git clone https://github.com/zalando/postgres-operator.git`
+
+create the following file minimal-postgres-manifest.yaml and replace the one you got from the git repo. The difference is quay user, db and db version (9.6)
+
+```
+apiVersion: "acid.zalan.do/v1"
+kind: postgresql
+metadata:
+  name: acid-minimal-cluster
+  namespace: default
+spec:
+  teamId: "ACID"
+  volume:
+    size: 1Gi
+  numberOfInstances: 2
+  users:
+    # database owner
+    zalando:
+    - superuser
+    - createdb
+    quayuser:
+    - superuser
+    - createdb
+    # role for application foo
+    foo_user: []
+
+  #databases: name->owner
+  databases:
+    foo: zalando
+    quay: quayuser
+  postgresql:
+    version: "9.6"
+```
+
+
+```oc project default
+
+kubectl create -f manifests/configmap.yaml
+
+kubectl create -f manifests/operator-service-account-rbac.yaml
+
+kubectl create -f manifests/postgres-operator.yaml
+
+kubectl create -f manifests/minimal-postgres-manifest.yaml```
+
+Get quay user's password with the following command
+
+```echo $(kubectl get secret quayuser.acid-minimal-cluster.credentials -o 'jsonpath={.data.password}' -n default ) |base64 -D```
+
+PostgreSQL hostname is **acid-minimal-cluster.default**
+
 
 Configure quay to use NooBaa [https://noobaa.desk.com/customer/portal/articles/2970047-quay](https://noobaa.desk.com/customer/portal/articles/2970047-quay)
 
