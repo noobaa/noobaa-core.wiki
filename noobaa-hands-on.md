@@ -1,5 +1,6 @@
 
 ```
+T1
 ================================================================================
 External management console   : http://ae5471647901e11e997250acb8157b30-859677929.us-east-2.elb.amazonaws.com:8080 or
                                 https://ae5471647901e11e997250acb8157b30-859677929.us-east-2.elb.amazonaws.com:8443
@@ -22,7 +23,7 @@ you can view all NooBaa resources in kubernetes using the following command:
 ================================================================================
 
 
-
+T2
 ================================================================================
 External management console   : http://af43e61a5901e11e997250acb8157b30-2043609090.us-east-2.elb.amazonaws.com:8080 or
                                 https://af43e61a5901e11e997250acb8157b30-2043609090.us-east-2.elb.amazonaws.com:8443
@@ -45,7 +46,7 @@ you can view all NooBaa resources in kubernetes using the following command:
 ================================================================================
 
 
-
+T3
 ================================================================================
 External management console   : http://aee291c37901e11e9a319060f3d1851a-2109040610.us-east-2.elb.amazonaws.com:8080 or
                                 https://aee291c37901e11e9a319060f3d1851a-2109040610.us-east-2.elb.amazonaws.com:8443
