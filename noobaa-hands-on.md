@@ -22,6 +22,9 @@ you can view all NooBaa resources in kubernetes using the following command:
       kubectl --namespace eran-t1 get all --selector=app=noobaa
 ================================================================================
 
+BACKING_AWS_KEY  AKIAZJGSHSNUUKVWSBWY
+BACKING_AWS_SECRET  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
+
 
 T2
 ================================================================================
@@ -67,6 +70,9 @@ Cluster internal S3 endpoint  : http://s3.eran-t3.svc.cluster.local:80 or
 you can view all NooBaa resources in kubernetes using the following command:
       kubectl --namespace eran-t3 get all --selector=app=noobaa
 ================================================================================
+
+BACKING_AWS_KEY  AKIAZJGSHSNUUP77HP4Z
+BACKING_AWS_SECRET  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
 
 
 
