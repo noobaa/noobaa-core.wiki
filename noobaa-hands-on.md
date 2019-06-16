@@ -1,3 +1,5 @@
+
+```
 ================================================================================
 External management console   : http://ae5471647901e11e997250acb8157b30-859677929.us-east-2.elb.amazonaws.com:8080 or
                                 https://ae5471647901e11e997250acb8157b30-859677929.us-east-2.elb.amazonaws.com:8443
@@ -69,7 +71,7 @@ you can view all NooBaa resources in kubernetes using the following command:
 
 
 
-```bash
+
 oc login https://api.gogo4.funcs.io:6443 -u kubeadmin -p qRbLV-yVNwy-r5TSf-7z2qU
 
 
