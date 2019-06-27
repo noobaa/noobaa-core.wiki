@@ -5,7 +5,6 @@ Welcome to the noobaa-core wiki!
 *  [ESX DHCP](https://github.com/noobaa/noobaa-core/wiki/ESX-fails-to-get-IP-assignments-from-DHCP)
 *  [Installing on OSX](https://github.com/noobaa/noobaa-core/wiki/Installing-the-OSX)
 *  [Setup a local environment on a mac](https://github.com/noobaa/noobaa-core/wiki/Setup-a-local-environment-on-a-mac)
-*  [Build Machines](https://github.com/noobaa/noobaa-core/wiki/Build-Machines)
 *  [Testing Framework](https://github.com/noobaa/noobaa-core/blob/master/src/test/framework/README.md)
 *  [Visual Studio Code](https://github.com/noobaa/noobaa-core/wiki/Visual-Studio-Code)
 *  [installing-proxy-environment](https://github.com/noobaa/noobaa-core/wiki/installing-proxy-environment)
