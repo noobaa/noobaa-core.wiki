@@ -2,7 +2,6 @@ Welcome to the noobaa-core wiki!
 
 # Development & Testing Environment
 *  [Deployment for Testing](https://github.com/noobaa/noobaa-core/wiki/Deployment-for-Testing)
-*  [ESX DHCP](https://github.com/noobaa/noobaa-core/wiki/ESX-fails-to-get-IP-assignments-from-DHCP)
 *  [Installing on OSX](https://github.com/noobaa/noobaa-core/wiki/Installing-the-OSX)
 *  [Setup a local environment on a mac](https://github.com/noobaa/noobaa-core/wiki/Setup-a-local-environment-on-a-mac)
 *  [Testing Framework](https://github.com/noobaa/noobaa-core/blob/master/src/test/framework/README.md)
