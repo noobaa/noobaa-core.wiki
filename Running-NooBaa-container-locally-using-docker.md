@@ -11,7 +11,7 @@ The easiest way to do that is by running MongoDB in a container, alongside NooBa
    docker run --name mongo --network noobaa-net mongo:3.6
    ```
 3. run NooBaa container from a prebuilt image (in this example an image named `noobaa` is used).  
-the url for mongo should be passed as an env variable. the url is based on the name given to the mongo container in step 2. In this example it is `mongodb://mongo/nbcore`
+the url for mongo should be passed as an env variable. the URL is composed of the name given to the mongo container in step 2 and the DB name which is `nbcore`. In this example it is `mongodb://mongo/nbcore`
    ```
    docker run --env=MONGODB_URL=mongodb://mongo/nbcore --name noobaa --network noobaa-net -p 80:6001 -p 443:6443 -p 8080:8080 -p 8443:8443 -p 8444:8444 noobaa
    ```
