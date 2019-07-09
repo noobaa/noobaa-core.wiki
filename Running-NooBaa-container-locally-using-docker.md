@@ -15,3 +15,6 @@ the url for mongo should be passed as an env variable. the url is based on the n
    ```
    docker run --env=MONGODB_URL=mongodb://mongo/nbcore --name noobaa --network noobaa-net -p 80:6001 -p 443:6443 -p 8080:8080 -p 8443:8443 -p 8444:8444 noobaa
    ```
+4. That's it. NooBaa management console should be available on `http://127.0.0.1:8080`
+
+if you want to run without logs just add `-d` flag to `docker run`
