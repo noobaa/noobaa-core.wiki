@@ -11,7 +11,6 @@ Welcome to the noobaa-core wiki!
 *  [Installing rhpkg on fedora 29 in azure](https://github.com/noobaa/noobaa-core/wiki/Installing-rhpkg-on-fedora-29-in-azure---NOTICE:-NOT-FOR-PUBLIC!)
 
 # Knowledge & Overview
-*  [Background & Terminology](https://github.com/noobaa/noobaa-core/wiki/Background-and-Terminology)
 *  [Environment, Modules and Tools Overview](https://github.com/noobaa/noobaa-core/wiki/Overview)
 *  [Storage Overview](https://github.com/noobaa/noobaa-core/wiki/Storage-Overview)
 *  [MongoDB Commands](https://github.com/noobaa/noobaa-core/wiki/MongoDB-Commands)
