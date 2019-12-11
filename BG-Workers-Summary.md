@@ -1,4 +1,5 @@
 [WIP]
+
 A short overview of the current implemented background workers. They are all started from the main [BG Workers Runner](https://github.com/noobaa/noobaa-core/blob/master/src/server/bg_workers.js). Each has its own delay between cycles.
 
 ## Stats Aggregator
@@ -15,3 +16,11 @@ The [MD Aggregator](https://github.com/noobaa/noobaa-core/blob/master/src/server
 ## Usage Aggregator
 The [Usage Aggregator](https://github.com/noobaa/noobaa-core/blob/master/src/server/bg_services/usage_aggregator.js) in a similar manner to the MD Aggregator, collects statistics about bandwidth and throughput in the system. It is spliced by accounts and used later on as part of the Analytics shown in the UI and the metrics exposed to Prometheus
 
+## Scrubber
+The [Scrubber](https://github.com/noobaa/noobaa-core/blob/master/src/server/bg_services/scrubber.js) is a crawler that runs on all the mappings in the system and verifies their correctness according to the policy set on the bucket and the desired state of the different resources. Examples of cases the scrubber can fix are reclaiming chunks/blocks of deleted objects which were not reclaimed, performing async replication to new mirror groups etc.
+
+## Bucket Reclaimer
+The [Bucket Reclaimer](https://github.com/noobaa/noobaa-core/blob/master/src/server/bg_services/buckets_reclaimer.js) mainly serves the [OBC](https://github.com/noobaa/noobaa-operator/blob/master/doc/obc-provisioner.md) flows. When an OBC is deleted, the corresponding bucket is marked as deleted, won't show up in lists and the data within it won't be accessible. This BG will go over all the objects within the bucket and will delete them.
+
+## Tier TTF
+The [Tier Time to Fiel](https://github.com/noobaa/noobaa-core/blob/master/src/server/bg_services/tier_ttf_worker.js) runs on all tiering policies of buckets with more than one 1 tier and aims to keep serving writes for 1 hour for each of the tiers besides the last one in the chain. It does so by calculating the bandwidth observed within the last hour for that specific bucket as uses that a a reference point to what is the desired free capacity for the tier to support another hour of writing.
