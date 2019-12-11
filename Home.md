@@ -20,6 +20,7 @@ Welcome to the noobaa-core wiki!
 # NooBaa Specific Technicals
 *  [Free Space Policy Discussion](https://github.com/noobaa/noobaa-core/wiki/Free-Space-Policy)
 *  [RPC](https://github.com/noobaa/noobaa-core/wiki/RPC)
+*  [BG Workers](https://github.com/noobaa/noobaa-core/wiki/BG-Workers-Summary)
 
 # Methodologies
 *  [Issues Severity and Priority](https://github.com/noobaa/noobaa-core/wiki/Issues-Severity-and-Priority)
