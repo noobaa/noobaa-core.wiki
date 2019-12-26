@@ -1,6 +1,6 @@
 NooBaa supports 3 kinds of resources (or Backing Stores).
  * PV Pools - These are pod-based resources with PVs attached to the pods that serve as the storage
- * Cloud Resources - These are API based resources (S3, Blob etc.) 
+ * Cloud Resources - These are API based resources (S3, Blob, etc.) 
  * Namespace Resources - These are API based resources (S3, Blob, etc.) that are connected to Namespace buckets.
 
 ## PV Pools
