@@ -1,7 +1,7 @@
 Welcome to the noobaa-core wiki!
 
 # Development & Testing Environment
-*  [Deployment for Testing](https://github.com/noobaa/noobaa-core/wiki/Deployment-for-Testing)
+*  [Building & Testing](https://github.com/noobaa/noobaa-core/wiki/Building-and-Testing)
 *  [Setup a local environment on a mac](https://github.com/noobaa/noobaa-core/wiki/Setup-a-local-environment-on-a-mac)
 *  [Testing Framework](https://github.com/noobaa/noobaa-core/blob/master/src/test/framework/README.md)
 *  [Visual Studio Code](https://github.com/noobaa/noobaa-core/wiki/Visual-Studio-Code)
