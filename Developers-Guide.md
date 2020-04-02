@@ -7,6 +7,7 @@ Please refer to the following guides for setting up a developer environment
 To start a local environment, after following the above guides, start by installing/updating your dependencies by running
 ```
 npm install
+npm run build
 ```
 from the project root.  
 This will bring the new npm deps, will build the native code and will call the gulp build task for the frontend component.  
