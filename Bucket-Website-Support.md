@@ -65,7 +65,6 @@ TODO: Document which endpoints can be used to access the website:
 
 - Delete Bucket Website - Fully supported
 - Get Bucket Website - Fully supported
-- Put Bucket Policy - Fully supported except:
+- Put Bucket Website - Fully supported except:
   - Routing Rules - not implemented
-  - Custom error document - Supported?
-
+- Put Bucket Policy - Fully supported
