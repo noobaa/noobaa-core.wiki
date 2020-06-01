@@ -67,4 +67,3 @@ TODO: Document which endpoints can be used to access the website:
 - Get Bucket Website - Fully supported
 - Put Bucket Website - Fully supported except:
   - Routing Rules - not implemented
-- Put Bucket Policy - Fully supported
