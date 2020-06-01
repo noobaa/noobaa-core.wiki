@@ -67,7 +67,7 @@ These are the types of endpoints:
 - Dedicated website regions i.e http://bucket-name.s3-website-Region.domain.com, http://bucket-name.s3-website.Region.domain.com (not implemented)
  
  
-**bucket_names can be both OBC and non-OBC buckets**
+**bucket_name can be either OBC or non-OBC bucket**
 
 ## S3 Bucket Website Operations
 
