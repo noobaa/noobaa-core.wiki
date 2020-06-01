@@ -63,7 +63,7 @@ These are the protocols for the endpoints:
 These are the types of endpoints:
 - Path style i.e www.domain.com/bucket_name (supported)
 - Virtual hosts i.e www.bucket_name.domain.com (supported)
- * Virtual hosts can be added via NooBaa CR additionalVirtualHosts field
+  - Virtual hosts can be added via NooBaa CR additionalVirtualHosts field
 - Dedicated website regions i.e http://bucket-name.s3-website-Region.domain.com, http://bucket-name.s3-website.Region.domain.com (not implemented)
 
 TODO: Document which endpoints can be used to access the website:
