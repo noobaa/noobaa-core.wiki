@@ -52,7 +52,19 @@ aws s3api put-bucket-website --bucket first.bucket --website-configuration '{
 
 ## Website endpoints
 
-(See https://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteEndpoints.html)
+Discover the endpoint addresses with the following options:
+- Run noobaa-operator status command which will output the S3 Addresses
+- View the NooBaa CR (kubectl get -o yaml noobaas noobaa -n *namespace_name*) and locate the serviceS3 field
+
+These are the protocols for the endpoints:
+- HTTP (not implemented)
+- HTTPS (supported)
+
+These are the types of endpoints:
+- Path style i.e www.domain.com/bucket_name (supported)
+- Virtual hosts i.e www.bucket_name.domain.com (supported)
+ - Virtual hosts can be added via NooBaa CR additionalVirtualHosts field
+- Dedicated website regions i.e http://bucket-name.s3-website-Region.domain.com, http://bucket-name.s3-website.Region.domain.com (not implemented)
 
 TODO: Document which endpoints can be used to access the website:
 - How to discover the endpoint addresses 
