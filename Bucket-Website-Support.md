@@ -59,6 +59,7 @@ TODO: Document which endpoints can be used to access the website:
 - How to use with OBC? 
 - How to use without OBC?
 - Mention if we can use both http and https
+- Can we set custom bucket domain?
 
 ## S3 Bucket Website Operations
 
