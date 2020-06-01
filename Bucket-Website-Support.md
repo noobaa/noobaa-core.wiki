@@ -1,6 +1,6 @@
 You can use NooBaa Website Bucket to host static websites or static assets of your web application. A _static_ website serves the website content over http/s and allows anonymous read access.
 
-To host a static website on NooBaa, you configure a bucket for website hosting and then upload your website content to the bucket. When you configure a bucket as a static website, you must enable website hosting, set permissions, and create and add an index document and optional custom error document **(implemented or not?)**.
+To host a static website on NooBaa, you configure a bucket for website hosting and then upload your website content to the bucket. When you configure a bucket as a static website, you must enable website hosting, set permissions, and create and add an index document and optional custom error document.
 
 ## Configuring the bucket 
 
