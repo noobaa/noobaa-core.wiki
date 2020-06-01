@@ -65,7 +65,9 @@ These are the types of endpoints:
 - Virtual hosts i.e www.bucket_name.domain.com (supported)
   - Virtual hosts can be added via NooBaa CR additionalVirtualHosts field
 - Dedicated website regions i.e http://bucket-name.s3-website-Region.domain.com, http://bucket-name.s3-website.Region.domain.com (not implemented)
-*bucket_names can be both OBC and non-OBC buckets*
+ 
+ 
+**bucket_names can be both OBC and non-OBC buckets**
 
 ## S3 Bucket Website Operations
 
