@@ -9,7 +9,7 @@ For website buckets the "Bucket Policy" configuration should be set to allow ano
 Use aws-cli to set the bucket policy:
 
 ```bash
-aws s3api gut-bucket-policy --bucket first.bucket 
+aws s3api get-bucket-policy --bucket first.bucket 
 aws s3api put-bucket-policy --bucket first.bucket --policy '{
      "Version": "2012-10-17",
      "Statement": [{
