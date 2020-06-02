@@ -71,7 +71,10 @@ These are the types of endpoints:
 
 ## S3 Bucket Website Operations
 
-- Delete Bucket Website - Fully supported
+- Put Bucket Website:
+  - `IndexDocument` - Fully supported
+  - `ErrorDocument` - Fully supported
+  - `RedirectAllRequestsTo` - Fully supported
+  - `RoutingRules` - **Not yet implemented**
 - Get Bucket Website - Fully supported
-- Put Bucket Website - Fully supported except:
-  - Routing Rules - not implemented
+- Delete Bucket Website - Fully supported
