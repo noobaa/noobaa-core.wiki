@@ -100,7 +100,7 @@ curl http://127.0.0.1:8080/rpc -sd '{
   "api": "system_api",
   "method": "read_system",
   "auth_token": "'$NOOBAA_AUTH_TOKEN'"
-  }' | jq .reply.version
+  }' | jq .reply.name,.reply.version
 ```
 
 ## Run noobaa-endpoint
