@@ -8,6 +8,10 @@ This script runs noobaa containers using docker:
 
 ```
 NOOBAA_CORE_IMAGE=noobaa/noobaa-core:5.4.0
+NOOBAA_DB_IMAGE=centos/mongodb-36-centos7
+
+docker pull $NOOBAA_CORE_IMAGE
+docker pull $NOOBAA_DB_IMAGE
 
 docker network create --driver bridge noobaa-net
 
@@ -18,7 +22,7 @@ docker run --name noobaa-db \
     -e MONGODB_USER=noobaa \
     -e MONGODB_PASSWORD=noobaa \
     -e MONGODB_DATABASE=nbcore \
-    centos/mongodb-36-centos7
+    $NOOBAA_DB_IMAGE
 
 docker run --name noobaa-core \
     --net noobaa-net \
