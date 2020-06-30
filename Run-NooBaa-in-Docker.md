@@ -68,7 +68,7 @@ docker run --name noobaa-core \
 ## Create system
 
 ```bash
-curl http://127.0.0.1:8080/rpc -d '{
+curl http://127.0.0.1:8080/rpc -sd '{
   "api": "system_api",
   "method": "create_system",
   "params": {
