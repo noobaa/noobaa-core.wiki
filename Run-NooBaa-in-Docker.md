@@ -12,6 +12,7 @@ NOOBAA_DB_IMAGE=centos/mongodb-36-centos7
 ```
 
 Pulling might take a minute:
+
 ```
 docker pull $NOOBAA_CORE_IMAGE
 docker pull $NOOBAA_DB_IMAGE
@@ -67,6 +68,14 @@ docker run --name noobaa-core \
 
 ## Create system
 
+Wait for noobaa-core to reply before you send the actual create system request - use this check:
+
+```bash
+curl http://127.0.0.1:8080/rpc -sd '{"api": "account_api", "method": "accounts_status" }' | jq .reply
+```
+
+Make sure to run the create system command once, and not to accidentally overwrite the output file (say by re-running from shell history). You can always delete the containers and restart the steps if this gets messed up. Here is the command to create the system:
+ 
 ```bash
 curl http://127.0.0.1:8080/rpc -sd '{
   "api": "system_api",
@@ -78,18 +87,20 @@ curl http://127.0.0.1:8080/rpc -sd '{
   }}' > noobaa-create-system-tokens.json
 ```
 
-Save the token
+Read the token
+
 ```bash
 NOOBAA_AUTH_TOKEN=$(jq -r .reply.token noobaa-create-system-tokens.json)
 ```
 
-Test the token works
+Test that it worked
+
 ```bash
 curl http://127.0.0.1:8080/rpc -sd '{
-  "api": "auth_api",
-  "method": "read_auth",
+  "api": "system_api",
+  "method": "read_system",
   "auth_token": "'$NOOBAA_AUTH_TOKEN'"
-  }' | jq
+  }' | jq .reply.version
 ```
 
 ## Run noobaa-endpoint
