@@ -66,16 +66,21 @@ docker run --name noobaa-core \
 
 ```bash
 curl http://127.0.0.1:8080/rpc -d '{
- "api": "system_api",
- "method": "create_system",
- "params": {
-  "name": "noobaa",
-  "email": "admin@noobaa.com",
-  "password": "123" }}' > noobaa-create-system-tokens.json
+  "api": "system_api",
+  "method": "create_system",
+  "params": {
+    "name": "noobaa",
+    "email": "admin@noobaa.com",
+    "password": "123"
+  }}' > noobaa-create-system-tokens.json
 # get the token
 NOOBAA_AUTH_TOKEN=$(jq -r .reply.token noobaa-create-system-tokens.json)
 # test the token
-curl http://127.0.0.1:8080/rpc -sd '{ "api": "auth_api", "method": "read_auth", "auth_token": "'$NOOBAA_AUTH_TOKEN'" }' | jq
+curl http://127.0.0.1:8080/rpc -sd '{
+  "api": "auth_api",
+  "method": "read_auth",
+  "auth_token": "'$NOOBAA_AUTH_TOKEN'"
+  }' | jq
 ```
 
 ## Run noobaa-endpoint
