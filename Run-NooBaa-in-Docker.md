@@ -68,7 +68,7 @@ docker run --name noobaa-core \
 
 ## Create system
 
-Wait for noobaa-core to reply before you send the actual create system request - use this check:
+Wait for noobaa-core to reply before you send the actual create system request. Use the following accounts_status request to check if the container is responding, and before the system was created it should reply with `{ "has_accounts": false }`:
 
 ```bash
 curl http://127.0.0.1:8080/rpc -sd '{"api": "account_api", "method": "accounts_status" }' | jq .reply
