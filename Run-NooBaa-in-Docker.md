@@ -29,9 +29,9 @@ docker network create --driver bridge noobaa-net
 docker run --name noobaa-db \
     --net noobaa-net \
     --detach \
-    -e MONGODB_ADMIN_PASSWORD=admin \
-    -e MONGODB_USER= \
-    -e MONGODB_PASSWORD= \
+    -e MONGODB_ADMIN_PASSWORD=123 \
+    -e MONGODB_USER=noobaa \
+    -e MONGODB_PASSWORD=123 \
     -e MONGODB_DATABASE=nbcore \
     $NOOBAA_DB_IMAGE
 ```
@@ -48,7 +48,7 @@ docker run --name noobaa-core \
     -p 8445:8445 \
     -p 8446:8446 \
     -p 60100:60100 \
-    -e MONGODB_URL=mongodb://noobaa:noobaa@noobaa-db/nbcore \
+    -e MONGODB_URL=mongodb://noobaa:123@noobaa-db/nbcore \
     -e CONTAINER_PLATFORM=DOCKER \
     -e JWT_SECRET=123 \
     -e SERVER_SECRET=123 \
@@ -107,7 +107,7 @@ docker run --name noobaa-endpoint \
     -e 'MD_ADDR=wss://noobaa-core:8444' \
     -e 'BG_ADDR=wss://noobaa-core:8445' \
     -e 'HOSTED_AGENTS_ADDR=wss://noobaa-core:8446' \
-    -e 'MONGODB_URL=mongodb://noobaa:noobaa@noobaa-db/nbcore' \
+    -e 'MONGODB_URL=mongodb://noobaa:123@noobaa-db/nbcore' \
     -e VIRTUAL_HOSTS= \
     -e REGION=region1 \
     -e ENDPOINT_GROUP_ID=group1 \
