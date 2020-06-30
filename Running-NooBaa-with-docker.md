@@ -1,12 +1,10 @@
-
-***
 **WORK IN PROGRESS**
-***
 
+# Running NooBaa with docker
 
-This script runs noobaa containers using docker:
+This script runs noobaa containers using docker.
 
-# Get Images:
+## Get Images
 
 ```bash
 NOOBAA_CORE_IMAGE=noobaa/noobaa-core:5.4.0
@@ -16,13 +14,13 @@ docker pull $NOOBAA_CORE_IMAGE
 docker pull $NOOBAA_DB_IMAGE
 ```
 
-# Setup Network
+## Setup network
 
 ```bash
 docker network create --driver bridge noobaa-net
 ```
 
-# Run DB
+# Run noobaa-db
 
 ```bash
 docker run --name noobaa-db \
@@ -35,7 +33,7 @@ docker run --name noobaa-db \
     $NOOBAA_DB_IMAGE
 ```
 
-# Run Core
+# Run noobaa-core
 
 ```bash
 docker run --name noobaa-core \
@@ -76,7 +74,7 @@ NOOBAA_AUTH_TOKEN=$(jq -r .reply.token noobaa-create-system-tokens.json)
 curl http://127.0.0.1:8080/rpc -sd '{"api":"auth_api","method":"read_auth","auth_token":"'$NOOBAA_AUTH_TOKEN'"}' | jq
 ```
 
-# Run endpoint
+# Run noobaa-endpoint
 
 ```bash
 docker run --name noobaa-endpoint \
@@ -108,7 +106,7 @@ docker run --name noobaa-endpoint \
     /noobaa_init_files/noobaa_init.sh init_endpoint
 ```
 
-# Open Mgmt Console
+# Open management console
 
 ```bash
 open http://127.0.0.1:8080
