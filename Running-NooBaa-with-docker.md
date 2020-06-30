@@ -1,10 +1,12 @@
 This script runs noobaa containers using docker.
 
 **!!! WORK IN PROGRESS !!!**
-**!!! WORK IN PROGRESS !!!**
+
 **!!! WORK IN PROGRESS !!!**
 
-## Get Images
+**!!! WORK IN PROGRESS !!!**
+
+## Prepare container images
 
 ```bash
 NOOBAA_CORE_IMAGE=noobaa/noobaa-core:5.4.0
@@ -14,7 +16,7 @@ docker pull $NOOBAA_CORE_IMAGE
 docker pull $NOOBAA_DB_IMAGE
 ```
 
-## Setup network
+## Prepare network
 
 ```bash
 docker network create --driver bridge noobaa-net
