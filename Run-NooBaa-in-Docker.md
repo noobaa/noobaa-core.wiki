@@ -143,3 +143,9 @@ open http://127.0.0.1:8080
 ## Run storage agent on local volume
 
 **TODO** (let us know if you're interested...)
+
+## Stop all containers
+
+```bash
+docker stop noobaa-endpoint noobaa-core noobaa-db
+```
