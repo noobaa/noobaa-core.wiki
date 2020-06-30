@@ -22,7 +22,7 @@ docker pull $NOOBAA_DB_IMAGE
 docker network create --driver bridge noobaa-net
 ```
 
-# Run noobaa-db
+## Run noobaa-db
 
 ```bash
 docker run --name noobaa-db \
@@ -35,7 +35,7 @@ docker run --name noobaa-db \
     $NOOBAA_DB_IMAGE
 ```
 
-# Run noobaa-core
+## Run noobaa-core
 
 ```bash
 docker run --name noobaa-core \
@@ -64,19 +64,17 @@ docker run --name noobaa-core \
     $NOOBAA_CORE_IMAGE
 ```
 
-# Create system
+## Create system
 
 ```bash
 curl http://127.0.0.1:8080/rpc -d '{ "api": "system_api", "method": "create_system", "params": { "name": "demo", "email": "demo@noobaa.com", "password": "DeMo1" }}' > noobaa-create-system-tokens.json
-
 # get the token
 NOOBAA_AUTH_TOKEN=$(jq -r .reply.token noobaa-create-system-tokens.json)
-
 # test the token
 curl http://127.0.0.1:8080/rpc -sd '{"api":"auth_api","method":"read_auth","auth_token":"'$NOOBAA_AUTH_TOKEN'"}' | jq
 ```
 
-# Run noobaa-endpoint
+## Run noobaa-endpoint
 
 ```bash
 docker run --name noobaa-endpoint \
@@ -108,7 +106,17 @@ docker run --name noobaa-endpoint \
     /noobaa_init_files/noobaa_init.sh init_endpoint
 ```
 
-# Open management console
+## Connect using S3
+
+```bash
+alias s3="AWS_ACCESS_KEY_ID=123 AWS_SECRET_ACCESS_KEY=abc aws --endpoint-url=http://127.0.0.1:6001 s3"
+s3 ls
+s3 ls first.bucket
+s3 cp --recursive images/ s3://first.bucket/images/
+s3 ls first.bucket
+```
+
+## Open management console
 
 ```bash
 open http://127.0.0.1:8080
