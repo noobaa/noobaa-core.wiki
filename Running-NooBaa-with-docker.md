@@ -1,10 +1,8 @@
-This script runs noobaa containers using docker.
+## WARNING: THIS IS AN EXPERIMENTAL FEATURE ! ! !
 
-**!!! WORK IN PROGRESS !!!**
+**Please open issues on bugs, questions or suggestions - thanks.**
 
-**!!! WORK IN PROGRESS !!!**
-
-**!!! WORK IN PROGRESS !!!**
+This script runs noobaa containers with docker.
 
 ## Prepare container images
 
