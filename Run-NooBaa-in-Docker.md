@@ -109,9 +109,9 @@ docker run --name noobaa-endpoint \
 ```bash
 alias s3="AWS_ACCESS_KEY_ID=123 AWS_SECRET_ACCESS_KEY=abc aws --endpoint-url=http://127.0.0.1:6001 s3"
 s3 ls
-s3 ls first.bucket
+s3 ls --recursive first.bucket
 s3 cp --recursive images/ s3://first.bucket/images/
-s3 ls first.bucket
+s3 ls --recursive first.bucket
 ```
 
 ## Open management console
@@ -119,3 +119,7 @@ s3 ls first.bucket
 ```bash
 open http://127.0.0.1:8080
 ```
+
+## Run storage agent on local volume
+
+**TODO** let us know if you're interested
