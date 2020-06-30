@@ -1,8 +1,8 @@
-## WARNING: THIS IS AN EXPERIMENTAL FEATURE ! ! !
+## WARNING: THIS IS EXPERIMENTAL ! ! !
 
-**Please open issues on bugs, questions or suggestions - thanks.**
+Please open issues on bugs, questions or suggestions - thanks.
 
-This script runs noobaa containers in docker.
+This is a walkthrough of how to run noobaa containers in docker.
 
 ## Prepare container images
 
@@ -27,8 +27,8 @@ docker run --name noobaa-db \
     --net noobaa-net \
     --detach \
     -e MONGODB_ADMIN_PASSWORD=admin \
-    -e MONGODB_USER=noobaa \
-    -e MONGODB_PASSWORD=noobaa \
+    -e MONGODB_USER= \
+    -e MONGODB_PASSWORD= \
     -e MONGODB_DATABASE=nbcore \
     $NOOBAA_DB_IMAGE
 ```
@@ -65,11 +65,11 @@ docker run --name noobaa-core \
 ## Create system
 
 ```bash
-curl http://127.0.0.1:8080/rpc -d '{ "api": "system_api", "method": "create_system", "params": { "name": "demo", "email": "demo@noobaa.com", "password": "DeMo1" }}' > noobaa-create-system-tokens.json
+curl http://127.0.0.1:8080/rpc -d '{ "api": "system_api", "method": "create_system", "params": { "name": "noobaa", "email": "admin@noobaa.com", "password": "123" }}' > noobaa-create-system-tokens.json
 # get the token
 NOOBAA_AUTH_TOKEN=$(jq -r .reply.token noobaa-create-system-tokens.json)
 # test the token
-curl http://127.0.0.1:8080/rpc -sd '{"api":"auth_api","method":"read_auth","auth_token":"'$NOOBAA_AUTH_TOKEN'"}' | jq
+curl http://127.0.0.1:8080/rpc -sd '{ "api": "auth_api", "method": "read_auth", "auth_token": "'$NOOBAA_AUTH_TOKEN'" }' | jq
 ```
 
 ## Run noobaa-endpoint
