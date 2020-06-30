@@ -9,7 +9,10 @@ This is a walkthrough of how to run noobaa containers in docker.
 ```bash
 NOOBAA_CORE_IMAGE=noobaa/noobaa-core:5.4.0
 NOOBAA_DB_IMAGE=centos/mongodb-36-centos7
+```
 
+Pulling might take a minute:
+```
 docker pull $NOOBAA_CORE_IMAGE
 docker pull $NOOBAA_DB_IMAGE
 ```
@@ -73,9 +76,15 @@ curl http://127.0.0.1:8080/rpc -d '{
     "email": "admin@noobaa.com",
     "password": "123"
   }}' > noobaa-create-system-tokens.json
-# get the token
+```
+
+Save the token
+```bash
 NOOBAA_AUTH_TOKEN=$(jq -r .reply.token noobaa-create-system-tokens.json)
-# test the token
+```
+
+Test the token works
+```bash
 curl http://127.0.0.1:8080/rpc -sd '{
   "api": "auth_api",
   "method": "read_auth",
