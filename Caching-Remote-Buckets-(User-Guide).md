@@ -2,7 +2,6 @@ This is a user guide for using the namespace cache feature to cache remote bucke
 
 For more information on caching use cases and design please refer to - TODO.
 
-
 ## Prerequisites
 
 1. noobaa installed to kubernetes - see https://github.com/noobaa/noobaa-core#deploy-to-kubernetes
