@@ -50,6 +50,56 @@ kubectl create -f nsfs-local-pvc.yaml
 
 This will create a local PV that represents the mounted file system on the node at /nsfs.
 
+nsfs-local-class.yaml:
+```yaml
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: nsfs-local
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: WaitForFirstConsumer
+```
+
+nsfs-local-pv.yaml:
+```yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nsfs-vol
+spec:
+  storageClassName: nsfs-local
+  volumeMode: Filesystem
+  persistentVolumeReclaimPolicy: Retain
+  local:
+    path: /nsfs/
+  capacity:
+    storage: 1Ti
+  accessModes:
+    - ReadWriteMany
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/os
+              operator: Exists
+```
+
+nsfs-local-pvc.yaml:
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nsfs-vol
+spec:
+  storageClassName: nsfs-local
+  resources:
+    requests:
+      storage: 1Ti
+  accessModes:
+    - ReadWriteMany
+```
+
+
 ## Step 3
 
 Create a (dummy) connection to self:
