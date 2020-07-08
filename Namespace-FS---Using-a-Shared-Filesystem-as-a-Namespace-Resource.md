@@ -9,11 +9,10 @@ The first step would be to create the filesystem mount on one or more of the clu
 ## Step 1
 
 Download this attached noobaa cli binary. It already uses by default the images i’ve built and pushed to dockerhub -
- noobaa/noobaa-core:5.5.0-nsfs 
- noobaa/noobaa-operator:5.5.0-nsfs
-
-## Step 2
-
+```
+noobaa/noobaa-core:5.5.0-nsfs 
+noobaa/noobaa-operator:5.5.0-nsfs
+```
 Use the cli to install to the noobaa namespace:
 
 ```
@@ -39,7 +38,7 @@ kubectl patch deployment noobaa-operator --patch '{
 kubectl patch noobaa noobaa --patch '{ "spec": { "image": "noobaa/noobaa-core:5.5.0-nsfs" } }'
 ```
 
-## Step 3
+## Step 2
 
 Assuming the filesystem to expose is mounted in /ibm/gpfs in the node.
 Download and create the following yamls -
@@ -51,7 +50,7 @@ kubectl create -f gpfs-local-pvc.yaml
 
 This will create a local PV that represents the mounted file system on the node at /ibm/gpfs.
 
-## Step 5
+## Step 3
 
 Create a (dummy) connection to self:
 
@@ -102,7 +101,7 @@ We might need to create the bucket folder manually on the mount point:
 mkdir /ibm/gpfs/nsfs
 ```
 
-## Step 6
+## Step 4
 
 Update the resource allocation to scale up the number of endpoints:
 
