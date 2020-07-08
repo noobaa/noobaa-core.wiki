@@ -58,7 +58,7 @@ Create account for the application - copy the access_key and secret_key from the
 ```
 noobaa api account_api create_account '{
   "name": "app1",
-  "email": "admin@app1.com",
+  "email": "app1@noobaa.svc",
   "has_login": false,
   "s3_access": true,
   "allow_bucket_creation": false,
