@@ -179,7 +179,7 @@ chmod -R 777 /nsfs
 Update the resource allocation to unlimited and scale up the number of endpoints:
 
 ```
-kubectl patch noobaa noobaa --patch '{
+kubectl patch noobaa noobaa --type merge --patch '{
   "spec": {
     "coreResources": {
       "requests": null,
