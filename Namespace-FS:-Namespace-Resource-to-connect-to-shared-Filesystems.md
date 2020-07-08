@@ -129,8 +129,8 @@ Create a (dummy) connection to self:
 (NOTE - make sure you have `jq` and that it successfully parsed the credentials from the secret)
 
 ```
-NOOBAA_ACCESS_KEY=$(kubectl get secret noobaa-admin -n noobaa -o json | jq -r '.data.AWS_ACCESS_KEY_ID|@base64d')
-NOOBAA_SECRET_KEY=$(kubectl get secret noobaa-admin -n noobaa -o json | jq -r '.data.AWS_SECRET_ACCESS_KEY|@base64d')
+NOOBAA_ACCESS_KEY=$(kubectl get secret noobaa-admin -n noobaa -o json | jq -r .data.AWS_ACCESS_KEY_ID | base64 --decode)
+NOOBAA_SECRET_KEY=$(kubectl get secret noobaa-admin -n noobaa -o json | jq -r .data.AWS_SECRET_ACCESS_KEY | base64 --decode)
 noobaa api account_api add_external_connection '{
   "name": "nsfs",
   "endpoint_type": "S3_COMPATIBLE",
