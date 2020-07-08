@@ -103,6 +103,26 @@ mkdir /ibm/gpfs/nsfs
 
 ## Step 4
 
+Update the noobaa endpoints deployment to mount the volume -
+
+```
+kubectl patch deployment noobaa-endpoint --patch '{
+  "spec": { "template": { "spec": {
+    "volumes": [{
+      "name": "nsfs",
+      "persistentVolumeClaim": {"claimName": "gpfs-vol"}
+    }],
+    "containers": [{
+      "name": "endpoint",
+      "env": [{ "name": "NAMESPACE_FS", "value": "/nsfs" }],
+      "volumeMounts": [{ "name": "nsfs", "mountPath": "/nsfs" }]
+    }]
+  }}}
+}'
+```
+
+## Step 5
+
 Update the resource allocation to scale up the number of endpoints:
 
 ```
