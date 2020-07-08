@@ -2,11 +2,11 @@ This is a user guide for using the namespace cache feature to cache remote bucke
 
 For more information on caching use cases and design please refer to - TODO.
 
-## Prerequisites
+## Step 0 - Prerequisites
 
-1. noobaa installed to kubernetes - see https://github.com/noobaa/noobaa-core#deploy-to-kubernetes
-2. noobaa cli - get from https://github.com/noobaa/noobaa-operator/releases
-3. account credentials to Hub
+1. NooBaa installed in Kubernetes - see https://github.com/noobaa/noobaa-core#deploy-to-kubernetes
+2. `noobaa` cli - get from https://github.com/noobaa/noobaa-operator/releases
+3. Account credentials to the Hub
 
 ## Step 1 - Connect to the Hub
 
@@ -51,12 +51,22 @@ noobaa api bucket_api create_bucket '{
 }'
 ```
 
-## Step 4 - Connect application
+## Step 4 - Connect an Application
 
-Create account for the application:
+Create account for the application - copy the access_key and secret_key from the response:
 
 ```
-noobaa api account_api create_account '{ TODO }'
+noobaa api account_api create_account '{
+  "name": "app1",
+  "email": "admin@app1.com",
+  "has_login": false,
+  "s3_access": true,
+  "allow_bucket_creation": false,
+  "allowed_buckets": {
+    "full_permission": false,
+    "permission_list": ["bucket1-cached"]
+  }
+}'
 ```
 
 Application S3 config:
@@ -67,6 +77,10 @@ AWS_SECRET_ACCESS_KEY=<from create_account response>
 S3_ENDPOINT=s3.noobaa.svc
 BUCKET_NAME=bucket1-cached
 ```
+
+## Step 5 - Monitoring the Cache
+
+**TODO** - utilization, hit rate, speed, etc.
 
 
 ## Troubleshooting
