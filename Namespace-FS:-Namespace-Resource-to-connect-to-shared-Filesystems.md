@@ -1,4 +1,5 @@
-This is an experimental feature.
+This is an experimental feature. 
+Follow https://github.com/noobaa/noobaa-core/pull/6077
 
 Namespace FS is a capability to create a Namespace Resource, which is the backing store type for namespace buckets, which uses a shared filesystem mounted on the node.
 
@@ -41,14 +42,15 @@ kubectl patch noobaa noobaa --patch '{ "spec": { "image": "noobaa/noobaa-core:5.
 ## Step 2
 
 Assuming the filesystem to expose is mounted in /nsfs in the node.
-Download and create the following yamls -
+
+We will create a local PV that represents the mounted file system on the node at /nsfs.
+
+Download and create the yamls attached below -
 ```
 kubectl create -f nsfs-local-class.yaml
 kubectl create -f nsfs-local-pv.yaml
 kubectl create -f nsfs-local-pvc.yaml
 ```
-
-This will create a local PV that represents the mounted file system on the node at /nsfs.
 
 nsfs-local-class.yaml:
 ```yaml
@@ -99,8 +101,28 @@ spec:
     - ReadWriteMany
 ```
 
-
 ## Step 3
+
+Update the noobaa endpoints deployment to mount the volume -
+
+```
+kubectl patch deployment noobaa-endpoint --patch '{
+  "spec": { "template": { "spec": {
+    "volumes": [{
+      "name": "nsfs",
+      "persistentVolumeClaim": {"claimName": "nsfs-vol"}
+    }],
+    "containers": [{
+      "name": "endpoint",
+      "env": [{ "name": "NAMESPACE_FS", "value": "/nsfs" }],
+      "volumeMounts": [{ "name": "nsfs", "mountPath": "/nsfs" }]
+    }]
+  }}}
+}'
+```
+
+
+## Step 4
 
 Create a (dummy) connection to self:
 
@@ -152,29 +174,9 @@ mkdir -p /nsfs/nsfs
 chmod -R 777 /nsfs
 ```
 
-## Step 4
+## Step 5 - optional, for performance
 
-Update the noobaa endpoints deployment to mount the volume -
-
-```
-kubectl patch deployment noobaa-endpoint --patch '{
-  "spec": { "template": { "spec": {
-    "volumes": [{
-      "name": "nsfs",
-      "persistentVolumeClaim": {"claimName": "nsfs-vol"}
-    }],
-    "containers": [{
-      "name": "endpoint",
-      "env": [{ "name": "NAMESPACE_FS", "value": "/nsfs" }],
-      "volumeMounts": [{ "name": "nsfs", "mountPath": "/nsfs" }]
-    }]
-  }}}
-}'
-```
-
-## Step 5
-
-Update the resource allocation to scale up the number of endpoints:
+Update the resource allocation to unlimited and scale up the number of endpoints:
 
 ```
 kubectl patch noobaa noobaa --patch '{
