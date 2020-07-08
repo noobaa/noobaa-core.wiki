@@ -157,7 +157,7 @@ noobaa api bucket_api create_bucket '{
   "name": "nsfs",
   "namespace":{
     "write_resource": "nsfs",
-    "read_resources": ["nsfs"],
+    "read_resources": ["nsfs"]
   }
 }'
 ```
