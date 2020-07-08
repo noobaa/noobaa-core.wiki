@@ -126,6 +126,8 @@ kubectl patch deployment noobaa-endpoint --patch '{
 
 Create a (dummy) connection to self:
 
+(NOTE - make sure you have `jq` and that it successfully parsed the credentials from the secret)
+
 ```
 NOOBAA_ACCESS_KEY=$(kubectl get secret noobaa-admin -n noobaa -o json | jq -r '.data.AWS_ACCESS_KEY_ID|@base64d')
 NOOBAA_SECRET_KEY=$(kubectl get secret noobaa-admin -n noobaa -o json | jq -r '.data.AWS_SECRET_ACCESS_KEY|@base64d')
