@@ -24,7 +24,7 @@ I also suggest to update the current namespace to noobaa so you don’t need to 
 kubectl config set-context --current --namespace noobaa
 ```
 
-If you are updating from a previous version you can update the images:
+If you are updating from a previous version you will need to update the images manually:
 
 ```
 kubectl patch deployment noobaa-operator --patch '{
