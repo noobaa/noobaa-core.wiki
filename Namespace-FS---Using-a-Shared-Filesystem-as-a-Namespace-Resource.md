@@ -40,15 +40,15 @@ kubectl patch noobaa noobaa --patch '{ "spec": { "image": "noobaa/noobaa-core:5.
 
 ## Step 2
 
-Assuming the filesystem to expose is mounted in /ibm/gpfs in the node.
+Assuming the filesystem to expose is mounted in /nsfs in the node.
 Download and create the following yamls -
 ```
-kubectl create -f gpfs-local-class.yaml
-kubectl create -f gpfs-local-pv.yaml
-kubectl create -f gpfs-local-pvc.yaml
+kubectl create -f nsfs-local-class.yaml
+kubectl create -f nsfs-local-pv.yaml
+kubectl create -f nsfs-local-pvc.yaml
 ```
 
-This will create a local PV that represents the mounted file system on the node at /ibm/gpfs.
+This will create a local PV that represents the mounted file system on the node at /nsfs.
 
 ## Step 3
 
@@ -98,7 +98,8 @@ BUCKET_NAME=nsfs
 
 We might need to create the bucket folder manually on the mount point:
 ```
-mkdir /ibm/gpfs/nsfs
+mkdir -p /nsfs/nsfs
+chmod -R 777 /nsfs
 ```
 
 ## Step 4
@@ -110,7 +111,7 @@ kubectl patch deployment noobaa-endpoint --patch '{
   "spec": { "template": { "spec": {
     "volumes": [{
       "name": "nsfs",
-      "persistentVolumeClaim": {"claimName": "gpfs-vol"}
+      "persistentVolumeClaim": {"claimName": "nsfs-vol"}
     }],
     "containers": [{
       "name": "endpoint",
