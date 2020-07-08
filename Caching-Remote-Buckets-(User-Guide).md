@@ -88,6 +88,7 @@ BUCKET_NAME=bucket1-cached
 ```
 noobaa api system_api read_system
 noobaa api bucket_api list_buckets
+noobaa api account_api list_accounts
 kubectl logs noobaa-core-0
 ```
 
