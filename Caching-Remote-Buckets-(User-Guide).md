@@ -33,16 +33,16 @@ For every remote bucket create a namespace resource and a bucket with cache poli
 
 ```
 noobaa api pool_api create_namespace_resource '{
-  "name": "bucket1",
+  "name": "hub-bucket1",
   "connection": "hub",
   "target_bucket": "bucket1"
 }'
 
 noobaa api bucket_api create_bucket '{
-  "name": "bucket1-local",
+  "name": "bucket1-cached",
   "namespace":{
-    "write_resource": "bucket1",
-    "read_resources": ["bucket1"],
+    "write_resource": "hub-bucket1",
+    "read_resources": ["hub-bucket1"],
     "caching": { "ttl_ms": 60000 }
   }
 }'
