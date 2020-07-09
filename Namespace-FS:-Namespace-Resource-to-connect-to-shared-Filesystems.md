@@ -36,7 +36,7 @@ kubectl patch deployment noobaa-operator --patch '{
     }]
   }}}
 }'
-kubectl patch noobaa noobaa --patch '{ "spec": { "image": "noobaa/noobaa-core:5.5.0-nsfs" } }'
+kubectl patch noobaa noobaa --type merge --patch '{ "spec": { "image": "noobaa/noobaa-core:5.5.0-nsfs" } }'
 ```
 
 ## Step 2
