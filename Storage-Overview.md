@@ -156,10 +156,3 @@ that is of course very expensive
 
 we use nodes that we cannot trust so our data must be encrypted and have several copies
 
-
-
-**competitors:**
-* [Ceph](http://en.wikipedia.org/wiki/Ceph_%28software%29) - allows using block storage over object storage
-* [Swift](https://wiki.openstack.org/wiki/Swift)
-
-[NetApp](http://en.wikipedia.org/wiki/NetApp) and [EMC](http://en.wikipedia.org/wiki/EMC_Corporation) are more locked cages oriented
