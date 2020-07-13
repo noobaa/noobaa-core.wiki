@@ -84,15 +84,22 @@ BUCKET_NAME=bucket1-cached
 
 ## Step 5 - Monitoring the Cache
 
-**TODO** - utilization, hit rate, speed, etc.
+- **TODO** Cache space utilization
+- **TODO** Cache hit/miss rates
+- **TODO** Performance
 
 
 ## Troubleshooting
 
+The following commands provide troubleshooting information:
+
 ```
+kubectl get pod
+kubectl logs noobaa-core-0
+kubectl get events --sort-by=lastTimestamp
+noobaa status
 noobaa api system_api read_system
 noobaa api bucket_api list_buckets
 noobaa api account_api list_accounts
-kubectl logs noobaa-core-0
 ```
 
