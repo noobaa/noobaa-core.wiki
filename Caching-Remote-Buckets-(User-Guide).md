@@ -30,6 +30,10 @@ noobaa api account_api add_external_connection '{
 }'
 ```
 
+## Step 2 - Configure local storage
+
+TODO
+
 ## Step 3 - Create a Cache Bucket
 
 For every remote bucket create a namespace resource and a bucket with cache policy:
