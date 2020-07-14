@@ -32,7 +32,16 @@ noobaa api account_api add_external_connection '{
 
 ## Step 2 - Configure local storage
 
-TODO
+You can use any of the supported backing store types as the local cache storage.
+See the docs - https://github.com/noobaa/noobaa-operator/blob/master/doc/backing-store-crd.md
+
+If you don't have any backing stores or prefer to create a new one:
+```
+noobaa backingstore create pv-pool noobaa-default-backing-store [--storage-class=classname] --num-volumes=1 --pv-size-gb=32
+```
+
+If the default backing store already exists but is used, and you create a new one for the cache, we then need to create the bucket tiering policy and tier manually - **TODO**...
+
 
 ## Step 3 - Create a Cache Bucket
 
