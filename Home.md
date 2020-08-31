@@ -8,7 +8,6 @@ Welcome to the noobaa-core wiki!
 *  [installing-proxy-environment](https://github.com/noobaa/noobaa-core/wiki/installing-proxy-environment)
 *  [performance-testing](https://github.com/noobaa/noobaa-core/wiki/performance-testing)
 *  [NooBaa Management Console: Command Line utils](https://github.com/noobaa/noobaa-core/wiki/NooBaa-Management-Console:-Command-Line-utils)
-*  [Installing rhpkg on fedora 29 in azure](https://github.com/noobaa/noobaa-core/wiki/Installing-rhpkg-on-fedora-29-in-azure---NOTICE:-NOT-FOR-PUBLIC!)
 
 # Knowledge & Overview
 *  [Environment, Modules and Tools Overview](https://github.com/noobaa/noobaa-core/wiki/Overview)
