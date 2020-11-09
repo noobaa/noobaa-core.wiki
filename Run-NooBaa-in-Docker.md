@@ -53,6 +53,7 @@ docker run --name noobaa-core \
     -e CONTAINER_PLATFORM=DOCKER \
     -e JWT_SECRET=123 \
     -e SERVER_SECRET=123 \
+    -e NOOBAA_ROOT_SECRET=MTIzCg== \
     -e "AGENT_PROFILE={ \"image\": \"$NOOBAA_CORE_IMAGE\" }" \
     -e DISABLE_DEV_RANDOM_SEED=true \
     -e ENDPOINT_FORKS_NUMBER=1 \
