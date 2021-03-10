@@ -42,18 +42,28 @@ Start the standalone nsfs program exposing a folder from the filesystem:
 noobaa-core nsfs .
 ```
 
-Then access the endpoint (no authentication is needed):
+Then use S3 http access to the standalone endpoint (no authentication is needed).
+
+#### List buckets (dirs under .)
 ```
 curl -s 'http://localhost:6001'
 ```
 
-#### Read object (file)
+#### Get object (read file)
 ```
 $ curl -s 'http://localhost:6001/src/core/index.js' | head -4
 /* Copyright (C) 2020 NooBaa */
 'use strict';
 
 const minimist = require('minimist');
+```
+
+#### Put object (write file)
+
+```
+$ echo "world" | curl -X PUT -d @- 'http://localhost:6001/src/hello'
+$ cat src/hello
+world
 ```
 
 #### List objects from the "src" dir with a prefix "core/"
