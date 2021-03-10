@@ -66,6 +66,11 @@ $ cat src/hello
 world
 ```
 
+#### Delete object (unlink file)
+```
+$ curl -X DELETE 'http://localhost:6001/src/hello'
+```
+
 #### List objects from the "src" dir with a prefix "core/"
 ```
 $ curl -s 'http://localhost:6001/src?delimiter=/&prefix=core/' | xmllint --format -
