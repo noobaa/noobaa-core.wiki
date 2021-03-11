@@ -51,11 +51,8 @@ curl -s 'http://localhost:6001'
 
 #### Get object (read file)
 ```
-$ curl -s 'http://localhost:6001/src/core/index.js' | head -4
+$ curl -s 'http://localhost:6001/src/core/index.js' | head -1
 /* Copyright (C) 2020 NooBaa */
-'use strict';
-
-const minimist = require('minimist');
 ```
 
 #### Put object (write file)
