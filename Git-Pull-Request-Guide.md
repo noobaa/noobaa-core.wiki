@@ -99,6 +99,18 @@ git commit --signoff
 
 Make sure your final commit message is looking good and descriptive. If you need to amend it use `git commit --amend --signoff` when your git status is clean.
 
+#### Push commits to origin after rebase or squash
+
+After rebase or squash we cannot simply push to the origin branch as usual because github will refuse to update the remote branch which seems to have a different history than the local branch. For that we need to use the force:
+```
+git push -f
+```
+
+Sometimes this can be dangerous to run push -f because it will override the current remote branch implicitly without making sure to which branch you really meant, so there is a similar syntax that allows to force the push by specifying the target branch:
+```
+git push origin +my-branch
+```
+
 #### Open a PR
 
 When you are ready to open a pull-request and review the change, use the gh CLI or web to create a PR:
