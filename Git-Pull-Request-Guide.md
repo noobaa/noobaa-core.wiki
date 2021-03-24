@@ -1,4 +1,4 @@
-# Pull Request Guide (PR)
+# Git Pull Request Guide
 
 This pull request guide will go over the tasks needed to maintain your PR ready to merge.
 
