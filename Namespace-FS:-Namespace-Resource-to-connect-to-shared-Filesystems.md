@@ -124,29 +124,14 @@ kubectl patch deployment noobaa-endpoint --patch '{
 
 ## Step 4
 
-Create a (dummy) connection to self:
-
-(NOTE - make sure you have `jq` and that it successfully parsed the credentials from the secret)
-
-```
-NOOBAA_ACCESS_KEY=$(kubectl get secret noobaa-admin -n noobaa -o json | jq -r .data.AWS_ACCESS_KEY_ID | base64 --decode)
-NOOBAA_SECRET_KEY=$(kubectl get secret noobaa-admin -n noobaa -o json | jq -r .data.AWS_SECRET_ACCESS_KEY | base64 --decode)
-noobaa api account_api add_external_connection '{
-  "name": "nsfs",
-  "endpoint_type": "S3_COMPATIBLE",
-  "endpoint": "s3.noobaa.svc",
-  "identity": "'${NOOBAA_ACCESS_KEY}'",
-  "secret": "'${NOOBAA_SECRET_KEY}'"
-}'
-```
-
-Create a (dummy) namespace resource:
+Create a fs namespace resource:
 
 ```
 noobaa api pool_api create_namespace_resource '{
   "name": "nsfs",
-  "connection": "nsfs",
-  "target_bucket": "first.bucket"
+  "nsfs_config": {
+    "fs_path": "/nsfs"
+  }
 }'
 ```
 
