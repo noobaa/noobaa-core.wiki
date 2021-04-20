@@ -3,7 +3,7 @@ This is a WIP feature.
 ## Step 1
 Download the operator binary:
 ```
-curl URL > noobaa
+curl https://noobaa-operator-cli.s3.amazonaws.com/noobaa-operator-master-20210419 > noobaa
 ```
 Use the CLI to install to the noobaa namespace:
 ```
