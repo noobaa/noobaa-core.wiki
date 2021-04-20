@@ -231,16 +231,24 @@ INFO[0001] ✅ RPC: account.create_account() Response OK: took 205.7ms
 access_keys:
 - access_key: *NOOBAA_ACCOUNT_ACCESS_KEY*
   secret_key: *NOOBAA_ACCOUNT_SECRET_KEY*
-token: *TOKEN*
 ```
 
 Application S3 config:
 ```
-AWS_ACCESS_KEY_ID=$NOOBAA_ACCOUNT_ACCESS_KEY
-AWS_SECRET_ACCESS_KEY=$NOOBAA_ACCOUNT_SECRET_KEY
+AWS_ACCESS_KEY_ID=*NOOBAA_ACCOUNT_ACCESS_KEY*
+AWS_SECRET_ACCESS_KEY=*NOOBAA_ACCOUNT_SECRET_KEY*
 S3_ENDPOINT=s3.noobaa.svc (or nodePort address from noobaa status)
 BUCKET_NAME=nsfs
 ```
 
+You can also perform a list accounts command in order to see the configured NSFS accounts (besides all other accounts of the system)
+```
+noobaa api account_api list_accounts
+```
 
-
+If you are interested in a particular account you can read it directly
+```
+noobaa api account_api read_account '{
+  "email": "jenia@noobaa.io"
+}'
+```
