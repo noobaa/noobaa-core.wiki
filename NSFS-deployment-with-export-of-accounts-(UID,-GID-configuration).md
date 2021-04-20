@@ -250,8 +250,9 @@ noobaa api account_api read_account '{
 Configure the S3 client application and access the FS via S3 from the endpoint
 
 Application S3 config:
-
+```
 AWS_ACCESS_KEY_ID=*NOOBAA_ACCOUNT_ACCESS_KEY*
 AWS_SECRET_ACCESS_KEY=*NOOBAA_ACCOUNT_SECRET_KEY*
 S3_ENDPOINT=s3.noobaa.svc (or nodePort address from noobaa status)
 BUCKET_NAME=nsfs
+```
