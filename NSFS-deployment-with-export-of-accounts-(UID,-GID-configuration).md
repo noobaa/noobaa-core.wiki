@@ -138,6 +138,7 @@ noobaa api bucket_api create_bucket '{
   }
 }'
 ```
+
 These are the available parameters for this call:
 ```
 {
@@ -164,8 +165,9 @@ These are the available parameters for this call:
   bucket_claim: { $ref: '#/definitions/bucket_claim' },
 }
 ```
+
 This is the structure of the namespace configuration properties:
-````
+```
 namespace_bucket_config: {
   type: 'object',
   required: ['write_resource', 'read_resources'],
@@ -188,6 +190,7 @@ namespace_bucket_config: {
   }
 }
 ``` 
+
 This is the structure of the namespace resource configuration properties:
 ```
 namespace_resource_config: {
@@ -229,18 +232,6 @@ access_keys:
 - access_key: *NOOBAA_ACCOUNT_ACCESS_KEY*
   secret_key: *NOOBAA_ACCOUNT_SECRET_KEY*
 token: *TOKEN*
-```
-
-Create namespace bucket:
-
-```
-noobaa api bucket_api create_bucket '{
-  "name": "nsfs",
-  "namespace":{
-    "write_resource": { "resource": "nsr" },
-    "read_resources": [ { "resource": "nsr" }]
-  }
-}'
 ```
 
 Application S3 config:
