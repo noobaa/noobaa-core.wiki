@@ -133,8 +133,8 @@ Create namespace bucket:
 noobaa api bucket_api create_bucket '{
   "name": "nsfs",
   "namespace":{
-    "write_resource": { "resource": "fs1", path: "jenia/" },
-    "read_resources": [ { "resource": "fs1", path: "jenia/" }]
+    "write_resource": { "resource": "fs1", "path": "jenia/" },
+    "read_resources": [ { "resource": "fs1", "path": "jenia/" }]
   }
 }'
 ```
