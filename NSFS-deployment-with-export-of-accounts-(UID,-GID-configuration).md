@@ -194,5 +194,5 @@ Application S3 config:
 AWS_ACCESS_KEY_ID=*NOOBAA_ACCOUNT_ACCESS_KEY*
 AWS_SECRET_ACCESS_KEY=*NOOBAA_ACCOUNT_SECRET_KEY*
 S3_ENDPOINT=s3.noobaa.svc (or nodePort address from noobaa status)
-BUCKET_NAME=nsfs
+BUCKET_NAME=fs1-jenia-bucket
 ```
