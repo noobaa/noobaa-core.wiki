@@ -1,6 +1,7 @@
 This is a WIP feature.
 
-## Step 1
+## Step 1 - Deploy Latest NooBaa
+
 Download the operator binary:
 ```
 curl https://noobaa-operator-cli.s3.amazonaws.com/noobaa-operator-master-20210419 > noobaa
@@ -14,16 +15,16 @@ I also suggest updating the current namespace to noobaa so you don’t need to a
 kubectl config set-context --current --namespace noobaa
 ```
 
-## Step 2
+## Step 2 - Setup Filesystem PVC
 
-Create a PVC (that will be fulfilled by your undelying CSI driver) for the endpoint pod to mount and use it's FS path.
+For NSFS to work it requires a PVC for the filesystem, with a ReadWriteMany accessMode to allow any node in the cluster to use it.
 
-Here is an example:
+In this example we are showing how to create a simple Local PV (similar to hostpath) for testing purposes:
+
 Assuming the filesystem to expose is mounted in /nsfs in the node.
-
 We will create a local PV that represents the mounted file system on the node at /nsfs.
-
 Download and create the yamls attached below -
+
 ```
 kubectl create -f nsfs-local-class.yaml
 kubectl create -f nsfs-local-pv.yaml
@@ -79,7 +80,9 @@ spec:
     - ReadWriteMany
 ```
 
-## Step 3
+## Step 3 - Patch endpoints to mount the PVC instead of the Operator (TEMPORARY STEP)
+
+This step should be automated by the operator eventually.
 
 Update the noobaa endpoints deployment to mount the volume -
 
@@ -98,7 +101,7 @@ kubectl patch deployment noobaa-endpoint --patch '{
 }'
 ```
 
-## Step 4
+## Step 4 - Create Namespace Resource instead of the Operator (TEMPORARY STEP)
 
 Create a namespace resource:
 
@@ -107,31 +110,31 @@ noobaa api pool_api create_namespace_resource '{
   "name": "fs1", 
   "nsfs_config": {
       "fs_backend": "GPFS",   
-      "fs_root_path": "/nsfs/nsfs"           
+      "fs_root_path": "/nsfs/fs1"           
   }
 }'
 ```
 Supported backends: CEPH_FS, GPFS, NFSv4
 The backend configuration allows optimization of flows for the underlying FS
 
-## Step 5 
+## Step 5 - Setup the filesystem ACL/permissions
 
 Set up the ACLs/permissions of the mounted FS path to the needed UIDs, GIDs that would be used to access it
 
 Here is an example:
 Locally on node giving a full access in order to support any UID, GID
 ```
-mkdir -p /nsfs/nsfs
+mkdir -p /nsfs/fs1
 chmod -R 777 /nsfs
 ```
 
-## Step 6
+## Step 6 - Create Bucket
 
-Create namespace bucket:
+Create namespace bucket - These are the only required parameters for it to work:
 
 ```
 noobaa api bucket_api create_bucket '{
-  "name": "nsfs",
+  "name": "fs1-jenia-bucket",
   "namespace":{
     "write_resource": { "resource": "fs1", "path": "jenia/" },
     "read_resources": [ { "resource": "fs1", "path": "jenia/" }]
@@ -139,88 +142,25 @@ noobaa api bucket_api create_bucket '{
 }'
 ```
 
-These are the available parameters for this call:
-```
-{
-  // Bucket name as a string 
-  name: { $ref: 'common_api#/definitions/bucket_name' },
-  // Tiering policy name as a string if we'd like to attach instead of creating a new one
-  // Not relevant to NSFS
-  tiering: { $ref: 'common_api#/definitions/tiering_name' },
-  // Chunk deduplication and coding configurations
-  // Not relevant to NSFS
-  chunk_split_config: { $ref: 'common_api#/definitions/chunk_split_config' },
-  chunk_coder_config: { $ref: 'common_api#/definitions/chunk_coder_config' },
-  // Bucket tagging as a string
-  tag: { type: 'string' },
-  // Object lock configrations for the bucket
-  object_lock_configuration: { $ref: '#/definitions/object_lock_configuration' },
-  // Namespace configurations (here we configure the NSFS resources and their paths)
-  namespace: { $ref: '#/definitions/namespace_bucket_config' },
-  // Bucket lock enabled boolean
-  lock_enabled: {
-    type: 'boolean'
-  },
-  // Bucket claim info for OBC flow
-  bucket_claim: { $ref: '#/definitions/bucket_claim' },
-}
-```
+## Step 7 - Setup S3 Account for NSFS
 
-This is the structure of the namespace configuration properties:
-```
-namespace_bucket_config: {
-  type: 'object',
-  required: ['write_resource', 'read_resources'],
-  properties: {
-    // Write resources for the namespace
-    write_resource: {
-      $ref: '#/definitions/namespace_resource_config'
-    },
-    // Read resources for the namespace
-    read_resources: {
-      type: 'array',
-      items: {
-        $ref: '#/definitions/namespace_resource_config'
-      },
-    },
-    // Caching configuration for namespace_cache 
-    caching: {
-      $ref: 'common_api#/definitions/bucket_cache_config'
-    }
-  }
-}
-``` 
+Create an account with NSFS configuration:
+- Map the account to a UID/GID
+- Set up the directory for new buckets created from S3 for this account (TBD)
+- Note that allowed_buckets should be set to full_permission because the filesystem permissions of the UID will be used to resolve the allowed buckets for this account.
 
-This is the structure of the namespace resource configuration properties:
-```
-namespace_resource_config: {
-  type: 'object',
-  required: ['resource'],
-  properties: {
-    // Namespace resource name as string to be used
-    resource: { type: 'string' },
-    // Path as a string within the namespace resource to be used (exported path/bucket in NSFS case)
-    path: { type: 'string' }
-  }
-}
-```
-
-## Step 7
-
-Create an fs account:
 
 ```
 noobaa api account_api create_account '{
   "email": "jenia@noobaa.io",
   "name" : "jenia",
   "has_login": false,
-    "s3_access": true,
-    "allowed_buckets": {
-        "full_permission": true
-    },
+  "s3_access": true,
+  "allowed_buckets": { "full_permission": true },
   "nsfs_account_config": {
-   "uid": *INSERT_UID*,
-   "gid": *INSERT_GID*
+    "uid": *INSERT_UID*,
+    "gid": *INSERT_GID*,
+    "new_buckets_path": "TBD",
   }
 }'
 ```
@@ -245,7 +185,7 @@ noobaa api account_api read_account '{
 }'
 ```
 
-## Step 8
+## Step 8 - Connect S3 Client
 
 Configure the S3 client application and access the FS via S3 from the endpoint
 
