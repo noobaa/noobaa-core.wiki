@@ -1,8 +1,13 @@
-This is a WIP feature.
+Namespace FS is a capability to create a Namespace Resource, which is the backing store type for namespace buckets, which uses a shared filesystem mounted on the node.
 
-## Step 1 - Deploy Latest NooBaa to Kubernetes
+This is a guide to set up this resource for the purpose of exploring this capability and test it.
 
-Note: This feature is currently (on 2021-Apr-22) being under development, so it is recommended to use latest master releases, same or newer than the build tagged with `master-20210419`.
+The first step would be to create the filesystem mount on one or more of the cluster nodes, and then configure it on the Kubernetes control plane by creating a StorageClass, PV, PVC, and finally mount it in the noobaa endpoint pods.
+
+
+## Step 1 - Use latest NooBaa on Kubernetes
+
+Note: This feature is currently (on 2021-Apr-22) under development, so it is recommended to use latest weekly master releases, starting from the build tagged with `master-20210419`.
 
 You will need to have your cluster ready with kubectl configured to use it.
 
@@ -25,72 +30,14 @@ We suggest setting the current namespace to noobaa so you don’t need to add `-
 kubectl config set-context --current --namespace noobaa
 ```
 
-## Step 2 - Setup Filesystem PVC
+## Step 1 - Setup Filesystem PVC
 
 For NSFS to work it requires a PVC for the filesystem, with a ReadWriteMany accessMode so that we can scale the endpoints to any node in the cluster and still be able to share it.
 
-It is expected that this PVC will be allocated from a provisioner, such as [rook-ceph.cephfs.csi.ceph.com](https://rook.io/docs/rook/v1.6/ceph-filesystem.html)
+It is expected that this PVC will be allocated from a provisioner, such as the CSI provisioner of [rook-ceph.cephfs.csi.ceph.com](https://rook.io/docs/rook/v1.6/ceph-filesystem.html).
 
-In this example we are showing how to create a simple Local PV (similar to hostpath) for dev/test purposes:
-
-Assuming the filesystem to expose is mounted in /nsfs in the node.
-We will create a local PV that represents the mounted file system on the node at /nsfs.
-Download and create the yamls attached below -
-
-```
-kubectl create -f nsfs-local-class.yaml
-kubectl create -f nsfs-local-pv.yaml
-kubectl create -f nsfs-local-pvc.yaml
-```
-
-nsfs-local-class.yaml:
-```yaml
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: nsfs-local
-provisioner: kubernetes.io/no-provisioner
-volumeBindingMode: WaitForFirstConsumer
-```
-
-nsfs-local-pv.yaml:
-```yaml
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: nsfs-vol
-spec:
-  storageClassName: nsfs-local
-  volumeMode: Filesystem
-  persistentVolumeReclaimPolicy: Retain
-  local:
-    path: /nsfs/
-  capacity:
-    storage: 1Ti
-  accessModes:
-    - ReadWriteMany
-  nodeAffinity:
-    required:
-      nodeSelectorTerms:
-        - matchExpressions:
-            - key: kubernetes.io/os
-              operator: Exists
-```
-
-nsfs-local-pvc.yaml:
-```yaml
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: nsfs-vol
-spec:
-  storageClassName: nsfs-local
-  resources:
-    requests:
-      storage: 1Ti
-  accessModes:
-    - ReadWriteMany
-```
+If you don't have a CSI provisioner you can manually set up a local volume using this guide:
+https://github.com/noobaa/noobaa-core/wiki/NSFS-using-a-Local-PV-on-k8s
 
 ## Step 3 - Mount PVC in Endpoints (TODO: handle in operator)
 
