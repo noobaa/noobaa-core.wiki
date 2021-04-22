@@ -18,7 +18,19 @@ If you don't have a CSI provisioner you can just set up a local volume manually 
 https://github.com/noobaa/noobaa-core/wiki/NSFS-using-a-Local-PV-on-k8s
 
 
-## Step 3 - Mount PVC in Endpoints (TODO: handle in the operator)
+## Step 3 - Access Permissions
+
+S3 access will be determined by the mapping of each S3 account to UID/GID (see Step 6 - Create Account) and the access of that UID/GID to the dirs and files in the filesystem.
+The filesystem admin should set up the ACLs/unix-permissions for the mounted FS path to the needed UIDs/GIDs that would be used to access it.
+
+For dev/test the simplest way to set this up is to give full access to all:
+```
+mkdir -p /nsfs/fs1
+chmod -R 777 /nsfs/fs1
+```
+
+
+## Step 4 - Mount PVC in Endpoints (TODO: handle in the operator)
 
 The endpoint pods should mount the PVC in order to access the filesystem.
 
@@ -40,13 +52,13 @@ kubectl patch deployment noobaa-endpoint --patch '{
 ```
 
 
-## Step 4 - Create NSFS Resource (TODO: handle in operator)
+## Step 5 - Create NSFS Resource (TODO: handle in operator)
 
 A namespace resource is a configuration entity that represents the mounted filesystem in the noobaa system.
 
 You need to provide it with some information:
 - name - choose how to name it, perhaps follow the same name as the PVC or the Filesystem. You will use this name later when creating buckets that use this filesystem.
-- fs_root_path - The mount point of the filesystem in the endpoints (see step 3).
+- fs_root_path - The mount point of the filesystem in the endpoints (see Step 4 - Mount PVC).
 - fs_backend (optional) - When empty will assume basic POSIX filesystem only. Supported backend types: `NFSv4`, `CEPH_FS`, `GPFS`. Setting the more specific backend will allow optimization based on the capabilities of the underlying filesystem.
 
 Here is an example of calling this API:
@@ -58,18 +70,6 @@ noobaa api pool_api create_namespace_resource '{
       "fs_backend": "GPFS"
   }
 }'
-```
-
-
-## Step 5 - Access Permissions
-
-S3 access will be determined by the mapping of each S3 account to UID/GID (see next step) and the access of that UID/GID to the dirs and files in the filesystem.
-The filesystem admin should set up the ACLs/unix-permissions for the mounted FS path to the needed UIDs/GIDs that would be used to access it.
-
-For dev/test the simplest way to set this up is to give full access to all:
-```
-mkdir -p /nsfs/fs1
-chmod -R 777 /nsfs/fs1
 ```
 
 
@@ -119,7 +119,7 @@ noobaa api account_api read_account '{"email":"jenia@noobaa.io"}'
 
 NSFS Buckets are like creating an "export" for a filesystem directory in the S3 service.
 
-The following API call will create a bucket with the specified name, and redirect it to a specified path from the NSFS resource that was created in Step 4.
+The following API call will create a bucket with the specified name, and redirect it to a specified path from the NSFS resource that was created in Step 5 - Create NSFS Resource.
 
 ```
 noobaa api bucket_api create_bucket '{
