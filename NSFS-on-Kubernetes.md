@@ -1,6 +1,6 @@
 NSFS (short for Namespace-Filesystem) is a capability to use a shared filesystem (mounted in the endpoints) for the storage of S3 buckets, while keeping a 1-1 mapping between Object and File.
 
-## Step 1 - Install latest noobaa in Kubernetes
+## Step 1 - Deploy in Kubernetes
 
 This feature is currently (2021-Apr-22) under development, and it is recommended to use latest weekly master releases, starting from the build tagged with `master-20210419`.
 
