@@ -61,9 +61,21 @@ noobaa api pool_api create_namespace_resource '{
 ```
 
 
-## Step 5 - Create Account
+## Step 5 - Access Permissions
 
-Create an account with NSFS configuration:
+S3 access will be determined by the mapping of each S3 account to UID/GID (see next step) and the access of that UID/GID to the dirs and files in the filesystem.
+The filesystem admin should set up the ACLs/unix-permissions for the mounted FS path to the needed UIDs/GIDs that would be used to access it.
+
+For dev/test the simplest way to set this up is to give full access to all:
+```
+mkdir -p /nsfs/fs1
+chmod -R 777 /nsfs/fs1
+```
+
+
+## Step 6 - Create Account(s)
+
+Create accounts with NSFS configuration:
 - Map the account to a UID/GID
 - Set up the directory for new buckets created from S3 for this account (TBD)
 - Note that allowed_buckets should be set to full_permission because the filesystem permissions of the UID will be used to resolve the allowed buckets for this account.
@@ -84,7 +96,7 @@ noobaa api account_api create_account '{
 }'
 ```
 
-This should give out a response with the account S3 credentials to use
+Create account returns a response with S3 credentials:
 ```
 INFO[0001] ✅ RPC: account.create_account() Response OK: took 205.7ms 
 access_keys:
@@ -100,18 +112,6 @@ noobaa api account_api list_accounts
 If you are interested in a particular account you can read it's information directly by email:
 ```
 noobaa api account_api read_account '{"email":"jenia@noobaa.io"}'
-```
-
-
-## Step 6 - Access Permissions
-
-S3 access will be determined by the access of the S3 account UID/GID to the dirs and files in the filesystem.
-The filesystem admin should set up the ACLs/unix-permissions for the mounted FS path to the needed UIDs/GIDs that would be used to access it.
-
-For dev/test the simplest way to set this up is to give full access to all:
-```
-mkdir -p /nsfs/fs1
-chmod -R 777 /nsfs/fs1
 ```
 
 
