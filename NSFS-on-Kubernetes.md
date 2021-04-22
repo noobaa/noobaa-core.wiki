@@ -4,7 +4,8 @@ NSFS (short for Namespace-Filesystem) is a capability to use a shared filesystem
 
 This feature is currently (2021-Apr-22) under development, and it is recommended to use latest weekly master releases, starting from the build tagged with `master-20210419`.
 
-Refer to this guide - https://github.com/noobaa/noobaa-core/wiki/Weekly-Master-Builds
+Refer to this guide:
+https://github.com/noobaa/noobaa-core/wiki/Weekly-Master-Builds
 
 
 ## Step 2 - Create PVC
