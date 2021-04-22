@@ -98,9 +98,7 @@ noobaa api account_api list_accounts
 
 If you are interested in a particular account you can read it's information directly by email:
 ```
-noobaa api account_api read_account '{
-  "email": "jenia@noobaa.io"
-}'
+noobaa api account_api read_account '{"email":"jenia@noobaa.io"}'
 ```
 
 
