@@ -7,10 +7,10 @@ Download the operator CLI:
 ```
 curl 'https://noobaa-operator-cli.s3.amazonaws.com/noobaa-operator-master-20210419' > noobaa
 chmod +x noobaa
-sudo install noobaa # copies to /usr/local/bin/ or similar bin dir
+alias noobaa=./noobaa # or you can keep using ./noobaa
 ```
 
-Use the CLI to deploy to the noobaa namespace:
+You should have a kubernetes cluster, and kubectl configured to use it, and then use the CLI to deploy (to the noobaa namespace in this example):
 ```
 noobaa install -n noobaa \
   --noobaa-image='noobaa/noobaa-core:master-20210419' \
