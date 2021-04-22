@@ -52,7 +52,7 @@ kubectl patch deployment noobaa-endpoint --patch '{
 ```
 
 
-## Step 5 - Create NSFS Resource (TODO: handle in operator)
+## Step 5 - Create NSFS Resource (TODO: handle in the operator)
 
 A namespace resource is a configuration entity that represents the mounted filesystem in the noobaa system.
 
