@@ -11,7 +11,7 @@ Refer to this guide - https://github.com/noobaa/noobaa-core/wiki/Weekly-Master-B
 
 For NSFS to work it requires a PVC for the filesystem, with a ReadWriteMany accessMode so that we can scale the endpoints to any node in the cluster and still be able to share the volume.
 
-Ideally this PVC will be allocated by a provisioner, such as the CSI provisioner of [rook-ceph.cephfs.csi.ceph.com](https://rook.io/docs/rook/v1.6/ceph-filesystem.html).
+Ideally this PVC will be allocated by a provisioner, such as the CSI provisioner of rook-ceph.cephfs.csi.ceph.com ([link](https://rook.io/docs/rook/v1.6/ceph-filesystem.html)).
 
 If you don't have a CSI provisioner you can just set up a local volume manually using this guide:
 https://github.com/noobaa/noobaa-core/wiki/NSFS-using-a-Local-PV-on-k8s
