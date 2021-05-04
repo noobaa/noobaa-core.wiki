@@ -1,3 +1,7 @@
+This page is obsolete. Please refer to the new doc here - https://github.com/noobaa/noobaa-core/wiki/NSFS-on-Kubernetes
+
+---
+
 This is an experimental feature. 
 Follow https://github.com/noobaa/noobaa-core/pull/6077
 
