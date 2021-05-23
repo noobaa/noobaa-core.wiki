@@ -88,10 +88,11 @@ noobaa api account_api create_account '{
   "has_login": false,
   "s3_access": true,
   "allowed_buckets": { "full_permission": true },
+  "default_resource": "fs1", // needed for buckets creation using s3
   "nsfs_account_config": {
     "uid": *INSERT_UID*,
     "gid": *INSERT_GID*,
-    "new_buckets_path": "TBD",
+    "new_buckets_path": "/", // the path in which new buckets created via s3 will be placed
   }
 }'
 ```
@@ -115,7 +116,7 @@ noobaa api account_api read_account '{"email":"jenia@noobaa.io"}'
 ```
 
 
-## Step 7 - Create Bucket(s)
+## Step 7 - Create Bucket(s) - via noobaa API
 
 NSFS Buckets are like creating an "export" for a filesystem directory in the S3 service.
 
@@ -143,3 +144,15 @@ AWS_SECRET_ACCESS_KEY=*NOOBAA_ACCOUNT_SECRET_KEY*
 S3_ENDPOINT=s3.noobaa.svc (or nodePort address from noobaa status)
 BUCKET_NAME=fs1-jenia-bucket
 ```
+
+
+## Step 9 - Create Bucket(s) - via S3
+
+Use the S3 client configured in step 8 to create new buckets under the new_buckets_path in the default_resource configured by the requesting account
+
+for instance, use the s3 CLI tool:
+```
+# s3 mb s3://test
+```
+
+a new filesystem directory called test will be created by noobaa.
