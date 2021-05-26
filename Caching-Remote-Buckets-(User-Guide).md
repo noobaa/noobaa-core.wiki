@@ -57,8 +57,8 @@ noobaa api pool_api create_namespace_resource '{
 noobaa api bucket_api create_bucket '{
   "name": "bucket1-cached",
   "namespace":{
-    "write_resource": "hub-bucket1",
-    "read_resources": ["hub-bucket1"],
+    "write_resource": {"resource": "hub-bucket1"},
+    "read_resources": [{"resource": "hub-bucket1"}],
     "caching": { "ttl_ms": 60000 }
   }
 }'
