@@ -40,7 +40,7 @@ You need to provide it with some information:
 
 Here is an example of calling this API:
 ```
-noob namespacestore create nsfs fs1 --pvc-name='nsfs-vol' --fs-backend='GPFS'
+noobaa namespacestore create nsfs fs1 --pvc-name='nsfs-vol' --fs-backend='GPFS'
 ```
 ## Step 5 - Create Account(s)
 
