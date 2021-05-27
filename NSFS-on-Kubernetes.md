@@ -29,51 +29,20 @@ mkdir -p /nsfs/fs1
 chmod -R 777 /nsfs/fs1
 ```
 
-
-## Step 4 - Mount PVC in Endpoints (TODO: handle in the operator)
-
-The endpoint pods should mount the PVC in order to access the filesystem.
-
-This step should be automated by the operator, but for now we manually patch the endpoints deployment like this:
-
-```
-kubectl patch deployment noobaa-endpoint --patch '{
-  "spec": { "template": { "spec": {
-    "volumes": [{
-      "name": "nsfs",
-      "persistentVolumeClaim": {"claimName": "nsfs-vol"}
-    }],
-    "containers": [{
-      "name": "endpoint",
-      "volumeMounts": [{ "name": "nsfs", "mountPath": "/nsfs" }]
-    }]
-  }}}
-}'
-```
-
-
-## Step 5 - Create NSFS Resource (TODO: handle in the operator)
+## Step 4 - Create NSFS Resource
 
 A namespace resource is a configuration entity that represents the mounted filesystem in the noobaa system.
 
 You need to provide it with some information:
 - name - choose how to name it, perhaps follow the same name as the PVC or the Filesystem. You will use this name later when creating buckets that use this filesystem.
-- fs_root_path - The mount point of the filesystem in the endpoints (see Step 4 - Mount PVC).
+- pvc-name - the name of the pvc in which the filesystem resides.
 - fs_backend (optional) - When empty will assume basic POSIX filesystem only. Supported backend types: `NFSv4`, `CEPH_FS`, `GPFS`. Setting the more specific backend will allow optimization based on the capabilities of the underlying filesystem.
 
 Here is an example of calling this API:
 ```
-noobaa api pool_api create_namespace_resource '{
-  "name": "fs1",
-  "nsfs_config": {
-      "fs_root_path": "/nsfs/fs1",
-      "fs_backend": "GPFS"
-  }
-}'
+noob namespacestore create nsfs fs1 --pvc-name='nsfs-vol' --fs-backend='GPFS'
 ```
-
-
-## Step 6 - Create Account(s)
+## Step 5 - Create Account(s)
 
 Create accounts with NSFS configuration:
 - Map the account to a UID/GID
@@ -116,7 +85,7 @@ noobaa api account_api read_account '{"email":"jenia@noobaa.io"}'
 ```
 
 
-## Step 7 - Create Bucket(s) - via noobaa API
+## Step 6 - Create Bucket(s) - via noobaa API
 
 NSFS Buckets are like creating an "export" for a filesystem directory in the S3 service.
 
@@ -133,7 +102,7 @@ noobaa api bucket_api create_bucket '{
 ```
 
 
-## Step 8 - Connect S3 Client
+## Step 7 - Connect S3 Client
 
 Configure the S3 client application and access the FS via S3 from the endpoint
 
@@ -146,7 +115,7 @@ BUCKET_NAME=fs1-jenia-bucket
 ```
 
 
-## Step 9 - Create Bucket(s) - via S3
+## Step 8 - Create Bucket(s) - via S3
 
 Use the S3 client configured in step 8 to create new buckets under the new_buckets_path in the default_resource configured by the requesting account
 
