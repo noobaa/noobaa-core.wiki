@@ -109,6 +109,6 @@ kubectl get events --sort-by=lastTimestamp
 noobaa status
 noobaa api system_api read_system
 noobaa api bucket_api list_buckets
-noobaa api account_api list_accounts
+noobaa api account_api list_accounts '{}'
 ```
 
