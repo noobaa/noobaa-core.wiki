@@ -76,7 +76,7 @@ access_keys:
 
 You can also perform a list accounts command in order to see the configured NSFS accounts (besides all other accounts of the system)
 ```
-noobaa api account_api list_accounts
+noobaa api account_api list_accounts {}
 ```
 
 If you are interested in a particular account you can read it's information directly by email:
