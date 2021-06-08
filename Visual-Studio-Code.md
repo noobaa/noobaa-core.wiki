@@ -50,14 +50,8 @@ spec:
 ```
 The action will trigger recreating the noobaa-core-0 pod and weserver will start listening on port 9229 for debugging.
 
-### 2. Add port forwarding to the internal port.
 
-Run the command below in additional terminal session
-
-`$ kubectl port-forward noobaa-core-0 9229:9229`
-
-
-### 3. Create new running config in VSCode:
+### 2. Create new running config in VSCode:
 
 Add configuration "Cloud Code: Attach (Node.js)"
 
