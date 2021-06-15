@@ -28,3 +28,13 @@ We suggest setting the current namespace to noobaa so you don’t need to add `-
 kubectl config set-context --current --namespace noobaa
 ```
 
+To upgrade already installed:
+
+For Operator:
+```
+kubectl patch deployment noobaa-operator --patch '{"spec": {"template": {"spec": {"containers": [{"name": "noobaa-operator","image": "noobaa/noobaa-operator:master-20210419"}]}}}}'
+```
+For Core/Endpoints:
+```
+kubectl patch noobaa noobaa --patch '{"spec": {"image": "noobaa/noobaa-core:master-20210419"}}' --type="merge"
+``` 
