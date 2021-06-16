@@ -133,7 +133,7 @@ Create a fs namespace resource:
 ```
 noobaa api pool_api create_namespace_resource '{
   "name": "nsfs",
-  "nsfs_config": {
+  "nsfs_root_config": {
     "fs_path": "/nsfs"
   }
 }'
@@ -145,8 +145,8 @@ Create a namespace bucket:
 noobaa api bucket_api create_bucket '{
   "name": "nsfs",
   "namespace":{
-    "write_resource": "nsfs",
-    "read_resources": ["nsfs"]
+    "write_resource": {"resource": "nsfs"},
+    "read_resources": [{"resource": "nsfs"}]
   }
 }'
 ```
