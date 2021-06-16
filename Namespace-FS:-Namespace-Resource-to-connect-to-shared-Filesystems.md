@@ -133,8 +133,8 @@ Create a fs namespace resource:
 ```
 noobaa api pool_api create_namespace_resource '{
   "name": "nsfs",
-  "nsfs_root_config": {
-    "fs_path": "/nsfs"
+  "nsfs_config": {
+    "fs_root_path": "/nsfs"
   }
 }'
 ```
