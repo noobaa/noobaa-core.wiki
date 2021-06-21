@@ -25,9 +25,21 @@ The filesystem admin should set up the ACLs/unix-permissions for the mounted FS 
 
 For dev/test the simplest way to set this up is to give full access to all:
 ```
-mkdir -p /nsfs/fs1
-chmod -R 777 /nsfs/fs1
+mkdir -p /nsfs/bucket-path
+chmod -R 777 /nsfs/backet-path
 ```
+where 'backet-path' is path will be provided while bucket creating (step 6) 
+
+
+> #### MINIKUBE
+>
+> Connect to minikube node and create required folders
+>
+> ```   
+>    # minikube ssh
+>    # sudo mkdir -p /nsfs/bucket-path
+>    # sudo chmod -R 777 /nsfs/bucket-path
+> ```
 
 ## Step 4 - Create NSFS Resource
 
@@ -39,9 +51,17 @@ You need to provide it with some information:
 - fs_backend (optional) - When empty will assume basic POSIX filesystem only. Supported backend types: `NFSv4`, `CEPH_FS`, `GPFS`. Setting the more specific backend will allow optimization based on the capabilities of the underlying filesystem.
 
 Here is an example of calling this API:
+
+``` noobaa namespacestore create nsfs ``` **my-ns-store** ``` --pvc-name='nsfs-vol' --fs-backend='GPFS'```
+
+It will create a mounted file system /nsfs/my-ns-store on endpoint pod which points to /nsfs created in step 3.
+
+To verify it, connect to endpoint pod:
 ```
-noobaa namespacestore create nsfs fs1 --pvc-name='nsfs-vol' --fs-backend='GPFS'
+ls /nsfs/my-ns-store
+   bucket-path
 ```
+
 ## Step 5 - Create Account(s)
 
 Create accounts with NSFS configuration:
@@ -57,7 +77,7 @@ noobaa api account_api create_account '{
   "has_login": false,
   "s3_access": true,
   "allowed_buckets": { "full_permission": true },
-  "default_resource": "fs1", // needed for buckets creation using s3
+  "default_resource": "my-ns-store", // needed for buckets creation using s3
   "nsfs_account_config": {
     "uid": *INSERT_UID*,
     "gid": *INSERT_GID*,
@@ -93,10 +113,10 @@ The following API call will create a bucket with the specified name, and redirec
 
 ```
 noobaa api bucket_api create_bucket '{
-  "name": "fs1-jenia-bucket",
+  "name": "my-ns-bucket",
   "namespace":{
-    "write_resource": { "resource": "fs1", "path": "jenia/" },
-    "read_resources": [ { "resource": "fs1", "path": "jenia/" }]
+    "write_resource": { "resource": "my-ns-store", "path": "bucket-path/" },
+    "read_resources": [ { "resource": "my-ns-store", "path": "bucket-path/" }]
   }
 }'
 ```
@@ -113,9 +133,19 @@ AWS_SECRET_ACCESS_KEY=*NOOBAA_ACCOUNT_SECRET_KEY*
 S3_ENDPOINT=s3.noobaa.svc (or nodePort address from noobaa status)
 BUCKET_NAME=fs1-jenia-bucket
 ```
+> #### For aws cli client
+> ```
+> # aws configure
+> AWS Access Key ID []: *NOOBAA_ACCOUNT_ACCESS_KEY*
+> AWS Secret Access Key []: *NOOBAA_ACCOUNT_SECRET_KEY*
+> Default region name [None]:
+> Default output format [None]:
+> ```
 
 
-## Step 8 - Create Bucket(s) - via S3
+
+## Step 8 - Create Bucket(s)
+##### ***VIA S3***
 
 Use the S3 client configured in step 8 to create new buckets under the new_buckets_path in the default_resource configured by the requesting account
 
@@ -125,3 +155,7 @@ for instance, use the s3 CLI tool:
 ```
 
 a new filesystem directory called test will be created by noobaa.
+
+##### ***VIA AWS cli client***
+
+> aws s3api --endpoint-url ***\<S3 NodePorts\>*** --no-verify-ssl put-object --bucket **my-ns-bucket** --key ***\<destination file name\>*** --body ***\<source file\>***
