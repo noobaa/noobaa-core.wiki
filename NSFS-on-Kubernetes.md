@@ -36,9 +36,9 @@ where 'bucket-path' is path will be provided while bucket creating (step 6)
 > Connect to minikube node and create required folders
 >
 > ```   
->    # minikube ssh
->    # sudo mkdir -p /nsfs/bucket-path
->    # sudo chmod -R 777 /nsfs/bucket-path
+>    minikube ssh
+>    sudo mkdir -p /nsfs/bucket-path
+>    sudo chmod -R 777 /nsfs/bucket-path
 > ```
 
 ## Step 4 - Create NSFS Resource
@@ -52,7 +52,7 @@ You need to provide it with some information:
 
 Here is an example of calling this API:
 
-``` noobaa namespacestore create nsfs ``` **my-ns-store** ``` --pvc-name='nsfs-vol' --fs-backend='GPFS'```
+``` noobaa namespacestore create nsfs my-ns-store --pvc-name='nsfs-vol' --fs-backend='GPFS'```
 
 It will create a mounted file system /nsfs/my-ns-store on endpoint pod which points to /nsfs created in step 3.
 
@@ -135,7 +135,7 @@ BUCKET_NAME=fs1-jenia-bucket
 ```
 > #### For aws cli client
 > ```
-> # aws configure
+> $ aws configure
 > AWS Access Key ID []: *NOOBAA_ACCOUNT_ACCESS_KEY*
 > AWS Secret Access Key []: *NOOBAA_ACCOUNT_SECRET_KEY*
 > Default region name [None]:
@@ -156,6 +156,7 @@ for instance, use the s3 CLI tool:
 
 a new filesystem directory called test will be created by noobaa.
 
+## Step 8 - Put entity to Bucket(s)
 ##### ***VIA AWS cli client***
 
 > aws s3api --endpoint-url ***\<S3 NodePorts\>*** --no-verify-ssl put-object --bucket **my-ns-bucket** --key ***\<destination file name\>*** --body ***\<source file\>***
