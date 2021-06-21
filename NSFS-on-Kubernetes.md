@@ -26,9 +26,9 @@ The filesystem admin should set up the ACLs/unix-permissions for the mounted FS 
 For dev/test the simplest way to set this up is to give full access to all:
 ```
 mkdir -p /nsfs/bucket-path
-chmod -R 777 /nsfs/backet-path
+chmod -R 777 /nsfs/bucket-path
 ```
-where 'backet-path' is path will be provided while bucket creating (step 6) 
+where 'bucket-path' is path will be provided while bucket creating (step 6) 
 
 
 > #### MINIKUBE
