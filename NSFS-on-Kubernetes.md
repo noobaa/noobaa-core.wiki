@@ -28,7 +28,7 @@ For dev/test the simplest way to set this up is to give full access to all:
 mkdir -p /nsfs/bucket-path
 chmod -R 777 /nsfs/bucket-path
 ```
-where 'bucket-path' is path will be provided while bucket creating (step 6) 
+where 'bucket-path' is a path will be provided while bucket creating (step 6) for export flow 
 
 
 > #### MINIKUBE
