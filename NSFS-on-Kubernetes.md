@@ -156,7 +156,7 @@ for instance, use the s3 CLI tool:
 
 a new filesystem directory called test will be created by noobaa.
 
-## Step 8 - Put entity to Bucket(s)
+## Step 9 - Put entity to Bucket(s)
 ##### ***VIA AWS cli client***
 
 > aws s3api --endpoint-url ***\<S3 NodePorts\>*** --no-verify-ssl put-object --bucket **my-ns-bucket** --key ***\<destination file name\>*** --body ***\<source file\>***
