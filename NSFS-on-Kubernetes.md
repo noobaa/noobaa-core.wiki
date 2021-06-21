@@ -39,7 +39,6 @@ You need to provide it with some information:
 - fs_backend (optional) - When empty will assume basic POSIX filesystem only. Supported backend types: `NFSv4`, `CEPH_FS`, `GPFS`. Setting the more specific backend will allow optimization based on the capabilities of the underlying filesystem.
 
 Here is an example of calling this API:
-
 ``` 
 noobaa namespacestore create nsfs fs1 --pvc-name='nsfs-vol' --fs-backend='GPFS'
 ```
@@ -115,6 +114,7 @@ AWS_SECRET_ACCESS_KEY=*NOOBAA_ACCOUNT_SECRET_KEY*
 S3_ENDPOINT=s3.noobaa.svc (or nodePort address from noobaa status)
 BUCKET_NAME=fs1-jenia-bucket
 ```
+
 
 ## Step 8 - Create Bucket(s) - via S3
 
