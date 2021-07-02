@@ -10,7 +10,7 @@ Operator CLIs are also built weekly and have a corresponding timestamp and versi
 
 Download the operator CLI:
 ```
-curl 'https://noobaa-operator-cli.s3.amazonaws.com/noobaa-operator-master-20210419' > noobaa
+curl 'https://noobaa-operator-cli.s3.amazonaws.com/noobaa-linux-master-20210701' > noobaa
 chmod +x noobaa
 alias noobaa=./noobaa # or you can keep using ./noobaa
 ```
