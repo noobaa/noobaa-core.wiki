@@ -19,8 +19,8 @@ alias noobaa=./noobaa # or you can keep using ./noobaa
 You should have a kubernetes cluster, and kubectl configured to use it, and then use the CLI to deploy (to the noobaa namespace in this example):
 ```
 noobaa install -n noobaa \
-  --noobaa-image='noobaa/noobaa-core:master-20210419' \
-  --operator-image='noobaa/noobaa-operator:master-20210419'
+  --noobaa-image='noobaa/noobaa-core:master-20210701' \
+  --operator-image='noobaa/noobaa-operator:master-20210701'
 ```
 
 We suggest setting the current namespace to noobaa so you don’t need to add `-n noobaa` to all kubectl / noobaa commands:
@@ -32,9 +32,9 @@ To upgrade already installed:
 
 For Operator:
 ```
-kubectl patch deployment noobaa-operator --patch '{"spec": {"template": {"spec": {"containers": [{"name": "noobaa-operator","image": "noobaa/noobaa-operator:master-20210419"}]}}}}'
+kubectl patch deployment noobaa-operator --patch '{"spec": {"template": {"spec": {"containers": [{"name": "noobaa-operator","image": "noobaa/noobaa-operator:master-20210701"}]}}}}'
 ```
 For Core/Endpoints:
 ```
-kubectl patch noobaa noobaa --patch '{"spec": {"image": "noobaa/noobaa-core:master-20210419"}}' --type="merge"
+kubectl patch noobaa noobaa --patch '{"spec": {"image": "noobaa/noobaa-core:master-20210701"}}' --type="merge"
 ``` 
