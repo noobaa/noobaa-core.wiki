@@ -63,6 +63,7 @@ noobaa api account_api create_account '{
     "uid": *INSERT_UID*,
     "gid": *INSERT_GID*,
     "new_buckets_path": "/", // the path in which new buckets created via s3 will be placed
+    "nsfs_only": *INSERT_HERE* // nsfs_only is a boolean field that defines the access permissions of account to non nsfs buckets
   }
 }'
 ```
