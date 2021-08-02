@@ -1,3 +1,11 @@
+# WARNING: DEPRECATED PAGE !!!
+
+**This page was previously update on Feb 29, 2016.**
+
+
+---
+
+
 * verify that mongo is running
 * have .env present under noobaa-core (see content below)
 * run noobaa components (from noobaa-core):
