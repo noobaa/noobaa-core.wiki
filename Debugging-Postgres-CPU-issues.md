@@ -22,7 +22,7 @@
    ```
 * a nicer query to get information in a cleaner way:
    ```sql
-   SELECT substring(query, 1, 100) AS short_query,
+   SELECT substring(query, 1, 50) AS short_query,
               round(total_time::numeric, 2) AS total_time,
               calls,
               round(mean_time::numeric, 2) AS mean,
@@ -32,7 +32,32 @@
    ORDER BY total_time DESC
    LIMIT 20;
    ```
-
+ 
+   This should print something similar to this:
+   ```
+                       short_query                     | total_time | calls | mean | percentage_cpu
+   ----------------------------------------------------+------------+-------+------+----------------
+    SELECT data #- $1 as data FROM systems WHERE data- |    3302.72 |  4023 | 0.82 |          18.01
+    SELECT _id, SUM(value) AS value FROM map_aggregate |    2418.17 |  1578 | 1.53 |          13.18
+    SELECT (data->$1) AS _id,SUM((data->>$2)::NUMERIC) |    2228.66 |  7073 | 0.32 |          12.15
+    SELECT * FROM endpointgroupreports WHERE (data->>$ |    1903.97 |  2292 | 0.83 |          10.38
+    SELECT _id, SUM(value) AS value FROM map_aggregate |    1594.72 |  1578 | 1.01 |           8.69
+    SELECT data #- $1 as data FROM clusters WHERE data |    1481.01 |  4023 | 0.37 |           8.07
+    SELECT _id, SUM(value) AS value FROM map_aggregate |    1259.49 |  1578 | 0.80 |           6.87
+    SELECT data #- $1 as data FROM pools WHERE data->$ |     642.63 |  4023 | 0.16 |           3.50
+    SELECT data #- $1 as data FROM buckets WHERE data- |     460.30 |  4023 | 0.11 |           2.51
+    UPDATE systems SET data = jsonb_set(jsonb_set(data |     356.51 |   794 | 0.45 |           1.94
+    SELECT data #- $1 as data FROM agent_configs WHERE |     342.80 |  4023 | 0.09 |           1.87
+    SELECT data #- $1 as data FROM accounts WHERE data |     328.19 |  4023 | 0.08 |           1.79
+    SELECT data #- $1 as data FROM tiers WHERE data->$ |     275.45 |  4023 | 0.07 |           1.50
+    SELECT data #- $1 as data FROM tieringpolicies WHE |     253.92 |  4023 | 0.06 |           1.38
+    SELECT data #- $1 as data FROM roles WHERE data->$ |     156.36 |  4023 | 0.04 |           0.85
+    UPDATE nodes SET data = jsonb_set(jsonb_set(jsonb_ |     150.63 |   195 | 0.77 |           0.82
+    UPDATE pools SET data = jsonb_set(data,$1,$2::json |     150.52 |  2367 | 0.06 |           0.82
+    SELECT data #- $1 as data FROM master_keys WHERE d |     135.52 |  4023 | 0.03 |           0.74
+    SELECT data #- $1 as data FROM namespace_resources |     117.75 |  4023 | 0.03 |           0.64
+    SELECT * FROM funcs WHERE (data->>$1=$2 and data-> |     115.08 |  2292 | 0.05 |           0.63
+   ```
 
 ## Enabling query logging in core\endpoints logs 
 * add the env `PG_ENABLE_QUERY_LOG='true'` to `noobaa-core` statefulet or `noobaa-endpoint` deployment
