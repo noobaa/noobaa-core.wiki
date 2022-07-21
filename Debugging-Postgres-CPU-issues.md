@@ -59,6 +59,11 @@
     SELECT * FROM funcs WHERE (data->>$1=$2 and data-> |     115.08 |  2292 | 0.05 |           0.63
    ```
 
+* another nice query:
+   ```sql
+   SELECT total_time*'1ms'::interval AS total, mean_time*'1ms'::interval AS avg, calls, query from pg_stat_statements ORDER BY total_time DESC LIMIT 5;
+   ```
+
 ## Enabling query logging in core\endpoints logs 
 * add the env `PG_ENABLE_QUERY_LOG='true'` to `noobaa-core` statefulet or `noobaa-endpoint` deployment
 * after the pods restart, each DB query is logged in the pods logs, with the label `QUERY_LOG`. e.g.:
