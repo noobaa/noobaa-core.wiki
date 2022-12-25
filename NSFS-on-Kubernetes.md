@@ -28,6 +28,7 @@ For dev/test the simplest way to set this up is to give full access to all:
 mkdir -p /nsfs/bucket-path
 chmod -R 777 /nsfs/bucket-path
 ```
+**NOTE: on minikube run `minikube ssh` and then run the above with `sudo`**
 
 ## Step 4 - Create NSFS Resource
 
@@ -42,8 +43,25 @@ Here is an example of calling this API:
 ``` 
 noobaa namespacestore create nsfs fs1 --pvc-name='nsfs-vol' --fs-backend='GPFS'
 ```
+**NOTE: on minkube do not use the `fs-backend` flag, leave it empty.**
 
-## Step 5 - Create Account(s)
+## Step 5 - Create Bucket(s) - via noobaa API
+
+NSFS Buckets are like creating an "export" for a filesystem directory in the S3 service.
+
+The following API call will create a bucket with the specified name, and redirect it to a specified path from the NSFS resource that was created in Step 5 - Create NSFS Resource.
+
+```
+noobaa api bucket_api create_bucket '{
+  "name": "fs1-jenia-bucket",
+  "namespace":{
+    "write_resource": { "resource": "fs1", "path": "bucket-path/" },
+    "read_resources": [ { "resource": "fs1", "path": "bucket-path/" }]
+  }
+}'
+```
+
+## Step 6 - Create Account(s)
 
 Create accounts with NSFS configuration:
 - Map the account to a UID/GID
@@ -57,7 +75,6 @@ noobaa api account_api create_account '{
   "name" : "jenia",
   "has_login": false,
   "s3_access": true,
-  "allowed_buckets": { "full_permission": true },
   "default_resource": "fs1", // needed for buckets creation using s3
   "nsfs_account_config": {
     "uid": *INSERT_UID*,
@@ -65,6 +82,7 @@ noobaa api account_api create_account '{
     "new_buckets_path": "/", // the path in which new buckets created via s3 will be placed
     "nsfs_only": *INSERT_HERE* // nsfs_only is a boolean field that defines the access permissions of account to non nsfs buckets
   }
+  "bucket_claim_owner": "fs1-jenia-bucket" //This is due to the fact that `allowed_buckets` was removed. avoid using this on a real system. use bucket policy instead.
 }'
 ```
 
@@ -85,24 +103,6 @@ If you are interested in a particular account you can read it's information dire
 ```
 noobaa api account_api read_account '{"email":"jenia@noobaa.io"}'
 ```
-
-
-## Step 6 - Create Bucket(s) - via noobaa API
-
-NSFS Buckets are like creating an "export" for a filesystem directory in the S3 service.
-
-The following API call will create a bucket with the specified name, and redirect it to a specified path from the NSFS resource that was created in Step 5 - Create NSFS Resource.
-
-```
-noobaa api bucket_api create_bucket '{
-  "name": "fs1-jenia-bucket",
-  "namespace":{
-    "write_resource": { "resource": "fs1", "path": "bucket-path/" },
-    "read_resources": [ { "resource": "fs1", "path": "bucket-path/" }]
-  }
-}'
-```
-
 
 ## Step 7 - Connect S3 Client
 
