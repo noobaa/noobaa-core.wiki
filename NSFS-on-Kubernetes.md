@@ -2,7 +2,7 @@ NSFS (short for Namespace-Filesystem) is a capability to use a shared filesystem
 
 ## Step 1 - Deploy in Kubernetes
 
-This feature is currently (2021-Apr-22) under development, and it is recommended to use latest weekly master releases, starting from the build tagged with `master-20210419`.
+This feature is currently under development, and it is recommended to use latest weekly master releases, starting from the build tagged with `master-20210419`.
 
 Refer to this guide:
 https://github.com/noobaa/noobaa-core/wiki/Weekly-Master-Builds
@@ -49,7 +49,7 @@ noobaa namespacestore create nsfs fs1 --pvc-name='nsfs-vol' --fs-backend='GPFS'
 
 NSFS Buckets are like creating an "export" for a filesystem directory in the S3 service.
 
-The following API call will create a bucket with the specified name, and redirect it to a specified path from the NSFS resource that was created in Step 5 - Create NSFS Resource.
+The following API call will create a bucket with the specified name, and redirect it to a specified path from the NSFS resource that was created in Step 4 - Create NSFS Resource.
 
 ```
 noobaa api bucket_api create_bucket '{
@@ -119,7 +119,7 @@ BUCKET_NAME=fs1-jenia-bucket
 
 ## Step 8 - Create Bucket(s) - via S3
 
-Use the S3 client configured in step 8 to create new buckets under the new_buckets_path in the default_resource configured by the requesting account
+Use the S3 client configured in step 7 to create new buckets under the new_buckets_path in the default_resource configured by the requesting account
 
 for instance, use the s3 CLI tool:
 ```
