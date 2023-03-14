@@ -60,8 +60,26 @@ noobaa api bucket_api create_bucket '{
   }
 }'
 ```
+## Step 6 - Add bucket policy
+**NOTE: We should update the bucket policy using admin account. Use the admin credentials from `nb status`**
 
-## Step 6 - Create Account(s)
+```
+aws s3api put-bucket-policy --bucket fs1-bucket1 --policy file://policy.json
+policy.json:
+{
+"Version":"2012-10-17",
+"Statement":[
+        {
+        "Sid":"id-1",
+        "Effect":"Allow",
+        "Principal":"*",
+        "Action":["s3:*"],
+        "Resource":["arn:aws:s3:::*"]
+        }
+]
+}
+```
+## Step 7 - Create Account(s)
 
 Create accounts with NSFS configuration:
 - Map the account to a UID/GID
@@ -104,7 +122,7 @@ If you are interested in a particular account you can read it's information dire
 noobaa api account_api read_account '{"email":"jenia@noobaa.io"}'
 ```
 
-## Step 7 - Connect S3 Client
+## Step 8 - Connect S3 Client
 
 Configure the S3 client application and access the FS via S3 from the endpoint
 
@@ -117,7 +135,7 @@ BUCKET_NAME=fs1-jenia-bucket
 ```
 
 
-## Step 8 - Create Bucket(s) - via S3
+## Step 9 - Create Bucket(s) - via S3
 
 Use the S3 client configured in step 7 to create new buckets under the new_buckets_path in the default_resource configured by the requesting account
 
