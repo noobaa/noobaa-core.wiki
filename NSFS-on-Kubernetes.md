@@ -64,7 +64,7 @@ noobaa api bucket_api create_bucket '{
 **NOTE: We should update the bucket policy using admin account. Use the admin credentials from `nb status`**
 
 ```
-aws s3api put-bucket-policy --bucket fs1-bucket1 --policy file://policy.json
+aws s3api put-bucket-policy --bucket fs1-jenia-bucket --policy file://policy.json
 policy.json:
 {
 "Version":"2012-10-17",
