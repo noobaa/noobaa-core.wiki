@@ -20,7 +20,7 @@ https://github.com/noobaa/noobaa-core/wiki/NSFS-using-a-Local-PV-on-k8s
 
 ## Step 3 - Access Permissions
 
-S3 access will be determined by the mapping of each S3 account to UID/GID (see Step 6 - Create Account) and the access of that UID/GID to the dirs and files in the filesystem.
+S3 access will be determined by the mapping of each S3 account to UID/GID (see Step 7 - Create Account) and the access of that UID/GID to the dirs and files in the filesystem.
 The filesystem admin should set up the ACLs/unix-permissions for the mounted FS path to the needed UIDs/GIDs that would be used to access it.
 
 For dev/test the simplest way to set this up is to give full access to all:
@@ -99,7 +99,7 @@ noobaa api account_api create_account '{
     "gid": *INSERT_GID*,
     "new_buckets_path": "/", // the path in which new buckets created via s3 will be placed
     "nsfs_only": *INSERT_HERE* // nsfs_only is a boolean field that defines the access permissions of account to non nsfs buckets
-  }
+  },
   "bucket_claim_owner": "fs1-jenia-bucket" //This is due to the fact that `allowed_buckets` was removed. avoid using this on a real system. use bucket policy instead.
 }'
 ```
@@ -122,9 +122,10 @@ If you are interested in a particular account you can read it's information dire
 noobaa api account_api read_account '{"email":"jenia@noobaa.io"}'
 ```
 
-## Step 8 - Connect S3 Client
+## Step 8 - Connect and configure S3 Client
 
-Configure the S3 client application and access the FS via S3 from the endpoint
+Configure the S3 client application and access the FS via S3 from the endpoint.
+Use the S3 credentials, access_key and secret_key, resulted from step 7 of "Create Account(s)".
 
 Application S3 config:
 ```
@@ -133,15 +134,22 @@ AWS_SECRET_ACCESS_KEY=*NOOBAA_ACCOUNT_SECRET_KEY*
 S3_ENDPOINT=s3.noobaa.svc (or nodePort address from noobaa status)
 BUCKET_NAME=fs1-jenia-bucket
 ```
+As we can create different accounts, it will be helpful to have these keys and end-points
+configured as alias which can be used in step 9.
+For Example:
 
+alias s3-user-1='AWS_ACCESS_KEY_ID=NsFsisNamEFlSytm AWS_SECRET_ACCESS_KEY=HiN00baa0nK8SDfsyV+VLoGK6ZMyCEDvklQCqW0 aws --endpoint "NodePort address"  --no-verify-ssl s3'
 
 ## Step 9 - Create Bucket(s) - via S3
 
-Use the S3 client configured in step 7 to create new buckets under the new_buckets_path in the default_resource configured by the requesting account
+Use the S3 client configured in step 8 to create new buckets under the new_buckets_path in the default_resource configured by the requesting account.
 
-for instance, use the s3 CLI tool:
+s3 CLI tool is the part of alias created in step 8.
+
 ```
-# s3 mb s3://test
+# s3-user-1 mb s3://test-bucket
 ```
 
-a new filesystem directory called test will be created by noobaa.
+A new filesystem directory called "test-bucket" will be created by noobaa.
+Based on the input which we provided in this guide, "test-bucket" directory can be seen in
+/nsfs/fs1 of "endpoint" pod.
