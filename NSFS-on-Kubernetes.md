@@ -31,8 +31,8 @@ chmod -R 777 /nsfs/bucket-path
 **NOTE: on minikube run `minikube ssh` and then run the above with `sudo`**
 ```bash
 # on minikube
-minikube ssh "mkdir -p /nsfs/bucket-path"
-minikube ssh "chmod -R 777 /nsfs/bucket-path"
+minikube ssh "sudo mkdir -p /nsfs/bucket-path"
+minikube ssh "sudo chmod -R 777 /nsfs/bucket-path"
 ```
 
 ## Step 4 - Create NSFS Resource
