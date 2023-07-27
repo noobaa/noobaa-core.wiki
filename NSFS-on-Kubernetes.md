@@ -75,7 +75,7 @@ noobaa api bucket_api create_bucket '{
 ```
 aws --endpoint-url=<insert_addresss> --no-verify-ssl s3api put-bucket-policy --bucket fs1-jenia-bucket --policy file://policy.json
 ```
-policy.json is a JSON file in the current directory that specifies the object to delete:
+policy.json is a JSON file in the current directory:
 ```
 {
 "Version":"2012-10-17",
