@@ -8,5 +8,17 @@
 
 # Debugging Procedures
 * [Debugging Postgres CPU issues](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues)  
-   When the DB is maxing its CPU allocation, you can try using Postgres `pg_stat_statements` extension to check which queries take the most time to run. By also [enabling query logging](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues#enabling-query-logging-in-coreendpoints-logs), you can identify the exact code that produce this query
+   When the DB is maxing its CPU allocation, you can try using Postgres `pg_stat_statements` extension to check which queries take the most time to run. By also [enabling query logging](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues#enabling-query-logging-in-coreendpoints-logs), you can identify the exact code that produces this query
+
+* Setting debug level  
+   To get core and endpoints logs higher than `L0`, you can increase the debug level. It's important to reduce the level back to 0 after the logs were taken, to avoid performance issues due to logging. Also, notice that the debug level is not persistent and is set back to 0 after a pod restart.
+   In ODF 4.13 and up there is a CLI command:
+   ```
+   noobaa system set-debug-level 5
+   ``` 
+   On versions 4.12 and older it can be done using an API command
+   ```
+   noobaa api redirector publish_to_cluster '{ "target": "" , "method_api": "debug_api", "method_name": "set_debug_level",  "request_params": {"level": 0, "module": "core"} }'
+   ```
+
 
