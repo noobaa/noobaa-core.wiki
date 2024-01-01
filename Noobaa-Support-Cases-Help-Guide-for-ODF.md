@@ -6,5 +6,7 @@
    In some cases, this can be used as a last resort when there is no other way to restore the system. in that case, if there is a backup of noobaa it is possible to try and restore from backup (see backup and restore support case).
 * [Backup and Restore](https://access.redhat.com/solutions/6686081)
 
-
+# Debugging Procedures
+* [Debugging Postgres CPU issues](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues)  
+   When the DB is maxing its CPU allocation, you can try using Postgres `pg_stat_statements` extension to check which queries take the most time to run. By also [enabling query logging](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues#enabling-query-logging-in-coreendpoints-logs), you can identify the exact code that produce this query
 
