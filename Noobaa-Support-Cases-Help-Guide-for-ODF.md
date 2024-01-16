@@ -21,4 +21,10 @@
    noobaa api redirector publish_to_cluster '{ "target": "" , "method_api": "debug_api", "method_name": "set_debug_level",  "request_params": {"level": 5, "module": "core"} }'
    ```
 
+# Other
+### Check connection (since 5.14)
+If you wish to check the connection from backingstores or namesapcestores to the cloud provider and use the same credentials, you can use the commands (using the noobaa CLI):
+* For one backingstore: `noobaa diagnostics analyze backingstore <name>`.
+* For one namespacestore: `noobaa diagnostics analyze namespacestore <name>`.
+* For all backingstores and namespacestores: `noobaa diagnostics analyze resources`.
 
