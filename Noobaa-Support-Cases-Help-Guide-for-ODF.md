@@ -1,5 +1,4 @@
 # Support Docs Links
-* Postgres logs location in the DB pod - `/var/lib/pgsql/data/userdata/log`  
 * [Noobaa performance tuning](https://access.redhat.com/solutions/6719951)  
   In many cases, the default resource limits\requests allocated for noobaa pods in ODF are not sufficient for the actual use of noobaa. You can check noobaa CR to see if the defaults have changed (e.g., the default for the DB is 0.5 CPU) and recommend increasing it if not. many times, this is not the root cause of the issue, but it can help in further diagnostic of the system by eliminating other issues. 
 * [How to rebuild Noobaa in ODF](https://access.redhat.com/solutions/5948631)  
@@ -8,6 +7,7 @@
 * [Backup and Restore](https://access.redhat.com/solutions/6686081)
 
 # Debugging Procedures
+* Postgres logs location in the DB pod - `/var/lib/pgsql/data/userdata/log`  
 * [Debugging Postgres CPU issues](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues)  
    When the DB is maxing its CPU allocation, you can try using Postgres `pg_stat_statements` extension to check which queries take the most time to run. By also [enabling query logging](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues#enabling-query-logging-in-coreendpoints-logs), you can identify the exact code that produces this query
 
