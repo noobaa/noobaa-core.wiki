@@ -26,6 +26,14 @@
       in the config map `noobaa-config`, set `"NOOBAA_LOG_LEVEL: all"`. This will cause all pods to restart with a high debug level. It will also be persistent until it is restored to `"NOOBAA_LOG_LEVEL: default_level"`
 
 # Other
+### Environment variables
+If you want to add environment variables in a cluster that were defined in the `config.js`, you can override the value with the prefix `CONFIG_JS_` in the variable name, for example:
+
+If there was a variable `SOME_VAR` with value 1 in the `config.js` but not exported in the core, and you wish to update its value only in noobaa-core.
+1. `kubectl exec statefulset/noobaa-core -c core -- printenv | grep SOME_VAR` (should be empty).
+2. `kubectl set env statefulset/noobaa-core -c core CONFIG_JS_SOME_VAR=3` (a different number that we defined in the config, then it should output `statefulset.apps/noobaa-core env updated` and `noobaa-core-0` pod will be terminated and start running again). 
+3. `kubectl exec statefulset/noobaa-core -c core -- printenv | grep SOME_VAR` (should be `SOME_VAR=3`).
+
 ### Check connection (since 5.14)
 If you wish to check the connection from backingstores or namesapcestores to the cloud provider and use the same credentials, you can use the commands (using the noobaa CLI):
 * For one backingstore: `noobaa diagnostics analyze backingstore <name>`.
