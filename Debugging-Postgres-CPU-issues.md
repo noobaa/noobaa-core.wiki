@@ -10,6 +10,7 @@
    ```
    create extension pg_stat_statements;
    ```
+   (remember to remove it after with `drop extension pg_stat_statements;`)
 * reset the pg_stat_statement counters
    ```
    select pg_stat_reset();
