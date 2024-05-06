@@ -83,7 +83,7 @@ Note that it's possible to use either `distinguished_name` or `gid`+`uid` in bot
 If you use the CLI, the account credentials will printed once the OBC has been created.
 
 ```bash
-noobaa obc create my-bucket-claim -n my-app --app-namespace my-app --distinguished-name "current_user" --path '/mnt/nsfs'
+noobaa obc create my-bucket-claim -n my-app --app-namespace my-app --distinguished-name "current_user" --path 'mybucketclaim'
 ```
 
 If you apply the YAML, a secret with an identical name to your OBC will be created, which will contain the appropriate credentials, encoded in base64.
@@ -99,7 +99,7 @@ spec:
   storageClassName: noobaa.noobaa.io
   additionalConfig:
     nsfsAccountConfig: { "gid": 42, "uid": 505 }
-    path: "/mnt/nsfs"
+    path: "mybucketclaim"
 ```
 
 ## Step 6 - Add bucket policy
