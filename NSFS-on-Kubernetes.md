@@ -54,9 +54,11 @@ noobaa namespacestore create nsfs fs1 --pvc-name='nsfs-vol' --fs-backend='GPFS'
 noobaa namespacestore create nsfs fs1 --pvc-name='nsfs-vol'
 ```
 
-## Step 5 - Create Bucket(s) - via noobaa API
-
+## Step 5 - Create Bucket(s) - 
 NSFS Buckets are like creating an "export" for a filesystem directory in the S3 service.
+It's possible to create NSFS buckets in two ways:
+
+1. Via the NooBaa API -
 
 The following API call will create a bucket with the specified name, and redirect it to a specified path from the NSFS resource that was created in Step 4 - Create NSFS Resource.
 
@@ -69,6 +71,37 @@ noobaa api bucket_api create_bucket '{
   }
 }'
 ```
+
+2. Via the NooBaa CLI / OBC YAML -
+
+Make sure that `path` points to the path that was created, `chown`ed and `chmod`ed as needed in step 4.
+
+Note that it's possible to use either `distinguished_name` or `gid`+`uid` in both CLI and YAML.
+
+**If you use this method to create a bucket, skip step 7 - NooBaa will create an account for you.**
+
+If you use the CLI, the account credentials will printed once the OBC has been created.
+
+```bash
+noobaa obc create my-bucket-claim -n my-app --app-namespace my-app --distinguished-name "current_user" --path '/mnt/nsfs'
+```
+
+If you apply the YAML, a secret with an identical name to your OBC will be created, which will contain the appropriate credentials, encoded in base64.
+
+```yaml
+apiVersion: objectbucket.io/v1alpha1
+kind: ObjectBucketClaim
+metadata:
+  name: my-bucket-claim
+  namespace: my-app
+spec:
+  generateBucketName: my-bucket
+  storageClassName: noobaa.noobaa.io
+  additionalConfig:
+    nsfsAccountConfig: { "gid": 42, "uid": 505 }
+    path: "/mnt/nsfs"
+```
+
 ## Step 6 - Add bucket policy
 - We should update the bucket policy using admin account. Use the admin credentials from `noobaa status --show-secrets`
 - `endpoint-url` is noobaa endpoint address it can be taken from NodesPorts address from noobaa status or an address in localhost after port-forward (for example if you're using `kubectl port-forward -n default service/s3 12443:443` it will be `--endpoint-url=https://localhost:12443`.
