@@ -7,6 +7,7 @@
 * [Backup and Restore](https://access.redhat.com/solutions/6686081)
 
 # Debugging Procedures
+* Checking whether a proxy is configured can reveal and explain all sorts of network problems - from certificates to request timeouts. It's possible to check whether a proxy is configured by opening a shell on the core and operator pods, running `env`, and looking for an environment variables called `HTTP_PROXY`, `HTTPS_PROXY`, or `NO_PROXY`
 * Postgres logs location in the DB pod - `/var/lib/pgsql/data/userdata/log`  
 * [Debugging Postgres CPU issues](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues)  
    When the DB is maxing its CPU allocation, you can try using Postgres `pg_stat_statements` extension to check which queries take the most time to run. By also [enabling query logging](https://github.com/noobaa/noobaa-core/wiki/Debugging-Postgres-CPU-issues#enabling-query-logging-in-coreendpoints-logs), you can identify the exact code that produces this query
