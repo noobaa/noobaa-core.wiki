@@ -27,6 +27,19 @@
       in the config map `noobaa-config`, set `"NOOBAA_LOG_LEVEL: all"`. This will cause all pods to restart with a high debug level. It will also be persistent until it is restored to `"NOOBAA_LOG_LEVEL: default_level"`
 
 # Other
+### Activity Logs
+In case you want to review the events that occurs in the system (and in some cases you want since the activity is not covered in the logs).  
+Steps:
+1. Connect to the DB pod: `kubectl exec -it noobaa-db-pg-0 -n <your-rnamespace> -- bash`
+2. Type: `psql`
+2. Move the relevant user: `\c nbcore`
+3. To see all the tables in the system: `\dt`
+4. Run the command to easily see the logs: `SELECT jsonb_pretty(data) FROM activitylogs;`  
+
+Notes:
+- You can filter the queries by timestamp, actor, etc.
+- Under the hood the logs are created using the `Dispatcher.instance().activity` function in the code.
+
 ### Environment variables
 If you want to add environment variables in a cluster that were defined in the `config.js`, you can override the value with the prefix `CONFIG_JS_` in the variable name, for example:
 
