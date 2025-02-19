@@ -37,8 +37,9 @@ Steps:
 4. Run the command to easily see the logs: `SELECT jsonb_pretty(data) FROM activitylogs;`  
 
 Notes:
-- You can filter the queries by timestamp, actor, etc.
-- Under the hood the logs are created using the `Dispatcher.instance().activity` function in the code.
+- You can filter the queries by timestamp, actor, etc.  
+For example filtering the events by account creation: `SELECT jsonb_pretty(data) FROM activitylogs WHERE data @> '{"event": "account.create"}';`
+- Under the hood, the logs are created using the `Dispatcher.instance().activity` function in the code.
 
 ### Environment variables
 If you want to add environment variables in a cluster that were defined in the `config.js`, you can override the value with the prefix `CONFIG_JS_` in the variable name, for example:
