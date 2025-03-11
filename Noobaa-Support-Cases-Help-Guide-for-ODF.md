@@ -27,7 +27,7 @@
       in the config map `noobaa-config`, set `"NOOBAA_LOG_LEVEL: all"`. This will cause all pods to restart with a high debug level. It will also be persistent until it is restored to `"NOOBAA_LOG_LEVEL: default_level"`
 
 # Other
-### Activity Logs
+## Activity Logs
 In case you want to review the events that occurs in the system (and in some cases you want since the activity is not covered in the logs).  
 Steps:
 1. Connect to the DB pod: `kubectl exec -it noobaa-db-pg-0 -n <your-rnamespace> -- bash`
@@ -41,7 +41,7 @@ Notes:
 For example filtering the events by account creation: `SELECT jsonb_pretty(data) FROM activitylogs WHERE data @> '{"event": "account.create"}';`
 - Under the hood, the logs are created using the `Dispatcher.instance().activity` function in the code.
 
-### Environment variables
+## Environment variables
 If you want to add environment variables in a cluster that were defined in the `config.js`, you can override the value with the prefix `CONFIG_JS_` in the variable name, for example:
 
 If there was a variable `SOME_VAR` with value 1 in the `config.js` but not exported in the core, and you wish to update its value only in noobaa-core.
@@ -49,9 +49,21 @@ If there was a variable `SOME_VAR` with value 1 in the `config.js` but not expor
 2. `kubectl set env statefulset/noobaa-core -c core CONFIG_JS_SOME_VAR=3` (a different number that we defined in the config, then it should output `statefulset.apps/noobaa-core env updated` and `noobaa-core-0` pod will be terminated and start running again). 
 3. `kubectl exec statefulset/noobaa-core -c core -- printenv | grep SOME_VAR` (should be `SOME_VAR=3`).
 
-### Check connection (since 5.14)
+## Check connection (since 5.14)
 If you wish to check the connection from backingstores or namesapcestores to the cloud provider and use the same credentials, you can use the commands (using the noobaa CLI):
 * For one backingstore: `noobaa diagnostics analyze backingstore <name>`.
 * For one namespacestore: `noobaa diagnostics analyze namespacestore <name>`.
 * For all backingstores and namespacestores: `noobaa diagnostics analyze resources`.
+
+## Auto Explain DB queries
+In cases where there are DB performance issues or high CPU usage, we can use auto_explain feature of postgres.  
+This can be enabled by passing the following in noobaa CR:
+```yaml
+dbConf: |
+    session_preload_libraries = 'auto_explain'
+    auto_explain.log_analyze = 'on'
+    auto_explain.log_min_duration = '10s' 
+```
+After setting it, for any query that takes longer than `log_min_duration` `EXPLAIN ANALYZE` output of the query will be printed to the Postgres log. `log_min_duration` can be modified to a different threshold.  
+**Important - This setting takes a lot of resources and must be turned off after debugging!**
 
