@@ -19,18 +19,18 @@
 * wait for a few minutes to collect stats
 * use the `pg_stat_statements` table to get stats. e.g.:
    ```sql
-   select * from pg_stat_statements order by total_time desc limit 20;
+   select * from pg_stat_statements order by total_exec_time desc limit 20;
    ```
 * a nicer query to get information in a cleaner way:
    ```sql
    SELECT substring(query, 1, 50) AS short_query,
-              round(total_time::numeric, 2) AS total_time,
+              round(total_exec_time::numeric, 2) AS total_exec_time,
               calls,
-              round(mean_time::numeric, 2) AS mean,
-              round((100 * total_time /
-              sum(total_time::numeric) OVER ())::numeric, 2) AS percentage_cpu
+              round(mean_exec_time::numeric, 2) AS mean,
+              round((100 * total_exec_time /
+              sum(total_exec_time::numeric) OVER ())::numeric, 2) AS percentage_cpu
    FROM    pg_stat_statements
-   ORDER BY total_time DESC
+   ORDER BY total_exec_time DESC
    LIMIT 20;
    ```
  
@@ -62,7 +62,7 @@
 
 * another nice query:
    ```sql
-   SELECT total_time*'1ms'::interval AS total, mean_time*'1ms'::interval AS avg, calls, query from pg_stat_statements ORDER BY total_time DESC LIMIT 5;
+   SELECT total_exec_time*'1ms'::interval AS total, mean_exec_time*'1ms'::interval AS avg, calls, query from pg_stat_statements ORDER BY total_exec_time DESC LIMIT 5;
    ```
 
 ## Enabling query logging in core\endpoints logs 
