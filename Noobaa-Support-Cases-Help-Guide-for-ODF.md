@@ -67,3 +67,29 @@ dbConf: |
 After setting it, for any query that takes longer than `log_min_duration` `EXPLAIN ANALYZE` output of the query will be printed to the Postgres log. `log_min_duration` can be modified to a different threshold.  
 **Important - This setting takes a lot of resources and must be turned off after debugging!**
 
+
+# CNPG
+
+## Best Practices
+* If possible, **do not delete the primary pod directly!**. If a switchover is needed, use the `promote` command of the CNPG plugin for that (see below).
+
+
+## CNPG Plugin
+In ODF builds, the cnpg-controller image contains a binary of the CNPG plugin, built to work with the modified API group. It can be used from the cnpg-controller pod or, preferably, a debug pod of the cnpg-controller:
+```bash
+oc debug deployment/cnpg-controller-manager
+```
+### Kubectl cnpg plugin – Useful commands
+* Promoting a specific pod to be the primary
+   ```bash
+   kubectl cnpg promote noobaa-db-pg-cluster <target primary pod>
+   ```
+* Restarting a DB pod
+   ```bash
+   kubectl cnpg restart noobaa-db-pg-cluster <pod to restart>
+   ```
+* Getting the cluster status (also included in must-gather)
+   ```bash
+   kubectl cnpg status noobaa-db-pg-cluster
+   ```
+* The full docs of the CNPG plugin can be found here: https://cloudnative-pg.io/docs/1.27/kubectl-plugin/
